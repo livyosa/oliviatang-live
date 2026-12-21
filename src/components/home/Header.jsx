@@ -27,7 +27,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 w-full z-[999] bg-[#f8f8f8] shadow-md py-4">
-      <div className="max-w-[62.5rem] mx-auto flex justify-between items-center px-6">
+      <div className="max-w-[62.5rem] mx-auto flex justify-between items-center px-3 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ export default function Header() {
         </motion.div>
 
         <nav>
-          <ul className="flex list-none gap-5 sm:gap-10">
+          <ul className="flex list-none gap-3 text-sm sm:text-base sm:gap-10">
             {navLinks.map((item, i) => (
               <motion.li
                 key={item.label}

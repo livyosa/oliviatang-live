@@ -16,7 +16,7 @@ export default function Home() {
     if (!targetId) return;
 
     const timer = window.setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(targetId)?.scrollIntoView();
       navigate("/", { replace: true, state: null });
     }, 50);
 

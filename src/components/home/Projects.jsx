@@ -1,76 +1,66 @@
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { useState } from "react";
+﻿import { Link } from "react-router-dom";
 import growthmindDefault from "../../assets/images/banner/growthmind-default.png";
 import growthmindHover from "../../assets/images/banner/growthmind-hover.png";
 
-export default function Projects() {
-  const [hovered, setHovered] = useState(false);
+function ProjectCard({ to, title, description, background, children }) {
+  return (
+    <article>
+      <Link
+        to={to}
+        className="group block overflow-hidden rounded-2xl bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/5 transition-shadow hover:shadow-xl focus-visible:shadow-xl"
+      >
+        <div className={`aspect-[4/3] overflow-hidden ${background}`}>
+          <div className="flex h-full items-center justify-center gap-[3%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]">
+            {children}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2 px-5 py-5 sm:px-6">
+          <div>
+            <h3 className="text-xl font-bold text-gray-800">{title}</h3>
+            <p className="mt-1 text-sm text-gray-600">{description}</p>
+          </div>
+          <span className="sr-only">View case study</span>
+          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-800 transition-colors group-hover:bg-gray-800 group-hover:text-white">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </span>
+        </div>
+      </Link>
+    </article>
+  );
+}
 
+export default function Projects() {
   return (
     <section id="projects-section" className="pt-24 pb-16 bg-[#fafafa]">
       <div className="max-w-[62.5rem] mx-auto px-6 text-left">
-        <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] mb-8 text-gray-800"
-          initial={{ x: -80, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 1.0, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
+        <h2 className="font-extrabold text-2xl tracking-[0.15em] mb-8 text-gray-800">
           PROJECTS
-        </motion.h2>
-
-        <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
-          <Link
+        </h2>
+        <div className="grid gap-7 md:grid-cols-2">
+          <ProjectCard
             to="/growthmind"
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="block rounded-2xl overflow-hidden bg-transparent shadow-[0_10px_30px_rgba(15,23,42,0.10)] hover:shadow-[0_14px_36px_rgba(15,23,42,0.14)] transition-shadow duration-300"
+            title="GrowthMind"
+            description="Habit tracking app"
+            background="bg-gradient-to-br from-[#fff6da] to-[#e1dfac]"
           >
-            <img
-              src={hovered ? growthmindHover : growthmindDefault}
-              alt="GrowthMind — habit tracking app case study"
-              className="block w-full h-auto"
-            />
-          </Link>
-
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-5">
-            <div>
-              <h3 className="font-bold text-lg text-gray-800">GrowthMind</h3>
-              <p className="text-sm text-gray-500">UX/UI case study — habit tracking app</p>
+            <div className="relative w-full">
+              <img src={growthmindDefault} width="3964" height="1652" alt=""
+                className="w-full group-hover:opacity-0 group-focus-visible:opacity-0" />
+              <img src={growthmindHover} width="3964" height="1652" alt=""
+                className="absolute inset-0 w-full opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
             </div>
-
-            <Link
-              to="/growthmind"
-              className="inline-flex w-fit items-center px-4 py-2 text-sm font-semibold text-gray-700 border border-gray-300 rounded-md hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300"
-            >
-              View case study →
-            </Link>
-          </div>
-        </motion.article>
-
-        <motion.article
-          className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex flex-col sm:flex-row sm:justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">In development · React / Vite</p>
-              <h3 className="mt-2 font-bold text-xl text-gray-800">ORBIT</h3>
-              <p className="mt-2 text-gray-600 max-w-2xl leading-relaxed">
-                Space Debris Monitoring &amp; Collision Awareness — an interactive dashboard concept for exploring orbital objects, trajectories, and potential close approaches.
-              </p>
-            </div>
-            <span className="self-start whitespace-nowrap text-xs rounded-full border border-gray-300 px-3 py-2 text-gray-600">Work in progress</span>
-          </div>
-        </motion.article>
+          </ProjectCard>
+          <ProjectCard
+            to="/orbit"
+            title="ORBIT"
+            description="Space observation console"
+            background="bg-gradient-to-br from-[#456589] via-[#233856] to-[#101b30]"
+          >
+            <img src="/orbit/c4-after-desktop.png" alt="" className="w-[88%] rounded-lg shadow-2xl ring-1 ring-white/20" />
+          </ProjectCard>
+        </div>
       </div>
     </section>
   );
