@@ -14,11 +14,11 @@ export default function Hero() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-gray-400 mb-4">
+          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-gray-600 mb-4">
             Designer + Builder
           </p>
 
-          <h1 className="font-extrabold text-5xl md:text-6xl tracking-[0.12em] text-gray-800 mb-6">
+          <h1 className="font-extrabold text-[clamp(1.85rem,8vw,3rem)] md:text-6xl tracking-[0.12em] text-gray-800 mb-6">
             OLIVIA TANG
           </h1>
 
