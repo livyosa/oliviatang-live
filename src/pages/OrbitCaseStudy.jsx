@@ -5,7 +5,7 @@ import CaseFooter from "../components/growthmind/GrowthMindFooter";
 const wrap = "max-w-[62.5rem] mx-auto px-6";
 const split = wrap + " grid md:grid-cols-[1fr_1.3fr] gap-8 md:gap-12 items-start";
 const heading = "font-extrabold text-2xl tracking-[0.15em] uppercase";
-const band = "py-16 md:py-24";
+const band = "py-12 md:py-16";
 const phone = "bg-[#080d16] rounded-[10%/5%] p-[2.7%] ring-1 ring-slate-500 shadow-2xl";
 
 const views = [
@@ -27,7 +27,7 @@ function DesktopGallery() {
   return (
     <section className={band + " bg-white"}>
       <div className={wrap}>
-        <h2 className={heading}>Desktop views</h2>
+        <h2 id="screens" className={heading + " scroll-mt-24"}>Desktop views</h2>
         <p className="mt-4 max-w-2xl text-gray-700">I paired a logarithmic zoom slider with distance presets. Enlarged markers keep distant planets visible, and a label distinguishes them from physical sizes.</p>
         <div className="flex flex-wrap gap-3 my-8" role="group" aria-label="Choose a solar system view">
           {views.map(([label], index) => (
@@ -75,10 +75,14 @@ export default function OrbitCaseStudy() {
     <>
       <CaseHeader />
       <main className="text-[#102949]">
-        <section className="bg-gradient-to-b from-[#f1f7ff] to-[#c6defb] pt-28 md:pt-32 pb-16 md:pb-24 text-center px-6">
+        <section className="bg-gradient-to-b from-[#f1f7ff] to-[#c6defb] pt-24 md:pt-28 pb-12 md:pb-16 text-center px-6">
           <h1 className="text-5xl md:text-6xl font-extrabold tracking-[0.18em] pl-[0.18em] mb-4">ORBIT</h1>
-          <p className="text-lg text-[#28466a]">Track satellites and explore the solar system.</p>
-          <div className="relative max-w-4xl mx-auto mt-12 pb-6">
+          <p className="text-lg text-[#28466a]">Designing a satellite tracker that shows how fresh its data is.</p>
+          <nav aria-label="ORBIT sections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-sm font-semibold text-[#174e8b] underline underline-offset-4">
+            <a href="#screens">Explore screens</a>
+            <a href="#testing">QA results</a>
+          </nav>
+          <div className="relative max-w-3xl mx-auto mt-8 pb-6">
             <div className="w-[89%] bg-[#0a101c] p-[0.95%] rounded-[2.4%/3.8%] ring-1 ring-slate-500 shadow-2xl">
               <img width="1440" height="900" className="rounded-[1.6%/2.6%]" src="/orbit/p3-follow-desktop.png" alt="Desktop console following the ISS with its past and predicted paths across Earth" />
             </div>
@@ -98,30 +102,10 @@ export default function OrbitCaseStudy() {
               <p className="mt-1 text-sm text-gray-600">Independent prototype · December 2026</p>
             </div>
             <div className="space-y-5 text-gray-700">
-              <p className="text-lg leading-relaxed">ORBIT brings satellite tracking and solar system exploration into one console. A satellite can keep moving on screen long after its source data goes stale.</p>
-              <blockquote className="border-l-4 border-blue-400 pl-5 text-lg italic text-[#18457c]">How can someone following a moving object tell how current its position is?</blockquote>
+              <p className="text-lg leading-relaxed">A satellite can keep moving on a map even when the app has stopped receiving new orbital data. I separated the simulation clock from the last retrieval time so viewers can tell the difference.</p>
+              <blockquote className="border-l-4 border-blue-400 pl-5 text-lg italic text-[#18457c]">When was the data behind this position last updated?</blockquote>
               <p>I designed the workflows and controls, built the interface with AI coding assistance and ran the regression suite.</p>
             </div>
-          </div>
-        </section>
-
-        <section className={band + " bg-[#eaf3ff]"}>
-          <div className={wrap}>
-            <h2 className={heading}>QA results</h2>
-            <dl className="grid sm:grid-cols-3 gap-8 my-10">
-              {[
-                ["38/38", "Chromium checks passed", "19 desktop · 19 mobile"],
-                ["62/62", "Node checks passed", "Integrated test run"],
-                ["106", "Registered QA cases", "Includes deferred reviews"],
-              ].map(([value, label, note]) => (
-                <div key={label} className="flex flex-col">
-                  <dt className="font-semibold">{label}</dt>
-                  <dd className="order-first text-4xl md:text-5xl font-extrabold text-[#1855a0] mb-3">{value}</dd>
-                  <dd className="text-sm text-gray-600 mt-1">{note}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="max-w-2xl text-gray-700">Playwright used fixed test data in Chromium. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
           </div>
         </section>
 
@@ -178,6 +162,26 @@ export default function OrbitCaseStudy() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className={band + " bg-[#eaf3ff]"}>
+          <div className={wrap}>
+            <h2 id="testing" className={heading + " scroll-mt-24"}>QA results</h2>
+            <dl className="grid sm:grid-cols-3 gap-8 my-10">
+              {[
+                ["38/38", "Chromium checks passed", "19 desktop · 19 mobile"],
+                ["62/62", "Node checks passed", "Integrated test run"],
+                ["106", "Registered QA cases", "Includes deferred reviews"],
+              ].map(([value, label, note]) => (
+                <div key={label} className="flex flex-col">
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="order-first text-4xl md:text-5xl font-extrabold text-[#1855a0] mb-3">{value}</dd>
+                  <dd className="text-sm text-gray-600 mt-1">{note}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="max-w-2xl text-gray-700">These results cover the pictured prototype. Playwright used fixed test data in Chromium. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
           </div>
         </section>
 
