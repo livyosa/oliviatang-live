@@ -36,3 +36,16 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
   await expect(page.getByAltText("GrowthMind app screens")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("explore the GrowthMind prototype", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/**", route => route.abort());
+  await page.goto("/growthmind");
+  await page.getByRole("button", {name:"Try GrowthMind demo"}).click();
+  const demo = page.getByRole("dialog");
+  for (const name of ["Start run","Pause timer","Resume timer","Stop focus","Stay","Finish session","Continue","Continue","See chart","Weekly view","Planner","Habit list","Add habit","Back to habits","Running benefits","In a month","In an hour","Restart"]) {
+    await demo.locator("img").evaluate(el => el.decode());
+    await demo.getByRole("button", {name, exact:true}).click({timeout:3000});
+  }
+  await page.keyboard.press("Escape");
+  await expect(demo).toHaveCount(0);
+});
