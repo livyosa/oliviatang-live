@@ -7,21 +7,12 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
   await page.goto("/");
   const projects = page.locator("#projects-section");
   const growthMind = projects.getByRole("link", { name: /GrowthMind/ });
-  const banner = growthMind.locator('img[src*="growthmind-default"]');
-  const hover = growthMind.locator('img[src*="growthmind-hover"]');
+  const screens = growthMind.locator("img");
+  await expect(screens).toHaveCount(3);
   await growthMind.scrollIntoViewIfNeeded();
-  for (const image of [banner, hover]) {
-    await image.evaluate(el => el.decode());
-  }
-  await expect(banner).toHaveCSS("opacity", "1");
-  await expect(hover).toHaveCSS("opacity", "0");
-  if (!test.info().project.use.hasTouch) {
-    await growthMind.hover();
-    await expect(banner).toHaveCSS("opacity", "0");
-    await expect(hover).toHaveCSS("opacity", "1");
-    await page.mouse.move(0, 0);
-    await expect(banner).toHaveCSS("opacity", "1");
-    await expect(hover).toHaveCSS("opacity", "0");
+  for (const screen of await screens.all()) {
+    await screen.evaluate(el => el.decode());
+    await expect(screen).toBeVisible();
   }
   await projects.getByRole("link", { name: /ORBIT/ }).click();
   await expect(page).toHaveURL(/\/orbit$/);
