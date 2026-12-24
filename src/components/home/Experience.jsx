@@ -6,7 +6,6 @@ const roles = [
     organization: "ODK Media · Irvine, CA",
     dates: "Nov 2026 – Present",
     summary: "Test navigation, ads, and video playback across Roku, Samsung, LG, and VIZIO TVs. Write test cases and track issues in Jira.",
-    skills: ["Connected TV", "Usability", "Playback Testing", "Jira"],
   },
   {
     title: "Game Playtester",
@@ -18,7 +17,6 @@ const roles = [
     organization: "FYI.me · Los Angeles, CA",
     dates: "Nov 2023 – Jan 2024",
     summary: "Tested iOS and Android apps for usability and functional issues. Documented steps to reproduce bugs in Jira and worked with designers and developers to verify fixes.",
-    skills: ["Mobile QA", "iOS", "Android", "Jira"],
   },
 ];
 
@@ -26,11 +24,26 @@ export default function Experience() {
   return (
     <section id="experience-section" className="py-20 bg-white">
       <div className="max-w-[62.5rem] mx-auto px-6">
+        <style>{`@media print {
+  body:has(#experience-section) * {visibility:hidden}
+  #experience-section, #experience-section * {visibility:visible}
+  #experience-section {position:absolute; inset:0; padding:0; background:white}
+  body:has(#experience-section) #root > :not(#experience-section) {display:none}
+  #experience-section article {break-inside:avoid; padding:10px;box-shadow:none}
+  #experience-section h2 {opacity:1!important;transform:none!important}
+}`}</style>
+        <div className="hidden print:block text-gray-800 mb-5">
+          <h1 className="text-2xl font-bold">Olivia Tang · UX/UI Designer</h1>
+          <p>Los Angeles, CA · oliviatang.design</p>
+          <h2 className="mt-4 font-bold">Selected project · ORBIT</h2>
+          <p>Designed and built an interactive satellite tracker in React. Tested zoom and target selection on desktop and mobile.</p>
+        </div>
+        <button type="button" className="print:hidden float-right mb-3 text-sm underline text-[#102949]" onClick={() => window.print()}>Print / Save résumé</button>
         <motion.h2 className="font-extrabold text-xl sm:text-2xl tracking-[0.12em] mb-8 text-gray-800" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          TECH EXPERIENCE
+          EXPERIENCE
         </motion.h2>
-        <div className="grid gap-5 md:grid-cols-2 md:gap-7">
-          {roles.map(({ title, organization, dates, summary, skills }) => (
+        <div className="clear-both grid gap-5 print:gap-2">
+          {roles.map(({ title, organization, dates, summary }) => (
             <article key={organization} className="min-w-0 rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm md:last:odd:col-span-2">
               <div className="flex flex-col gap-2 flex-wrap sm:flex-row sm:justify-between sm:items-baseline">
                 <div>
@@ -40,15 +53,13 @@ export default function Experience() {
                 <p className="text-sm text-gray-600">{dates}</p>
               </div>
               {summary && <p className="mt-4 text-gray-600 leading-relaxed">{summary}</p>}
-              {skills && (
-                <ul className="flex flex-wrap gap-2 mt-4">
-                  {skills.map(skill => (
-                    <li key={skill} className="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-700">{skill}</li>
-                  ))}
-                </ul>
-              )}
+
             </article>
           ))}
+        </div>
+        <div className="mt-6 text-gray-700 leading-relaxed">
+          <h3 className="font-bold text-[#102949]">Education</h3>
+          <p>Pasadena City College · Web Design &amp; Development certificate in progress</p>
         </div>
       </div>
     </section>
