@@ -49,3 +49,24 @@ test("explore the GrowthMind prototype", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(demo).toHaveCount(0);
 });
+
+test("navigate ORBIT hotspots and the screen gallery", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/**", route => route.abort());
+  await page.goto("/orbit");
+  await page.getByRole("button", { name: "Try the demo" }).click();
+  const demo = page.getByRole("dialog");
+  const view = demo.locator("img");
+  for (const name of ["Telemetry", "Earth", "Orbit", "200 AU", "Sun", "Radius"]) {
+    await view.evaluate(el => el.decode());
+    await demo.getByRole("button",{name, exact:true}).last().click({timeout:3000});
+  }
+  await expect(demo.getByText(/Solar radius/)).toBeVisible();
+  await demo.getByRole("button",{name:"Mars",exact:true}).click();
+  await view.evaluate(el => el.decode());
+  await demo.getByRole("button",{name:"Surface"}).click();
+  await expect(demo.getByText(/Valles Marineris/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button",{name:/Explore mobile screen: Follow/}).click({timeout:3000});
+  await expect(view).toHaveAttribute("alt","ISS console preview");
+  await demo.getByText(/Close/).click();
+});
