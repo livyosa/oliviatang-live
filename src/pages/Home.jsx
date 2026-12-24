@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Header from "../components/home/Header";
 import Hero from "../components/home/Hero";
 import Projects from "../components/home/Projects";
@@ -9,19 +9,13 @@ import Footer from "../components/home/Footer";
 
 export default function Home() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     const targetId = location.state?.scrollTo;
     if (!targetId) return;
 
-    const timer = window.setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView();
-      navigate("/", { replace: true, state: null });
-    }, 50);
-
-    return () => window.clearTimeout(timer);
-  }, [location.state, navigate]);
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "instant" });
+  }, [location.state]);
 
   return (
     <>
