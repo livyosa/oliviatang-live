@@ -40,14 +40,20 @@ export default function Hero({ openDemo }) {
   {/* Hero image */}
   <button type="button" onClick={() => openDemo(2)} className="group mt-5 rounded-xl" aria-label="Try GrowthMind demo">
     <span className="inline-block rounded-full px-6 py-3 bg-[#37572c] text-white font-semibold group-hover:bg-[#233d1a]">Try the demo →</span>
+  <span className="relative block mt-8 pb-5">
   <motion.img
     src={phones}
     alt="GrowthMind app screens"
     initial={{ opacity: 0, y: 40 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.4, duration: 0.8 }}
-    className="mt-8 w-full max-w-4xl mx-auto"
+    className="w-full max-w-4xl mx-auto"
   />
+    <span aria-hidden="true" className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/95 px-4 py-2 text-sm font-semibold text-white shadow-lg ring-1 ring-white/40">
+              <span className="[@media(pointer:fine)]:hidden">Tap to explore</span>
+              <span className="hidden [@media(pointer:fine)]:inline">Click to explore</span>
+            </span>
+  </span>
   </button>
 
 </div>
