@@ -10,10 +10,13 @@ function ProjectCard({ to, title, description, background, children }) {
         to={to}
         className="group block overflow-hidden rounded-2xl bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/5 transition-shadow hover:shadow-xl focus-visible:shadow-xl"
       >
-        <div className={`aspect-[4/3] overflow-hidden ${background}`}>
-          <div className="flex h-full items-center justify-center gap-[3%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]">
+        <div className={`relative aspect-[4/3] overflow-hidden ${background}`}>
+          <div className="flex h-full pt-7 items-center justify-center gap-[3%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]">
             {children}
           </div>
+          <span className="absolute left-1/2 top-[2%] -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm ring-1 ring-black/10">
+            <span aria-hidden="true">▶ </span>Interactive demo
+          </span>
         </div>
         <div className="flex items-center justify-between gap-2 px-5 py-5 sm:px-6">
           <div>
@@ -34,7 +37,7 @@ function ProjectCard({ to, title, description, background, children }) {
 
 export default function Projects() {
   return (
-    <section id="projects-section" className="pt-24 pb-16 bg-[#fafafa]">
+    <section id="projects-section" className="pt-14 pb-16 bg-[#fafafa]">
       <div className="max-w-[62.5rem] mx-auto px-6 text-left">
         <h2 className="font-extrabold text-2xl tracking-[0.15em] mb-8 text-gray-800">
           PROJECTS
@@ -46,7 +49,7 @@ export default function Projects() {
             description="Satellite tracking · Design, code & QA"
             background="bg-gradient-to-br from-[#294c76] via-[#142c4d] to-[#080e1a]"
           >
-            <div className="relative w-[88%] pb-[4%]">
+            <div className="relative w-[81%] pb-[4%]">
               <img src="/orbit/p3-follow-desktop.png" width="1440" height="900" alt="" className="w-[91%] rounded-lg shadow-2xl ring-1 ring-white/20" />
               <img src="/orbit/p3-follow-mobile.png" width="390" height="844" alt="" className="absolute bottom-0 right-0 w-[21%] rounded-[10%/5%] shadow-xl ring-2 ring-slate-500" />
             </div>
@@ -57,7 +60,7 @@ export default function Projects() {
             description="Habit tracking app"
             background="bg-gradient-to-br from-[#eff1cc] via-[#c2d09a] to-[#849e6a]"
           >
-            <div className="flex w-[88%] items-center justify-center gap-[3%]">
+            <div className="flex w-[81%] items-center justify-center gap-[3%]">
               <img src={focus} width="319" height="649" alt="" className="w-[26%] drop-shadow-lg" />
               <img src={planner} width="318" height="655" alt="" className="w-[31%] drop-shadow-xl" />
               <img src={progress} width="320" height="643" alt="" className="w-[26%] drop-shadow-lg" />
