@@ -40,6 +40,17 @@ export default function Projects() {
         </h2>
         <div className="grid gap-7 md:grid-cols-2">
           <ProjectCard
+            to="/orbit"
+            title="ORBIT"
+            description="Satellite tracking · Design, code & QA"
+            background="bg-gradient-to-br from-[#294c76] via-[#142c4d] to-[#080e1a]"
+          >
+            <div className="relative w-[88%] pb-[4%]">
+              <img src="/orbit/p3-follow-desktop.png" width="1440" height="900" alt="" className="w-[91%] rounded-lg shadow-2xl ring-1 ring-white/20" />
+              <img src="/orbit/p3-follow-mobile.png" width="390" height="844" alt="" className="absolute bottom-0 right-0 w-[21%] rounded-[10%/5%] shadow-xl ring-2 ring-slate-500" />
+            </div>
+          </ProjectCard>
+          <ProjectCard
             to="/growthmind"
             title="GrowthMind"
             description="Habit tracking app"
@@ -51,14 +62,6 @@ export default function Projects() {
               <img src={growthmindHover} width="3964" height="1652" alt=""
                 className="absolute inset-0 w-full opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
             </div>
-          </ProjectCard>
-          <ProjectCard
-            to="/orbit"
-            title="ORBIT"
-            description="Space observation console"
-            background="bg-gradient-to-br from-[#456589] via-[#233856] to-[#101b30]"
-          >
-            <img src="/orbit/c4-after-desktop.png" alt="" className="w-[88%] rounded-lg shadow-2xl ring-1 ring-white/20" />
           </ProjectCard>
         </div>
       </div>
