@@ -86,7 +86,12 @@ export default function OrbitCaseStudy() {
             <a href="#testing">QA results</a>
           </nav>
           <div className="relative max-w-3xl mx-auto mt-8 pb-6">
-            <button type="button" aria-label="Open ISS demo" className="absolute inset-0 z-10 rounded-2xl" onClick={() => setDemo("ISS")} />
+            <button type="button" aria-label="Open ISS demo" className="absolute inset-0 z-10 rounded-2xl" onClick={() => setDemo("ISS")}>
+            <span aria-hidden="true" className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/95 px-4 py-2 text-sm font-semibold text-white shadow-lg ring-1 ring-white/40">
+              <span className="[@media(pointer:fine)]:hidden">Tap to explore</span>
+              <span className="hidden [@media(pointer:fine)]:inline">Click to explore</span>
+            </span>
+            </button>
             <div className="w-[89%] bg-[#0a101c] p-[0.95%] rounded-[2.4%/3.8%] ring-1 ring-slate-500 shadow-2xl">
               <img width="1440" height="900" className="rounded-[1.6%/2.6%]" src="/orbit/p3-follow-desktop.png" alt="Desktop console following the ISS with its past and predicted paths across Earth" />
             </div>
