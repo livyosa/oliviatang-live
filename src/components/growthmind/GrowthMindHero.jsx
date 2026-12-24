@@ -2,7 +2,7 @@ import phones from "../../assets/images/growthmind-phones.png";
 
 import { motion } from "framer-motion";
 
-export default function Hero() {
+export default function Hero({ openDemo }) {
   return (
 <section className="relative min-h-screen overflow-hidden bg-[#FFF6DB] text-neutral-900 flex items-start justify-center pt-28 md:pt-32 pb-12">
       
@@ -38,14 +38,17 @@ export default function Hero() {
   </motion.div>
 
   {/* Hero image */}
+  <button type="button" onClick={() => openDemo(2)} className="group mt-5 rounded-xl" aria-label="Try GrowthMind demo">
+    <span className="inline-block rounded-full px-6 py-3 bg-[#37572c] text-white font-semibold group-hover:bg-[#233d1a]">Try the demo →</span>
   <motion.img
     src={phones}
     alt="GrowthMind app screens"
     initial={{ opacity: 0, y: 40 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.4, duration: 0.8 }}
-    className="mt-12 w-full max-w-4xl"
+    className="mt-8 w-full max-w-4xl mx-auto"
   />
+  </button>
 
 </div>
 
