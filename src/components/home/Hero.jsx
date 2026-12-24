@@ -6,7 +6,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-24 pb-8 bg-[#fafafa] overflow-hidden">
+    <section className="relative pt-24 pb-8 bg-[#102949] overflow-hidden">
       <div className="max-w-[62.5rem] mx-auto px-6">
         <motion.div
           className="max-w-3xl"
@@ -14,26 +14,26 @@ export default function Hero() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-gray-600 mb-4">
+          <p className="text-sm font-semibold tracking-[0.18em] uppercase text-blue-200 mb-4">
             Designer + Builder
           </p>
 
-          <h1 className="font-extrabold text-[clamp(1.85rem,8vw,3rem)] md:text-6xl tracking-[0.12em] text-gray-800 mb-6">
+          <h1 className="font-extrabold text-[clamp(1.85rem,8vw,3rem)] md:text-6xl tracking-[0.12em] text-white mb-6">
             OLIVIA TANG
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-600 mb-3 leading-relaxed">
+          <p className="text-xl md:text-2xl text-blue-50 mb-3 leading-relaxed">
             UX/UI Designer
           </p>
 
-          <p className="text-base md:text-lg text-gray-500 max-w-2xl leading-relaxed mb-8">
+          <p className="text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mb-8">
             I design interfaces, build them in React, and test how they work across devices.
           </p>
 
           <motion.button
             type="button"
             onClick={scrollToProjects}
-            className="inline-flex items-center px-6 py-3 font-semibold text-white rounded-md bg-[#123460] hover:bg-[#20558d] transition-colors duration-300 cursor-pointer"
+            className="inline-flex items-center px-6 py-3 font-semibold text-[#102949] rounded-md bg-white hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors duration-300 cursor-pointer"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
