@@ -1,6 +1,7 @@
 ﻿import { Link } from "react-router-dom";
-import growthmindDefault from "../../assets/images/banner/growthmind-default.png";
-import growthmindHover from "../../assets/images/banner/growthmind-hover.png";
+import planner from "../../assets/images/screens/daily-planner.png";
+import focus from "../../assets/images/screens/focus-timer.png";
+import progress from "../../assets/images/screens/weekly-progress.png";
 
 function ProjectCard({ to, title, description, background, children }) {
   return (
@@ -54,13 +55,12 @@ export default function Projects() {
             to="/growthmind"
             title="GrowthMind"
             description="Habit tracking app"
-            background="bg-gradient-to-br from-[#fff6da] to-[#e1dfac]"
+            background="bg-gradient-to-br from-[#eff1cc] via-[#c2d09a] to-[#849e6a]"
           >
-            <div className="relative w-full">
-              <img src={growthmindDefault} width="3964" height="1652" alt=""
-                className="w-full group-hover:opacity-0 group-focus-visible:opacity-0" />
-              <img src={growthmindHover} width="3964" height="1652" alt=""
-                className="absolute inset-0 w-full opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
+            <div className="flex w-[88%] items-center justify-center gap-[3%]">
+              <img src={focus} width="319" height="649" alt="" className="w-[26%] drop-shadow-lg" />
+              <img src={planner} width="318" height="655" alt="" className="w-[31%] drop-shadow-xl" />
+              <img src={progress} width="320" height="643" alt="" className="w-[26%] drop-shadow-lg" />
             </div>
           </ProjectCard>
         </div>
