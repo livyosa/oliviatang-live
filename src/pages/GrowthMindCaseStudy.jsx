@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import GrowthMindHeader from "../components/growthmind/GrowthMindHeader";
 import GrowthMindHero from "../components/growthmind/GrowthMindHero";
@@ -12,7 +13,16 @@ import GrowthMindReflection from "../components/growthmind/GrowthMindReflection"
 import GrowthMindFooter from "../components/growthmind/GrowthMindFooter";
 
 export default function GrowthMindCaseStudy() {
-  const [demo, setDemo] = useState(null);
+  const [params, updateParams] = useSearchParams();
+  const [start, setStart] = useState(2);
+  const demo = params.get("demo") === "1" ? start : null;
+  const setDemo = value => {
+    if (value !== null) setStart(value);
+    const next = new URLSearchParams(params);
+    if (value === null) next.delete("demo");
+    else next.set("demo", "1");
+    updateParams(next, { replace: value === null });
+  };
   return (
     <>
       <GrowthMindHeader />

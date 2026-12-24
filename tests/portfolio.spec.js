@@ -6,7 +6,7 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/**", route => route.abort());
   await page.goto("/");
   const projects = page.locator("#projects-section");
-  const growthMind = projects.getByRole("link", { name: /GrowthMind/ });
+  const growthMind = projects.getByRole("link", { name: /^GrowthMind/ });
   const screens = growthMind.locator("img");
   await expect(screens).toHaveCount(3);
   await growthMind.scrollIntoViewIfNeeded();
@@ -14,7 +14,7 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
     await screen.evaluate(el => el.decode());
     await expect(screen).toBeVisible();
   }
-  await projects.getByRole("link", { name: /ORBIT/ }).click();
+  await projects.getByRole("link", { name: /^ORBIT/ }).click();
   await expect(page).toHaveURL(/\/orbit$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   await page.reload();
@@ -31,7 +31,7 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
   expect(await main.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.locator("header").getByRole("button", { name: "Projects" }).click();
   await expect(projects).toBeInViewport();
-  await projects.getByRole("link", { name: /GrowthMind/ }).click();
+  await projects.getByRole("link", { name: /^GrowthMind/ }).click();
   await expect(page).toHaveURL(/\/growthmind$/);
   await expect(page.getByAltText("GrowthMind app screens")).toBeVisible();
   expect(errors).toEqual([]);
@@ -70,3 +70,17 @@ test("navigate ORBIT hotspots and the screen gallery", async ({ page }) => {
   await expect(view).toHaveAttribute("alt","ISS console preview");
   await demo.getByText(/Close/).click();
 });
+
+for (const name of ["ORBIT", "GrowthMind"]) {
+  test(name + " homepage demo link survives refresh", async ({ page }) => {
+    await page.route("https://fonts.googleapis.com/**", route => route.abort());
+    await page.goto("/");
+    await page.getByRole("link", { name: "Try " + name + " demo" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL("/" + name.toLowerCase());
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+}

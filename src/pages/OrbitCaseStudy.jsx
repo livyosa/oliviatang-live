@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
 import CaseFooter from "../components/growthmind/GrowthMindFooter";
@@ -71,7 +72,16 @@ function MobileGallery({ open }) {
 }
 
 export default function OrbitCaseStudy() {
-  const [demo, setDemo] = useState(null);
+  const [params, updateParams] = useSearchParams();
+  const [start, setStart] = useState("ISS");
+  const demo = params.get("demo") === "1" ? start : null;
+  const setDemo = value => {
+    if (value !== null) setStart(value);
+    const next = new URLSearchParams(params);
+    if (value === null) next.delete("demo");
+    else next.set("demo", "1");
+    updateParams(next, { replace: value === null });
+  };
   return (
     <>
       <CaseHeader />

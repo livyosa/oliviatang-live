@@ -5,7 +5,7 @@ import progress from "../../assets/images/screens/weekly-progress.png";
 
 function ProjectCard({ to, title, description, background, children }) {
   return (
-    <article>
+    <article className="relative">
       <Link
         to={to}
         className="group block overflow-hidden rounded-2xl bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/5 transition-shadow hover:shadow-xl focus-visible:shadow-xl"
@@ -14,9 +14,6 @@ function ProjectCard({ to, title, description, background, children }) {
           <div className="flex h-full pt-7 items-center justify-center gap-[3%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]">
             {children}
           </div>
-          <span className="absolute left-1/2 top-[2%] -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm ring-1 ring-black/10">
-            <span aria-hidden="true">▶ </span>Interactive demo
-          </span>
         </div>
         <div className="flex items-center justify-between gap-2 px-5 py-5 sm:px-6">
           <div>
@@ -30,6 +27,13 @@ function ProjectCard({ to, title, description, background, children }) {
             </svg>
           </span>
         </div>
+      </Link>
+      <Link to={to + "?demo=1"} aria-label={"Try " + title + " demo"}
+        className="absolute top-0 left-1/2 -translate-x-1/2 py-2 group rounded-full focus-visible:outline-offset-2">
+        <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-md ring-1 ring-black/10 group-hover:bg-slate-900 group-hover:text-white">
+          <svg aria-hidden="true" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 1 9 6 1 11Z" /></svg>
+          Interactive demo
+        </span>
       </Link>
     </article>
   );
