@@ -15,7 +15,7 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <p className="text-sm font-semibold tracking-[0.18em] uppercase text-blue-200 mb-4">
-            Designer + Builder
+            UX/UI Designer · Los Angeles
           </p>
 
           <h1 className="font-extrabold text-[clamp(1.85rem,8vw,3rem)] md:text-6xl tracking-[0.12em] text-white mb-6">
@@ -23,11 +23,11 @@ export default function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-blue-50 mb-3 leading-relaxed">
-            UX/UI Designer
+            I design interfaces that make the next step clear.
           </p>
 
           <p className="text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mb-8">
-            I design interfaces, build them in React, and test how they work across devices.
+            My work as a behavior technician taught me to notice where people pause or need a cue. I bring that eye for detail to the interfaces I build in React and test across devices.
           </p>
 
           <motion.button
@@ -39,6 +39,7 @@ export default function Hero() {
           >
             View Projects
           </motion.button>
+          <a href="#experience-section" className="inline-block px-5 py-3 text-white underline underline-offset-4">View résumé</a>
         </motion.div>
       </div>
     </section>
