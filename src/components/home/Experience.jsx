@@ -29,10 +29,10 @@ export default function Experience() {
         <motion.h2 className="font-extrabold text-xl sm:text-2xl tracking-[0.12em] mb-8 text-gray-800" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           TECH EXPERIENCE
         </motion.h2>
-        <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200 shadow-sm">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-7">
           {roles.map(({ title, organization, dates, summary, skills }) => (
-            <article key={organization} className="p-5 sm:p-8">
-              <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
+            <article key={organization} className="min-w-0 rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm md:last:odd:col-span-2">
+              <div className="flex flex-col gap-2 flex-wrap sm:flex-row sm:justify-between sm:items-baseline">
                 <div>
                   <h3 className="font-bold text-xl text-[#102949]">{title}</h3>
                   <p className="text-gray-600 font-medium">{organization}</p>
