@@ -23,7 +23,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-blue-50 mb-3 leading-relaxed">
-            I design interfaces that make the next step clear.
+            Care is noticing what matters, then designing around it.
           </p>
 
           <p className="text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mb-8">
