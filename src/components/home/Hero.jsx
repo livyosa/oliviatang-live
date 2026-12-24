@@ -6,7 +6,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-24 pb-28 bg-[#fafafa] overflow-hidden">
+    <section className="relative pt-24 pb-8 bg-[#fafafa] overflow-hidden">
       <div className="max-w-[62.5rem] mx-auto px-6">
         <motion.div
           className="max-w-3xl"
@@ -23,17 +23,17 @@ export default function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-600 mb-3 leading-relaxed">
-            UI/UX Designer · Front-End Developer · QA
+            UX/UI Designer
           </p>
 
           <p className="text-base md:text-lg text-gray-500 max-w-2xl leading-relaxed mb-8">
-            I design clear interfaces and build them into responsive, usable products.
+            I design interfaces, build them in React, and test how they work across devices.
           </p>
 
           <motion.button
             type="button"
             onClick={scrollToProjects}
-            className="inline-flex items-center px-6 py-3 font-semibold text-gray-700 border border-gray-300 rounded-md bg-transparent hover:bg-gray-800 hover:text-white hover:border-gray-800 transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center px-6 py-3 font-semibold text-white rounded-md bg-[#123460] hover:bg-[#20558d] transition-colors duration-300 cursor-pointer"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
