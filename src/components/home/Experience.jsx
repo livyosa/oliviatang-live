@@ -5,7 +5,7 @@ const roles = [
     title: "QA & Usability Intern",
     organization: "ODK Media · Irvine, CA",
     dates: "Nov 2026 – Present",
-    summary: "Perform cross-platform QA and usability testing on Roku, Samsung, LG, and VIZIO, with a focus on test automation.",
+    summary: "Conduct cross-platform QA and usability testing on Roku, Samsung, LG, and VIZIO. Develop automated test scripts to streamline QA workflows.",
   },
   {
     title: "Game Playtester",
