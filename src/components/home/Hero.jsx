@@ -39,7 +39,7 @@ export default function Hero() {
           >
             View Projects
           </motion.button>
-          <a href="#experience-section" className="inline-block px-5 py-3 text-white underline underline-offset-4">View résumé</a>
+          <a href="#experience-section" className="inline-block px-5 py-3 text-white underline underline-offset-4">View resume</a>
         </motion.div>
       </div>
     </section>
