@@ -9,7 +9,23 @@ export default function App() {
   const { pathname } = useLocation();
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = pathname === "/orbit" ? "ORBIT | Olivia Tang" : "Olivia Tang";
+    const pages = {
+      "/": { title: "Olivia Tang | Product Designer & Developer | Los Angeles", description: "Olivia Tang is a Los Angeles-based product designer and developer focused on UX/UI design, React development, and quality assurance. Explore ORBIT and GrowthMind." },
+      "/orbit": { title: "ORBIT — Space Tracking Case Study | Olivia Tang", description: "Explore ORBIT, Olivia Tang's space tracking product design and development case study." },
+      "/growthmind": { title: "GrowthMind — UX/UI Case Study | Olivia Tang", description: "Explore Olivia Tang's GrowthMind UX/UI design case study." },
+    };
+    const page = pages[pathname.replace(/\/$/, "") || "/"] || pages["/"];
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", page.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", page.description);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = "https://oliviatang.design" + (pages[pathname.replace(/\/$/, "") || "/"] ? pathname.replace(/\/$/, "") || "/" : "/");
   }, [pathname]);
 
   return (
