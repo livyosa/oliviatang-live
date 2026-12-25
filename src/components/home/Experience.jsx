@@ -5,7 +5,7 @@ const roles = [
     title: "QA & Usability Intern",
     organization: "ODK Media · Irvine, CA",
     dates: "Nov 2026 – Present",
-    summary: "Test navigation, ads, and video playback across Roku, Samsung, LG, and VIZIO TVs. Write test cases and track issues in Jira.",
+    summary: "Conduct cross-platform quality assurance and usability testing. Apply AI-assisted automation to streamline testing workflows, develop structured test cases, validate results through human review, and document findings to support product quality improvements.",
   },
   {
     title: "Game Playtester",
@@ -57,6 +57,11 @@ export default function Experience() {
             </article>
           ))}
         </div>
+        <article className="mt-6 rounded-2xl border border-gray-200 p-5 sm:p-6 text-gray-700 leading-relaxed">
+          <h3 className="font-bold text-xl text-[#102949]">AI-Enhanced Product Development</h3>
+          <p className="mt-3">I integrate AI-assisted tools into my design, development, and testing workflows to improve efficiency, accelerate iteration, and maintain product quality through human oversight and structured validation.</p>
+          <p className="mt-3 text-sm text-gray-600">Claude · Codex · ChatGPT · React · Playwright</p>
+        </article>
         <div className="mt-6 text-gray-700 leading-relaxed">
           <h3 className="font-bold text-[#102949]">Education</h3>
           <p>Pasadena City College · Web Design &amp; Development certificate in progress</p>
