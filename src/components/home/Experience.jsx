@@ -38,7 +38,7 @@ export default function Experience() {
           <h2 className="mt-4 font-bold">Selected project · ORBIT</h2>
           <p>Designed and built an interactive satellite tracker in React. Tested zoom and target selection on desktop and mobile.</p>
         </div>
-        <button type="button" className="print:hidden float-right mb-3 text-sm underline text-[#102949]" onClick={() => window.print()}>Print / Save résumé</button>
+        <button type="button" className="print:hidden float-right mb-3 text-sm underline text-[#102949]" onClick={() => window.print()}>Print / Save resume</button>
         <motion.h2 className="font-extrabold text-xl sm:text-2xl tracking-[0.12em] mb-8 text-gray-800" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           EXPERIENCE
         </motion.h2>
