@@ -5,7 +5,7 @@ const roles = [
     title: "QA & Usability Intern",
     organization: "ODK Media · Irvine, CA",
     dates: "Nov 2026 – Present",
-    summary: "Conduct cross-platform quality assurance and usability testing. Document findings and support product quality improvements.",
+    summary: "Conduct cross-platform quality assurance and usability testing. Apply AI-assisted automation to streamline testing workflows, develop structured test cases, validate results through human review, and document findings to support product quality improvements.",
   },
   {
     title: "Game Playtester",
