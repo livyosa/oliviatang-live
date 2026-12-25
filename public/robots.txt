@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oliviatang.design/sitemap.xml
