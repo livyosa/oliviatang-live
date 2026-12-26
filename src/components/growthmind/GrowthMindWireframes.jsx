@@ -34,10 +34,10 @@ export default function GrowthMindWireframes() {
   const loop = [...wireframes, ...wireframes];
 
   return (
-    <section className="bg-white py-24 overflow-hidden">
+    <section className="bg-[#202024] py-24 overflow-hidden">
       <div className="max-w-[72rem] mx-auto px-6 mb-12">
         <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-800 mb-3"
+          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100 mb-3"
           initial={{ x: -40, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -46,7 +46,7 @@ export default function GrowthMindWireframes() {
           MID FIDELITY
         </motion.h2>
 
-        <p className="text-gray-600 max-w-2xl">
+        <p className="text-gray-300 max-w-2xl">
           These wireframes established hierarchy, navigation, and core interactions before
           the visual system was applied. Hover over the gallery to pause and inspect a screen.
         </p>
