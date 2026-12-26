@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 
 export default function GrowthMindReflection() {
   return (
-    <section className="bg-[#FFF6DB] py-24">
+    <section className="bg-[#25291f] py-24">
       <div className="max-w-[62.5rem] mx-auto px-6 grid md:grid-cols-[1fr_1.3fr] gap-12 items-start">
         <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-800"
+          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100"
           initial={{ x: -40, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -20,7 +20,7 @@ export default function GrowthMindReflection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="space-y-5 text-gray-700 leading-relaxed"
+          className="space-y-5 text-gray-300 leading-relaxed"
         >
           <p>
             Working across a four-person team surfaced a real process gap: without a shared
@@ -41,7 +41,7 @@ export default function GrowthMindReflection() {
 
           <Link
             to="/"
-            className="inline-block mt-4 font-semibold text-[#3f5c34] hover:text-[#2f4a2c] transition-colors"
+            className="inline-block mt-4 font-semibold text-[#b6c9a7] hover:text-[#b6c9a7] transition-colors"
           >
             ← Back to Portfolio
           </Link>
