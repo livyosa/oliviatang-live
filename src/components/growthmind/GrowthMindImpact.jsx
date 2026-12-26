@@ -9,10 +9,10 @@ const stats = [
 
 export default function GrowthMindImpact() {
   return (
-    <section className="bg-[#FFF6DB] py-24">
+    <section className="bg-[#25291f] py-24">
       <div className="max-w-[62.5rem] mx-auto px-6">
         <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-800 mb-3"
+          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100 mb-3"
           initial={{ x: -40, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -20,7 +20,7 @@ export default function GrowthMindImpact() {
         >
           RESEARCH
         </motion.h2>
-        <p className="text-gray-600 max-w-xl mb-14">
+        <p className="text-gray-300 max-w-xl mb-14">
           Independent research and a short survey of college students shaped what the app
           needed to prioritize before any screens were designed.
         </p>
@@ -34,10 +34,10 @@ export default function GrowthMindImpact() {
               transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
               viewport={{ once: true }}
             >
-              <div className="text-4xl md:text-5xl font-extrabold text-[#3f5c34] mb-2">
+              <div className="text-4xl md:text-5xl font-extrabold text-[#b6c9a7] mb-2">
                 {stat.value}
               </div>
-              <p className="text-sm text-gray-600 leading-snug">{stat.label}</p>
+              <p className="text-sm text-gray-300 leading-snug">{stat.label}</p>
             </motion.div>
           ))}
         </div>
