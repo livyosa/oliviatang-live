@@ -16,10 +16,10 @@ const golds = [
 
 export default function GrowthMindStyleGuide() {
   return (
-    <section className="bg-[#FFF0C8] py-24">
+    <section className="bg-[#25291f] py-24">
       <div className="max-w-[62.5rem] mx-auto px-6">
         <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-800 mb-14"
+          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100 mb-14"
           initial={{ x: -40, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -36,7 +36,7 @@ export default function GrowthMindStyleGuide() {
           viewport={{ once: true }}
         >
           <div
-            className="text-8xl text-[#3f5c34] mb-10"
+            className="text-8xl text-[#b6c9a7] mb-10"
             style={{ fontFamily: "'Pacifico', cursive" }}
           >
             Aa
@@ -44,24 +44,24 @@ export default function GrowthMindStyleGuide() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Logo</p>
-              <p className="font-medium text-gray-800">Pacifico Regular</p>
-              <p className="text-gray-600 mt-1">62px · line-height 1.1</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-2">Logo</p>
+              <p className="font-medium text-gray-100">Pacifico Regular</p>
+              <p className="text-gray-300 mt-1">62px · line-height 1.1</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Headings</p>
-              <p className="font-medium text-gray-800">Mukta Vaani 800 / 600 / 400</p>
-              <p className="text-gray-600 mt-1">32 / 24 / 20 / 16px</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-2">Headings</p>
+              <p className="font-medium text-gray-100">Mukta Vaani 800 / 600 / 400</p>
+              <p className="text-gray-300 mt-1">32 / 24 / 20 / 16px</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Body</p>
-              <p className="font-medium text-gray-800">Mukta Vaani Light 300</p>
-              <p className="text-gray-600 mt-1">14px · line-height 1.6</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-2">Body</p>
+              <p className="font-medium text-gray-100">Mukta Vaani Light 300</p>
+              <p className="text-gray-300 mt-1">14px · line-height 1.6</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Indicia</p>
-              <p className="font-medium text-gray-800">Merriweather Regular</p>
-              <p className="text-gray-600 mt-1">12px · line-height 1.6</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-2">Indicia</p>
+              <p className="font-medium text-gray-100">Merriweather Regular</p>
+              <p className="text-gray-300 mt-1">12px · line-height 1.6</p>
             </div>
           </div>
         </motion.div>
@@ -75,7 +75,7 @@ export default function GrowthMindStyleGuide() {
         >
           <div className="grid md:grid-cols-2 gap-10">
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-3">Growth</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-3">Growth</p>
               <div className="flex gap-3 flex-wrap">
                 {greens.map((c) => (
                   <div key={c.hex} className="text-center">
@@ -83,15 +83,15 @@ export default function GrowthMindStyleGuide() {
                       className="w-16 h-16 rounded-lg shadow-sm mb-2"
                       style={{ backgroundColor: c.hex }}
                     />
-                    <p className="text-xs text-gray-700">{c.name}</p>
-                    <p className="text-[11px] text-gray-500">{c.hex}</p>
+                    <p className="text-xs text-gray-300">{c.name}</p>
+                    <p className="text-[11px] text-gray-400">{c.hex}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-3">Warmth</p>
+              <p className="text-xs uppercase tracking-wide text-gray-400 mb-3">Warmth</p>
               <div className="flex gap-3 flex-wrap">
                 {golds.map((c) => (
                   <div key={c.hex} className="text-center">
@@ -99,8 +99,8 @@ export default function GrowthMindStyleGuide() {
                       className="w-16 h-16 rounded-lg shadow-sm mb-2 border border-black/5"
                       style={{ backgroundColor: c.hex }}
                     />
-                    <p className="text-xs text-gray-700">{c.name}</p>
-                    <p className="text-[11px] text-gray-500">{c.hex}</p>
+                    <p className="text-xs text-gray-300">{c.name}</p>
+                    <p className="text-[11px] text-gray-400">{c.hex}</p>
                   </div>
                 ))}
               </div>
@@ -114,7 +114,7 @@ export default function GrowthMindStyleGuide() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           viewport={{ once: true }}
         >
-          <p className="text-xs uppercase tracking-wide text-gray-500 mb-5">Iconography</p>
+          <p className="text-xs uppercase tracking-wide text-gray-400 mb-5">Iconography</p>
           <img
             src={icons}
             alt="GrowthMind original iconography set"
