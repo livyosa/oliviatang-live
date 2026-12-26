@@ -17,6 +17,18 @@
       "destination": "/starlight.html"
     },
     {
+      "source": "/orbit",
+      "destination": "/orbit.html"
+    },
+    {
+      "source": "/growthmind",
+      "destination": "/growthmind.html"
+    },
+    {
+      "source": "/aba-companion",
+      "destination": "/aba-companion.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
