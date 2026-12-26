@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/", "destination": "/starlight.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
