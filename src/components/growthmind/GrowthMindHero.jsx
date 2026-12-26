@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Hero({ openDemo }) {
   return (
-<section className="relative min-h-screen overflow-hidden bg-[#FFF6DB] text-neutral-900 flex items-start justify-center pt-28 md:pt-32 pb-12">
+<section className="relative overflow-hidden bg-gradient-to-b from-[#151619] to-[#243326] text-white flex items-start justify-center pt-28 pb-16">
       
       {/* Floating background */}
       <motion.div
@@ -29,10 +29,10 @@ export default function Hero({ openDemo }) {
     transition={{ duration: 0.8, ease: "easeOut" }}
     className="max-w-xl"
   >
-    <h1 className="text-5xl md:text-6xl mb-4 text-[#3f5c34]" style={{ fontFamily: "'Pacifico', cursive" }}>
+    <p className="text-xs font-semibold tracking-widest text-[#b6c9a7]">UX RESEARCH · PRODUCT DESIGN</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold mb-4">
       GrowthMind
     </h1>
-<p className="text-neutral-700 text-lg">
+<p className="text-neutral-200 text-lg">
       Building habits through clarity, structure, and calm.
     </p>
   </motion.div>
