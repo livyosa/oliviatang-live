@@ -4,9 +4,9 @@ import CaseHeader from "../components/growthmind/GrowthMindHeader";
 import CaseFooter from "../components/growthmind/GrowthMindFooter";
 
 const wrap = "max-w-[62.5rem] mx-auto px-6";
-const split = wrap + " grid md:grid-cols-[1fr_1.3fr] gap-8 md:gap-12 items-start";
-const heading = "font-extrabold text-2xl tracking-[0.15em] uppercase";
-const band = "py-12 md:py-16";
+const split = wrap + " grid md:grid-cols-[1fr_1.4fr] gap-6 items-start";
+const heading = "font-extrabold text-2xl uppercase tracking-wider";
+const band = "py-14";
 const phone = "bg-[#080d16] rounded-[10%/5%] p-[2.7%] ring-1 ring-slate-500 shadow-2xl";
 
 const views = [
@@ -87,10 +87,10 @@ export default function OrbitCaseStudy() {
       <CaseHeader />
       {demo && <OrbitDemo start={demo} close={() => setDemo(null)} />}
       <main className="text-[#102949]">
-        <section className="bg-gradient-to-b from-[#f1f7ff] to-[#c6defb] pt-24 md:pt-28 pb-12 md:pb-16 text-center px-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-[0.18em] pl-[0.18em] mb-4">ORBIT</h1>
-          <p className="text-lg text-[#28466a]">Designing a satellite tracker that shows how fresh its data is.</p>
-          <button type="button" onClick={() => setDemo("ISS")} className="mt-5 rounded-full bg-[#123460] text-white font-semibold px-6 py-3 hover:bg-[#20558d]">Try the demo →</button>
+        <section className="bg-gradient-to-b from-[#f1f7ff] to-[#c6defb] pt-28 pb-16 text-center px-6">
+          <p className="text-xs font-semibold tracking-widest text-[#123460]">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ORBIT</h1>
+          <p className="mt-4 text-lg text-[#28466a]">Designing a satellite tracker that shows how fresh its data is.</p>
+          <p className="mt-3 text-sm text-slate-600">Independent prototype · December 2026</p><button type="button" onClick={() => setDemo("ISS")} className="mt-6 rounded-full bg-[#123460] text-white font-semibold px-6 py-3 hover:bg-[#20558d]">Try the demo →</button>
           <nav aria-label="ORBIT sections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-sm font-semibold text-[#174e8b] underline underline-offset-4">
             <a href="#screens">Explore screens</a>
             <a href="#testing">QA results</a>
@@ -116,7 +116,7 @@ export default function OrbitCaseStudy() {
         <section className={band + " bg-white"}>
           <div className={split}>
             <div>
-              <h2 className={heading}>Overview</h2>
+              <h2 className={heading}>The challenge</h2>
               <p className="mt-5 font-semibold text-[#20558d]">Product Designer &amp; Developer</p>
               <p className="mt-1 text-sm text-gray-600">Independent prototype · December 2026</p>
             </div>
@@ -128,17 +128,17 @@ export default function OrbitCaseStudy() {
           </div>
         </section>
 
-        <section className={band + " bg-[#d7e9ff]"}>
+        <section className={band + " bg-[#eaf3ff]"}>
           <div className={wrap}>
             <h2 className={heading}>Tracking flow</h2>
-            <ol className="grid md:grid-cols-3 gap-8 mt-10">
+            <ol className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 ["Locate", "Choose a satellite and keep it selected when switching between the map and globe."],
                 ["Follow", "Trace the last 30 minutes in silver and the predicted path in orange."],
                 ["Inspect", "Compare the simulation clock with the source timestamp and last successful refresh."],
               ].map(([title, detail], index) => (
-                <li key={title} className="border-t border-blue-300 pt-5">
-                  <h3 className="text-xl font-bold mb-3"><span className="text-[#245ba4] mr-3">0{index + 1}</span>{title}</h3>
+                <li key={title} className="rounded-xl bg-white p-5 shadow-sm">
+                  <span className="text-xs font-bold text-[#245ba4]">STEP {index + 1}</span><h3 className="mt-2 font-semibold">{title}</h3>
                   <p className="text-slate-700">{detail}</p>
                 </li>
               ))}
@@ -146,6 +146,10 @@ export default function OrbitCaseStudy() {
           </div>
         </section>
 
+        <section className="py-14 bg-white"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-700">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
+        <section className="py-14 bg-[#eaf3ff]"><div className={split}><h2 className={heading}>Persona</h2><p className="leading-relaxed text-slate-700">Illustrative persona: a space enthusiast exploring satellites and planetary positions who needs clear scale, predictable navigation and transparent data timestamps. This is a design hypothesis, not a validated research participant.</p></div></section>
+        <section className="py-16 bg-[#faf7f2]"><div className={wrap}><p className="text-sm font-semibold text-[#123460]">04 / EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">Exploring the solar system</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Discover","Choose a target","Shared object selection"],["Follow","Track its path","Past and predicted paths"],["Inspect","Review telemetry","Visible timestamps and camera range"],["Explore","Change scale","Consistent controls across views"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-white p-5 border border-blue-100"><p className="text-xs uppercase font-bold text-[#123460]">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-600">{solution}</p></article>)}</div></div></section>
+        <section className="py-16 bg-[#0d2445] text-white"><div className={wrap}><p className="text-sm font-semibold text-blue-200">05 / DESIGN ITERATIONS</p><h2 className="mt-3 text-3xl font-extrabold">From complexity to clarity</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{[["Ambiguous data freshness","Separate simulation and retrieval timestamps"],["Large changes in scale","Logarithmic zoom and distance presets"],["Crowded mobile scene","Collapsible inspector"],["Switching between objects","Consistent control placement"]].map(([before,after])=><div key={before} className="rounded-2xl bg-white/10 p-6"><p className="text-sm text-blue-200">Design challenge</p><p className="font-semibold">{before}</p><p className="mt-4 text-sm text-blue-200">Design response</p><p className="font-semibold">{after}</p></div>)}</div></div></section>
         <DesktopGallery open={setDemo} />
         <MobileGallery open={setDemo} />
 
