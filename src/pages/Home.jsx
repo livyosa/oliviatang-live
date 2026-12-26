@@ -1,30 +1,13 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Header from "../components/home/Header";
-import Hero from "../components/home/Hero";
-import Projects from "../components/home/Projects";
-import Experience from "../components/home/Experience";
-import Contact from "../components/home/Contact";
-import Footer from "../components/home/Footer";
 
+// Case study links navigate within React. Re-enter the static homepage at its target.
 export default function Home() {
   const location = useLocation();
-
-  useEffect(() => {
-    const targetId = location.state?.scrollTo;
-    if (!targetId) return;
-
-    document.getElementById(targetId)?.scrollIntoView({ behavior: "instant" });
-  }, [location.state]);
-
-  return (
-    <>
-      <Header />
-      <Hero />
-      <Projects />
-      <Experience />
-      <Contact />
-      <Footer />
-    </>
-  );
+  useLayoutEffect(() => {
+    const sections = { "projects-section": "#work", "contact-section": "#contact" };
+    const hash = sections[location.state?.scrollTo] || location.hash;
+    window.location.replace("/starlight.html" + hash);
+  }, [location]);
+  return <a href="/starlight.html">Return to portfolio</a>;
 }
