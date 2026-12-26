@@ -26,15 +26,15 @@ function DesktopGallery({ open }) {
   const [selected, setSelected] = useState(0);
   const [name, file, caption] = views[selected];
   return (
-    <section className={band + " bg-white"}>
+    <section className={band + " bg-[#202024]"}>
       <div className={wrap}>
         <h2 id="screens" className={heading + " scroll-mt-24"}>Desktop views</h2>
-        <p className="mt-4 max-w-2xl text-gray-700">I paired a logarithmic zoom slider with distance presets. Enlarged markers keep distant planets visible, and a label distinguishes them from physical sizes.</p>
+        <p className="mt-4 max-w-2xl text-gray-300">I paired a logarithmic zoom slider with distance presets. Enlarged markers keep distant planets visible, and a label distinguishes them from physical sizes.</p>
         <div className="flex flex-wrap gap-3 my-8" role="group" aria-label="Choose a solar system view">
           {views.map(([label], index) => (
             <button key={label} type="button" aria-pressed={selected === index}
               onClick={() => setSelected(index)}
-              className="rounded-full bg-[#eaf3ff] text-[#18457c] px-5 py-2.5 font-semibold hover:bg-blue-100 aria-pressed:bg-[#153967] aria-pressed:text-white">
+              className="rounded-full bg-[#19212c] text-blue-200 px-5 py-2.5 font-semibold hover:bg-blue-900 aria-pressed:bg-[#153967] aria-pressed:text-white">
               {label}
             </button>
           ))}
@@ -43,7 +43,7 @@ function DesktopGallery({ open }) {
           <button type="button" onClick={() => open(name)} className="flex w-full aspect-[1360/890] items-center bg-[#080d16] overflow-hidden rounded-xl shadow-xl">
             <img loading="lazy" className="w-full" src={`/orbit/${file}.png`} alt={`Explore desktop view of ${name}`} />
           </button>
-          <figcaption className="mt-8 text-gray-600 max-w-2xl">{caption}</figcaption>
+          <figcaption className="mt-8 text-gray-400 max-w-2xl">{caption}</figcaption>
         </figure>
       </div>
     </section>
@@ -86,12 +86,12 @@ export default function OrbitCaseStudy() {
     <>
       <CaseHeader />
       {demo && <OrbitDemo start={demo} close={() => setDemo(null)} />}
-      <main className="text-[#102949]">
-        <section className="bg-gradient-to-b from-[#f1f7ff] to-[#c6defb] pt-28 pb-16 text-center px-6">
-          <p className="text-xs font-semibold tracking-widest text-[#123460]">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ORBIT</h1>
-          <p className="mt-4 text-lg text-[#28466a]">Designing a satellite tracker that shows how fresh its data is.</p>
-          <p className="mt-3 text-sm text-slate-600">Independent prototype · December 2026</p><button type="button" onClick={() => setDemo("ISS")} className="mt-6 rounded-full bg-[#123460] text-white font-semibold px-6 py-3 hover:bg-[#20558d]">Try the demo →</button>
-          <nav aria-label="ORBIT sections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-sm font-semibold text-[#174e8b] underline underline-offset-4">
+      <main className="text-slate-100">
+        <section className="bg-gradient-to-b from-[#17171b] to-[#142c49] pt-28 pb-16 text-center px-6">
+          <p className="text-xs font-semibold tracking-widest text-blue-300">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ORBIT</h1>
+          <p className="mt-4 text-lg text-slate-200">Designing a satellite tracker that shows how fresh its data is.</p>
+          <p className="mt-3 text-sm text-slate-400">Independent prototype · December 2026</p><button type="button" onClick={() => setDemo("ISS")} className="mt-6 rounded-full bg-[#123460] text-white font-semibold px-6 py-3 hover:bg-[#20558d]">Try the demo →</button>
+          <nav aria-label="ORBIT sections" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-5 text-sm font-semibold text-blue-300 underline underline-offset-4">
             <a href="#screens">Explore screens</a>
             <a href="#testing">QA results</a>
           </nav>
@@ -113,22 +113,22 @@ export default function OrbitCaseStudy() {
           </div>
         </section>
 
-        <section className={band + " bg-white"}>
+        <section className={band + " bg-[#202024]"}>
           <div className={split}>
             <div>
               <h2 className={heading}>The challenge</h2>
-              <p className="mt-5 font-semibold text-[#20558d]">Product Designer &amp; Developer</p>
-              <p className="mt-1 text-sm text-gray-600">Independent prototype · December 2026</p>
+              <p className="mt-5 font-semibold text-blue-300">Product Designer &amp; Developer</p>
+              <p className="mt-1 text-sm text-gray-400">Independent prototype · December 2026</p>
             </div>
-            <div className="space-y-5 text-gray-700">
+            <div className="space-y-5 text-gray-300">
               <p className="text-lg leading-relaxed">A satellite can keep moving on a map even when the app has stopped receiving new orbital data. I separated the simulation clock from the last retrieval time so viewers can tell the difference.</p>
-              <blockquote className="border-l-4 border-blue-400 pl-5 text-lg italic text-[#18457c]">When was the data behind this position last updated?</blockquote>
+              <blockquote className="border-l-4 border-blue-400 pl-5 text-lg italic text-blue-200">When was the data behind this position last updated?</blockquote>
               <p>I designed the workflows and controls, built the interface with AI coding assistance and ran the regression suite.</p>
             </div>
           </div>
         </section>
 
-        <section className={band + " bg-[#eaf3ff]"}>
+        <section className={band + " bg-[#19212c]"}>
           <div className={wrap}>
             <h2 className={heading}>Tracking flow</h2>
             <ol className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -137,39 +137,39 @@ export default function OrbitCaseStudy() {
                 ["Follow", "Trace the last 30 minutes in silver and the predicted path in orange."],
                 ["Inspect", "Compare the simulation clock with the source timestamp and last successful refresh."],
               ].map(([title, detail], index) => (
-                <li key={title} className="rounded-xl bg-white p-5 shadow-sm">
-                  <span className="text-xs font-bold text-[#245ba4]">STEP {index + 1}</span><h3 className="mt-2 font-semibold">{title}</h3>
-                  <p className="text-slate-700">{detail}</p>
+                <li key={title} className="rounded-xl bg-[#202024] p-5 shadow-sm">
+                  <span className="text-xs font-bold text-blue-300">STEP {index + 1}</span><h3 className="mt-2 font-semibold">{title}</h3>
+                  <p className="text-slate-300">{detail}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="py-14 bg-white"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-700">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
-        <section className="py-14 bg-[#eaf3ff]"><div className={split}><h2 className={heading}>Persona</h2><p className="leading-relaxed text-slate-700">Illustrative persona: a space enthusiast exploring satellites and planetary positions who needs clear scale, predictable navigation and transparent data timestamps. This is a design hypothesis, not a validated research participant.</p></div></section>
-        <section className="py-16 bg-[#faf7f2]"><div className={wrap}><p className="text-sm font-semibold text-[#123460]">04 / EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">Exploring the solar system</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Discover","Choose a target","Shared object selection"],["Follow","Track its path","Past and predicted paths"],["Inspect","Review telemetry","Visible timestamps and camera range"],["Explore","Change scale","Consistent controls across views"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-white p-5 border border-blue-100"><p className="text-xs uppercase font-bold text-[#123460]">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-600">{solution}</p></article>)}</div></div></section>
+        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
+        <section className="py-14 bg-[#19212c]"><div className={split}><h2 className={heading}>Persona</h2><p className="leading-relaxed text-slate-300">Illustrative persona: a space enthusiast exploring satellites and planetary positions who needs clear scale, predictable navigation and transparent data timestamps. This is a design hypothesis, not a validated research participant.</p></div></section>
+        <section className="py-16 bg-[#19191d]"><div className={wrap}><p className="text-sm font-semibold text-blue-300">04 / EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">Exploring the solar system</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Discover","Choose a target","Shared object selection"],["Follow","Track its path","Past and predicted paths"],["Inspect","Review telemetry","Visible timestamps and camera range"],["Explore","Change scale","Consistent controls across views"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-[#202024] p-5 border border-blue-900"><p className="text-xs uppercase font-bold text-blue-300">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-400">{solution}</p></article>)}</div></div></section>
         <section className="py-16 bg-[#0d2445] text-white"><div className={wrap}><p className="text-sm font-semibold text-blue-200">05 / DESIGN ITERATIONS</p><h2 className="mt-3 text-3xl font-extrabold">From complexity to clarity</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{[["Ambiguous data freshness","Separate simulation and retrieval timestamps"],["Large changes in scale","Logarithmic zoom and distance presets"],["Crowded mobile scene","Collapsible inspector"],["Switching between objects","Consistent control placement"]].map(([before,after])=><div key={before} className="rounded-2xl bg-white/10 p-6"><p className="text-sm text-blue-200">Design challenge</p><p className="font-semibold">{before}</p><p className="mt-4 text-sm text-blue-200">Design response</p><p className="font-semibold">{after}</p></div>)}</div></div></section>
         <DesktopGallery open={setDemo} />
         <MobileGallery open={setDemo} />
 
-        <section className={band + " bg-[#eaf3ff]"}>
+        <section className={band + " bg-[#19212c]"}>
           <div className={wrap}>
             <h2 className={heading}>Visual system</h2>
-            <p className="mt-4 max-w-xl text-gray-700">I used dark panels to keep the planets in focus. Blue marks active controls, while the camera range and source labels stay visible against the scene.</p>
+            <p className="mt-4 max-w-xl text-gray-300">I used dark panels to keep the planets in focus. Blue marks active controls, while the camera range and source labels stay visible against the scene.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
               {[["Canvas", "#080D16"], ["Panels", "#131E30"], ["Controls", "#60A5FA"], ["Text", "#E2E8F0"]].map(([label, color]) => (
                 <div key={color}>
                   <div className="h-24 rounded-xl ring-1 ring-black/5 mb-3" style={{ backgroundColor: color }} />
                   <p className="font-semibold">{label}</p>
-                  <p className="font-mono text-sm text-gray-600">{color}</p>
+                  <p className="font-mono text-sm text-gray-400">{color}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={band + " bg-white"}>
+        <section className={band + " bg-[#202024]"}>
           <div className={split}>
             <h2 className={heading}>Architecture</h2>
             <ol className="border-l-2 border-blue-200 pl-7 space-y-9">
@@ -181,14 +181,14 @@ export default function OrbitCaseStudy() {
                 <li key={label} className="relative">
                   <span className="absolute -left-[35px] top-1.5 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-blue-100" />
                   <h3 className="font-bold text-lg mb-1">{label}</h3>
-                  <p className="text-gray-700">{detail}</p>
+                  <p className="text-gray-300">{detail}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className={band + " bg-[#eaf3ff]"}>
+        <section className={band + " bg-[#19212c]"}>
           <div className={wrap}>
             <h2 id="testing" className={heading + " scroll-mt-24"}>QA results</h2>
             <dl className="grid sm:grid-cols-3 gap-8 my-10">
@@ -199,20 +199,20 @@ export default function OrbitCaseStudy() {
               ].map(([value, label, note]) => (
                 <div key={label} className="flex flex-col">
                   <dt className="font-semibold">{label}</dt>
-                  <dd className="order-first text-4xl md:text-5xl font-extrabold text-[#1855a0] mb-3">{value}</dd>
-                  <dd className="text-sm text-gray-600 mt-1">{note}</dd>
+                  <dd className="order-first text-4xl md:text-5xl font-extrabold text-blue-300 mb-3">{value}</dd>
+                  <dd className="text-sm text-gray-400 mt-1">{note}</dd>
                 </div>
               ))}
             </dl>
-            <p className="max-w-2xl text-gray-700">These results cover the pictured prototype. Playwright used fixed test data in Chromium. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
+            <p className="max-w-2xl text-gray-300">These results cover the pictured prototype. Playwright used fixed test data in Chromium. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
           </div>
         </section>
 
-        <section className={band + " bg-[#eaf3ff]"}>
+        <section className={band + " bg-[#19212c]"}>
           <div className={split}>
             <h2 className={heading}>Reflection</h2>
-            <div className="space-y-5 text-gray-700 leading-relaxed">
-              <h3 className="text-3xl font-bold text-[#1855a0]">37/38 → 38/38</h3>
+            <div className="space-y-5 text-gray-300 leading-relaxed">
+              <h3 className="text-3xl font-bold text-blue-300">37/38 → 38/38</h3>
               <p>Two runs stopped at the same mobile check because Playwright found several elements containing “Last retrieval.” I matched the exact label, kept the visibility check and reran the three related tests before the full suite.</p>
               <p>That failure reinforced a design lesson. The time a simulation shows and the time its data was collected answer different questions. I wanted both to be easy to find.</p>
             </div>
