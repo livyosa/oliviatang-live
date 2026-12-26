@@ -189,7 +189,7 @@ article a[data-info][href="/aba-companion"]{background-size:140% auto;background
 /* Neon lava accents; keep the nameplate unchanged. */
 main#work h2 em,article a[data-info]:hover strong,article a[data-info]:focus-visible strong,article a[data-info]:hover strong em,article a[data-info]:focus-visible strong em{color:#ff5100;text-shadow:0 0 5px #ff5a0088,0 0 15px #ff290066}
 main#work h2 em{color:#ff6900;text-shadow:0 0 7px #ff5a00aa,0 0 18px #ff290077}
-</style><main id=work><span class="label">Work</span><h2>Selected work<em>.</em></h2><article><div><a data-info="Following satellites in real time" style="--x:50%" href="/orbit"><strong>ORBIT <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/orbit?demo=1" aria-label="Try ORBIT demo">▶ Demo</a></div><div><a data-info="Planning a day around focus and rest" style="--x:94.25%" href="/growthmind"><strong>GrowthMind <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/growthmind?demo=1" aria-label="Try GrowthMind demo">▶ Demo</a></div><div><a data-info="Design exploration · In-session notes" style="--x:5.76%" href="/aba-companion"><strong>ABA Companion <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/aba-companion#demo" aria-label="Try ABA Companion demo">▶ Demo</a></div></article></main>
+</style><style>@media(max-width:740px){#work article{display:flex;position:relative;gap:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 2px 105px;scroll-behavior:auto;overscroll-behavior-x:contain}#work article::-webkit-scrollbar{display:none}#work article>div{flex:0 0 82%;min-width:0}#work article .work-active a[data-info]{filter:none}#work article .work-active strong,#work article .work-active strong em{color:#ff5100;text-shadow:0 0 5px #ff5a0088,0 0 15px #ff290066}}@media(prefers-reduced-motion:reduce){#work article a[data-info]{transition:none}}</style><main id=work><span class="label">Work</span><h2>Selected work<em>.</em></h2><article><div><a data-info="Following satellites in real time" style="--x:50%" href="/orbit"><strong>ORBIT <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/orbit?demo=1" aria-label="Try ORBIT demo">▶ Demo</a></div><div><a data-info="Planning a day around focus and rest" style="--x:94.25%" href="/growthmind"><strong>GrowthMind <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/growthmind?demo=1" aria-label="Try GrowthMind demo">▶ Demo</a></div><div><a data-info="Design exploration · In-session notes" style="--x:5.76%" href="/aba-companion"><strong>ABA Companion <em><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19" stroke="currentColor" fill="none" stroke-width="2"/></svg></em></strong></a><a class="try" href="/aba-companion#demo" aria-label="Try ABA Companion demo">▶ Demo</a></div></article></main>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="logo-alpha" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .29 .99 .10 0 -.08"/>
@@ -357,16 +357,37 @@ document.querySelectorAll('nav a[data-section],footer a[data-section]').forEach(
  e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));document.getElementById(a.dataset.section).scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
 });
 cue.onclick=e=>{e.preventDefault();history.replaceState(null,'','/work');document.querySelector('main').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})};
-const observer=new IntersectionObserver(entries=>entries.forEach(({target:slot,isIntersecting,boundingClientRect:r})=>{
- const a=slot.querySelector('a');
- if(reduced.matches){a.style.opacity=1;return}
- if(!isIntersecting&&r.top>innerHeight*.96){a.getAnimations().forEach(m=>m.cancel());a.style.opacity=0;slot.ready=false}
- if(!isIntersecting||r.top>innerHeight*.98||slot.ready)return;
- slot.ready=true;a.style.opacity=1;
- a.animate([{opacity:0,transform:'translateY(-32vh) rotate(-5deg)'},{opacity:1,offset:.49,transform:'translateY(10px) scaleY(.96)'},{offset:.69,transform:'translateY(-15px) rotate(1deg)'},{offset:.85,transform:'translateY(3px)'},{transform:'none'}],{duration:850,delay:innerWidth>740?cards.indexOf(a)*145:0,easing:'ease-out',fill:'backwards'})
-}),{threshold:[0,.12]});
-cards.forEach(a=>{a.style.opacity=reduced.matches?1:0;observer.observe(a.parentNode);a.onfocus=()=>a.style.opacity=1})
-reduced.onchange=()=>{wake();cards.forEach(a=>{a.getAnimations().forEach(m=>m.cancel());a.style.opacity=1})}
+const mobileWork=matchMedia('(max-width:740px)'),workRail=document.querySelector('#work article');
+const slots=cards.map(a=>a.parentNode);
+const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return;observer.unobserve(target);
+ if(!mobileWork.matches&&!reduced.matches)target.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
+}),{threshold:.12});
+slots.forEach(slot=>observer.observe(slot));
+let copies=[],held=false,lastWork=0,workPos=0,workFrame=0;
+function setupWork(){
+ copies.forEach(el=>el.remove());copies=[];workRail.scrollLeft=0;workPos=0;
+ if(mobileWork.matches&&!reduced.matches){slots.forEach(slot=>{const copy=slot.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);workRail.append(copy);copies.push(copy)})}
+}
+function tickWork(now){
+ const dt=Math.min(40,now-(lastWork||now));lastWork=now;
+ if(mobileWork.matches){
+ const all=[...slots,...copies],bounds=workRail.getBoundingClientRect(),center=bounds.left+bounds.width/2;
+ let active=null,dist=Infinity;
+ all.forEach(slot=>{const r=slot.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;active=slot}});
+ const inZone=bounds.top<innerHeight*.75&&bounds.bottom>innerHeight*.25;
+ all.forEach(slot=>slot.classList.toggle('work-active',inZone&&slot===active));
+ if(copies.length&&!held&&!workRail.matches(':focus-within')&&inZone&&!document.hidden){
+ const width=copies[0].offsetLeft-slots[0].offsetLeft;
+ if(width>0){workPos=(workPos+dt*.025)%width;workRail.scrollLeft=workPos}
+ }else workPos=workRail.scrollLeft;
+ }else slots.forEach(slot=>slot.classList.remove('work-active'));
+ workFrame=requestAnimationFrame(tickWork)
+}
+workRail.addEventListener('pointerdown',()=>{held=true});
+addEventListener('pointerup',()=>{held=false});addEventListener('pointercancel',()=>{held=false});
+workRail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')held=true});workRail.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')held=false});
+mobileWork.addEventListener('change',setupWork);reduced.addEventListener('change',()=>{wake();setupWork()});setupWork();workFrame=requestAnimationFrame(tickWork);
 </script></html>
 <!--Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 
