@@ -152,7 +152,7 @@ nav,header,footer,#craft,#about,main,dialog{filter:grayscale(1)}
 #rail .m2 img{width:164px}
 #career button:hover{background:#292a2c}#rail button:hover i{opacity:1}
 @media(max-width:700px){#rail li{width:74%}#career h2{font-size:21px;max-width:11ch}}
-</style><nav aria-label="Main"><a class="brand" href="#home" aria-label="Olivia Tang home">OT<em>✦</em></a><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</style><nav aria-label="Main"><a class="brand" href="/" data-section="home" aria-label="Olivia Tang home">OT<em>✦</em></a><a href="/" data-section="home">Home</a><a href="/work" data-section="work">Work</a><a href="/about" data-section="about">About</a><a href="/contact" data-section="contact">Contact</a></nav>
 <style>
 body{color:#eee}
 #home{height:auto;margin:0 5vw}
@@ -172,7 +172,7 @@ body{color:#eee}
 #home h1{text-shadow:0 2px 16px #15161999}
 #home h1 span{color:#aaa}
 body{overflow-x:clip}
-</style><style>#bits{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}body{isolation:isolate}#career{background:transparent}</style><canvas id="bits" aria-hidden="true"></canvas><section id="home"><header><section class="heroMeta" style="height:auto">Product Designer <span id="skyDate" style="text-align:right;line-height:1.6">Los Angeles, CA</span></section><h1>Olivia <span>Tang</span></h1><address><p>I design interfaces, build them in React, and test how they work across devices.</p><a href="#work">View work　↓</a></address></header></section>
+</style><style>#bits{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}body{isolation:isolate}#career{background:transparent}</style><canvas id="bits" aria-hidden="true"></canvas><section id="home"><header><section class="heroMeta" style="height:auto">Product Designer <span id="skyDate" style="text-align:right;line-height:1.6">Los Angeles, CA</span></section><h1>Olivia <span>Tang</span></h1><address><p>I design interfaces, build them in React, and test how they work across devices.</p><a href="/work" data-section="work">View work　↓</a></address></header></section>
 <b id="cursor" aria-hidden="true"></b><style>
 article .try{position:absolute;inset:12px 12px auto auto;background:#151619ed;color:white;border-radius:30px;padding:9px 14px;font:14px Roboto;z-index:2}
 article .try:hover,article .try:focus-visible{background:white;color:black}
@@ -223,9 +223,11 @@ body:has(dialog[open]) #cursor{display:none}
 <p class="intro">I went back to school for web design while working as a behavior technician. I thought I’d be learning how to make websites. <em>Then I got curious about everything behind the screen.</em></p>
 <div style="all:unset"><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><span class="links"><a href="/Olivia_Tang_Resume.pdf">View Resume ↗</a></span></div></aside>
 <footer id="contact"><span class="label">Contact</span><h2>Let’s talk<em>.</em></h2>
-<span class="links"><a href="mailto:oliviatang.ot@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn ↗</a><a href="#home">Back to top ↑</a></span></footer>
+<span class="links"><a href="mailto:oliviatang.ot@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn ↗</a><a href="/" data-section="home">Back to top ↑</a></span></footer>
 <script>
 if(location.pathname==='/starlight.html')history.replaceState(null,'','/'+location.search+location.hash);
+const initialSection=location.hash.slice(1)||location.pathname.slice(1);
+if(['home','work','about','contact'].includes(initialSection)){history.replaceState(null,'',initialSection==='home'?'/':'/'+initialSection);requestAnimationFrame(()=>document.getElementById(initialSection)?.scrollIntoView({behavior:'instant'}));}
 
 const experience=[
  ['ODK Media','QA & Usability Intern','Nov 2026 – Present','I test streaming experiences on Roku, Samsung, LG and VIZIO TVs. I also write automation scripts for checks that need to be repeated across devices.'],
@@ -343,16 +345,16 @@ function draw(now){
  
  const active=['home','work','about','contact'].filter(k=>document.getElementById(k).getBoundingClientRect().top<innerHeight*.38).pop();
  const end=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
- document.querySelectorAll('nav a:not(.brand)').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(end?'contact':active)));
+ document.querySelectorAll('nav a:not(.brand)').forEach(a=>a.toggleAttribute('aria-current',a.dataset.section===(end?'contact':active)));
 
  
 }
 function wake(){if(!frame)frame=requestAnimationFrame(draw)}
 document.addEventListener('visibilitychange',wake);addEventListener('resize',wake);addEventListener('scroll',wake,{passive:true});wake();
-document.querySelectorAll('nav a,footer a[href="#home"]').forEach(a=>a.onclick=e=>{
- e.preventDefault();document.querySelector(a.hash).scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+document.querySelectorAll('nav a[data-section],footer a[data-section]').forEach(a=>a.onclick=e=>{
+ e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));document.getElementById(a.dataset.section).scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
 });
-cue.onclick=e=>{e.preventDefault();document.querySelector('main').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})};
+cue.onclick=e=>{e.preventDefault();history.replaceState(null,'','/work');document.querySelector('main').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})};
 const observer=new IntersectionObserver(entries=>entries.forEach(({target:slot,isIntersecting,boundingClientRect:r})=>{
  const a=slot.querySelector('a');
  if(reduced.matches){a.style.opacity=1;return}
