@@ -226,6 +226,57 @@ body:has(dialog[open]) #cursor{display:none}
 <div style="all:unset"><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><span class="links"><a href="/Olivia_Tang_Resume.pdf">View Resume ↗</a></span></div></div><img class="about-portrait" src="/olivia-portrait.jpg" alt="Olivia Tang" width="240" height="240" loading="lazy"></aside>
 <footer id="contact"><span class="label">Contact</span><h2>Let’s talk<em>.</em></h2>
 <span class="links"><a href="mailto:oliviatang.ot@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn ↗</a><a href="/" data-section="home">Back to top ↑</a></span></footer>
+<style>
+/* Small-screen layout: preserve the desktop composition above 740px. */
+@media(max-width:740px){
+  nav{width:100%;max-width:none;height:64px;padding:0 max(16px,5vw);gap:8px;justify-content:space-between}
+  nav a{font-size:clamp(12px,3.5vw,14px);padding:14px 2px}
+  nav .brand{font-size:24px;margin-right:auto}
+  #home,main#work,#career,aside#about,footer#contact{margin-inline:max(16px,5vw)}
+  #home header{min-height:min(76svh,680px);padding:104px 0 48px;gap:24px}
+  #home section.heroMeta{font-size:11px;letter-spacing:.025em;gap:12px;align-items:start}
+  #home h1{font-size:clamp(66px,29vw,155px);width:100%;white-space:normal;line-height:.88}
+  #home h1 span{display:block}
+  #home address{display:flex;flex-direction:column;align-items:start;gap:18px;padding-top:22px}
+  #home p.rotating-intro{font-size:clamp(26px,7.5vw,45px)}
+  #home a{min-height:48px;padding:14px 22px}
+  main#work,#career,aside#about,footer#contact{padding:40px 0;scroll-margin-top:80px}
+  .label{margin-bottom:14px}
+  .work-heading,#career form{flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+  .work-heading h2,#career h2{font-size:clamp(30px,6.8vw,46px);line-height:1.06;max-width:none;margin:0;flex:1 0 auto}
+  .work-controls{margin-left:auto}
+  .work-controls button,#career form button{width:44px;height:44px}
+  #career form button:first-of-type{margin-left:auto}
+  #work article{gap:12px;padding:2px 0 98px;scroll-snap-type:x mandatory;scroll-padding-inline:0}
+  #work article>div{flex-basis:100%;scroll-snap-align:start}
+  #work article a[data-info]{inset:0}
+  #work article a[data-info][href="/aba-companion"]{background-size:contain}
+  #work article strong{font-size:clamp(20px,5vw,30px);align-items:center;gap:8px}
+  #work article a[data-info]:after{top:calc(105% + clamp(20px,5vw,30px)*1.5);font-size:15px}
+  #work article .try{min-height:44px;display:flex;align-items:center}
+  #rail{margin-top:20px;scroll-snap-type:x mandatory}
+  #rail li{width:100%;scroll-snap-align:start}
+  #rail li[aria-hidden="true"]{display:none}
+  #rail button{height:146px}
+  aside#about{gap:18px;grid-template-columns:minmax(0,1fr)}
+  #about>.label{margin:0}
+  #about .about-portrait{max-width:180px}
+  #about h2{font-size:clamp(36px,8vw,56px);margin:0 0 16px}
+  #about .intro{font-size:clamp(23px,5.8vw,32px);line-height:1.23}
+  #about p:not(.intro){font-size:17px}
+  footer#contact{min-height:min(55svh,420px);padding-bottom:56px}
+  footer#contact h2{font-size:clamp(44px,11vw,76px);margin-bottom:20px}
+  .links{gap:10px 22px}
+  .links a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:540px){
+  #career h2,.work-heading h2{flex-basis:100%}
+}
+@media(max-width:360px){
+  nav{gap:4px}
+  #home section.heroMeta{font-size:10px}
+}
+</style>
 <script>
 if(location.pathname==='/starlight.html')history.replaceState(null,'','/'+location.search+location.hash);
 const initialSection=location.hash.slice(1)||location.pathname.slice(1);
@@ -251,6 +302,8 @@ document.querySelector('#closeDetail').onclick=()=>panel.close();
 panel.onclick=e=>{const r=panel.getBoundingClientRect();if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()};
 {
 const toggle=document.querySelector('#playRail'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const mobileExperience=matchMedia('(max-width:740px)');
+const railPager=mobilePager(rail,()=>[...rail.children].slice(0,experience.length),motion);
 let run=!motion.matches,last=performance.now(),delta=0,railHold=false,railResume=0;
 rail.addEventListener("pointerdown",()=>{railHold=true;delta=0});
 function releaseRail(){if(railHold){railHold=false;railResume=performance.now()+1000}}
@@ -258,9 +311,17 @@ addEventListener("pointerup",releaseRail);addEventListener("pointercancel",relea
 rail.addEventListener("touchend",releaseRail,{passive:true});
 function labelRail(){toggle.textContent=run?'Ⅱ':'▶';toggle.setAttribute('aria-label',(run?'Pause':'Play')+' carousel')}
 toggle.onclick=()=>{run=!run;labelRail()};labelRail();
-for(const [key,dir] of [['prev',-1],['next',1]])document.getElementById(key).onclick=()=>delta+=dir*rail.firstChild.getBoundingClientRect().width;
+for(const [key,dir] of [['prev',-1],['next',1]])document.getElementById(key).onclick=()=>{
+ if(mobileExperience.matches){delta=0;railPager.step(dir)}
+ else delta+=dir*rail.firstChild.getBoundingClientRect().width;
+};
 function tickRail(now){
 const dt=Math.min(50,now-last),width=rail.children[3].offsetLeft-rail.children[0].offsetLeft;last=now;
+if(mobileExperience.matches){
+ const rect=rail.getBoundingClientRect(),inZone=rect.top<innerHeight*.85&&rect.bottom>innerHeight*.15;
+ railPager.tick(now,run&&!motion.matches&&!panel.open&&!railHold&&now>=railResume&&!rail.querySelector(':focus-visible')&&inZone&&!document.hidden);
+ pos=rail.scrollLeft;requestAnimationFrame(tickRail);return;
+}
 if(railHold||now<railResume){pos=rail.scrollLeft;requestAnimationFrame(tickRail);return}
 if(Math.abs(delta)>.01){const d=motion.matches?delta:delta*(1-Math.exp(-dt/90));pos+=d;delta-=d}
 else if(run&&!panel.open&&!rail.matches(':hover')&&!rail.querySelector(':focus-visible'))pos+=dt*.032;
@@ -268,6 +329,26 @@ if(width>0)pos=((pos%width)+width)%width;rail.scrollLeft=pos;requestAnimationFra
 requestAnimationFrame(tickRail)
 }
 
+/* Native swipe and snap on small screens, with a dwell between auto-advances. */
+function mobilePager(track,getItems,motion){
+ let nextAt=0,target=-1,movingUntil=0;
+ function step(dir,now=performance.now()){
+  const items=getItems();if(!items.length)return;
+  const offsets=items.map(item=>item.offsetLeft-items[0].offsetLeft);
+  const nearest=offsets.reduce((best,left,i)=>Math.abs(left-track.scrollLeft)<Math.abs(offsets[best]-track.scrollLeft)?i:best,0);
+  const current=now<movingUntil&&target>=0?target:nearest;
+  target=(current+dir+items.length)%items.length;
+  track.scrollTo({left:offsets[target],behavior:motion.matches?'instant':'smooth'});
+  movingUntil=now+700;nextAt=now+5000;
+ }
+ function tick(now,enabled){
+  if(!enabled){nextAt=now+5000;return}
+  if(!nextAt)nextAt=now+5000;
+  if(now>=nextAt)step(1,now);
+ }
+ track.addEventListener('pointerdown',()=>{target=-1;movingUntil=0;nextAt=performance.now()+5000},{passive:true});
+ return {step,tick};
+}
 const nameplate=document.querySelector('h1'), cue=document.querySelector('header a'), reduced=matchMedia('(prefers-reduced-motion: reduce)'),cards=[...document.querySelectorAll('article a[data-info]')];
 (()=>{
 const canvas=document.querySelector('#bits'),ctx=canvas.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -365,6 +446,7 @@ document.querySelectorAll('nav a[data-section],footer a[data-section]').forEach(
 cue.onclick=e=>{e.preventDefault();history.replaceState(null,'','/work');document.querySelector('main').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})};
 const mobileWork=matchMedia('(max-width:740px)'),workRail=document.querySelector('#work article');
 const slots=cards.map(a=>a.parentNode);
+const workPager=mobilePager(workRail,()=>slots,reduced);
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return;observer.unobserve(target);
  if(!mobileWork.matches&&!reduced.matches)target.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
@@ -374,10 +456,14 @@ let copies=[],held=false,lastWork=0,workPos=0,workFrame=0,workRun=!reduced.match
 const workToggle=document.querySelector("#playWork");
 function labelWork(){workToggle.textContent=workRun?"Ⅱ":"▶";workToggle.setAttribute("aria-label",(workRun?"Pause":"Play")+" projects")}
 workToggle.onclick=()=>{workRun=!workRun;labelWork()};labelWork();
-for(const [key,dir] of [["prevWork",-1],["nextWork",1]])document.getElementById(key).onclick=()=>{workResume=0;workDelta+=dir*(slots[1].offsetLeft-slots[0].offsetLeft)};
+for(const [key,dir] of [["prevWork",-1],["nextWork",1]])document.getElementById(key).onclick=()=>{
+ workResume=0;
+ if(mobileWork.matches){workDelta=0;workPager.step(dir)}
+ else workDelta+=dir*(slots[1].offsetLeft-slots[0].offsetLeft);
+};
 function setupWork(){
  copies.forEach(el=>el.remove());copies=[];workRail.scrollLeft=0;workPos=0;
- {slots.forEach(slot=>{const copy=slot.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);workRail.append(copy);copies.push(copy)})}
+ if(!mobileWork.matches){slots.forEach(slot=>{const copy=slot.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);workRail.append(copy);copies.push(copy)})}
 }
 function tickWork(now){
  const dt=Math.min(40,now-(lastWork||now));lastWork=now;
@@ -387,6 +473,8 @@ function tickWork(now){
  all.forEach(slot=>{const r=slot.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;active=slot}});
  const inZone=bounds.top<innerHeight*.75&&bounds.bottom>innerHeight*.25;
  all.forEach(slot=>slot.classList.toggle('work-active',inZone&&slot===active));
+ workPager.tick(now,workRun&&!reduced.matches&&!held&&now>=workResume&&!workRail.matches(":focus-within")&&inZone&&!document.hidden);
+ workPos=workRail.scrollLeft;workFrame=requestAnimationFrame(tickWork);return;
  }else slots.forEach(slot=>slot.classList.remove("work-active"));
  const bounds=workRail.getBoundingClientRect(),inZone=bounds.top<innerHeight*.75&&bounds.bottom>innerHeight*.25;
  const width=copies[0]?.offsetLeft-slots[0].offsetLeft;
