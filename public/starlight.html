@@ -220,10 +220,10 @@ body.tracking dialog button{cursor:pointer!important}
 body:has(dialog[open]) #cursor{display:none}
 @media(max-height:430px){dialog{padding:14px}dialog #company{font-size:25px;margin:0}dialog #story{font-size:14px;margin-top:8px}}
 </style><dialog aria-labelledby="company"><button aria-label="Close details" id="closeDetail">×</button><span class="label" id="dates"></span><h2 id="company"></h2><strong id="job"></strong><p id="story"></p></dialog>
-<aside id="about"><span class="label">About</span>
+<style>aside#about{filter:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:24px 6vw;align-items:start}#about>.label{grid-column:1/-1}#about .about-copy{min-width:0}#about .about-portrait{display:block;width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:12px;filter:grayscale(1);transition:filter .3s ease}#about .about-portrait:hover{filter:none}@media(max-width:740px){aside#about{grid-template-columns:1fr}#about .about-portrait{grid-row:2;max-width:200px}#about .about-copy{grid-row:3}}@media(hover:none){#about .about-portrait{filter:none}}@media(prefers-reduced-motion:reduce){#about .about-portrait{transition:none}}</style><aside id="about"><span class="label">About</span><div class="about-copy">
 <h2>Hi, I’m Liv<em>.</em></h2>
 <p class="intro">I went back to school for web design while working as a behavior technician. I thought I’d be learning how to make websites. <em>Then I got curious about everything behind the screen.</em></p>
-<div style="all:unset"><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><span class="links"><a href="/Olivia_Tang_Resume.pdf">View Resume ↗</a></span></div></aside>
+<div style="all:unset"><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><span class="links"><a href="/Olivia_Tang_Resume.pdf">View Resume ↗</a></span></div></div><img class="about-portrait" src="/olivia-portrait.jpg" alt="Olivia Tang" width="240" height="240" loading="lazy"></aside>
 <footer id="contact"><span class="label">Contact</span><h2>Let’s talk<em>.</em></h2>
 <span class="links"><a href="mailto:oliviatang.ot@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn ↗</a><a href="/" data-section="home">Back to top ↑</a></span></footer>
 <script>
@@ -302,7 +302,8 @@ function paint(t){
  id=0;if(!visible||document.hidden)return;
  if(!still.matches&&t-last<45){start();return}
  last=t;ctx.clearRect(0,0,w,h);
- const near=(a,b)=>Math.max(0,1-Math.hypot(a-mx,b-my)/150);
+ const staticSky=matchMedia('(hover: none), (pointer: coarse)').matches;
+ const near=(a,b)=>staticSky?Math.max(0,1-Math.hypot(a-w*.68,b-h*.28)/(Math.min(w,h)*.65)):Math.max(0,1-Math.hypot(a-mx,b-my)/150);
  for(const [[a,b],[c,d]] of segments){
  const glow=Math.max(near(a,b),near(c,d),near((a+c)/2,(b+d)/2));
  if(glow<.13)continue;
@@ -311,7 +312,7 @@ function paint(t){
  }
  for(const [a,b,m] of points){
  const glow=near(a,b),r=Math.max(.65,2.25-.385*m)+glow*.45*(w<600?.76:1);
- ctx.fillStyle='rgba(246,248,255,'+Math.min(1,.92-.126*m+.4*glow+(still.matches?0:.104*Math.sin(t*.0014+a)))+')';
+ ctx.fillStyle='rgba(246,248,255,'+Math.min(1,.92-.126*m+.4*glow+(still.matches||staticSky?0:.104*Math.sin(t*.0014+a)))+')';
  ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fill();
  if(r>1.15){
  const halo=ctx.createRadialGradient(a,b,0,a,b,r*5);
