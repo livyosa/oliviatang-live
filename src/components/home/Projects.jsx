@@ -1,4 +1,5 @@
-﻿import { Link } from "react-router-dom";
+﻿import { AbaPreview } from "../../pages/AbaCaseStudy";
+import { Link } from "react-router-dom";
 import planner from "../../assets/images/screens/daily-planner.png";
 import focus from "../../assets/images/screens/focus-timer.png";
 import progress from "../../assets/images/screens/weekly-progress.png";
@@ -28,7 +29,7 @@ function ProjectCard({ to, title, description, background, children }) {
           </span>
         </div>
       </Link>
-      <Link to={to + "?demo=1"} aria-label={"Try " + title + " demo"}
+      <Link to={to === "/aba-companion" ? to + "#demo" : to + "?demo=1"} aria-label={"Try " + title + " demo"}
         className="absolute top-0 left-1/2 -translate-x-1/2 py-2 group rounded-full focus-visible:outline-offset-2">
         <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-md ring-1 ring-black/10 group-hover:bg-slate-900 group-hover:text-white">
           <svg aria-hidden="true" width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M1 1 9 6 1 11Z" /></svg>
@@ -57,6 +58,14 @@ export default function Projects() {
               <img src="/orbit/p3-follow-desktop.png" width="1440" height="900" alt="" className="w-[91%] rounded-lg shadow-2xl ring-1 ring-white/20" />
               <img src="/orbit/p3-follow-mobile.png" width="390" height="844" alt="" className="absolute bottom-0 right-0 w-[21%] rounded-[10%/5%] shadow-xl ring-2 ring-slate-500" />
             </div>
+          </ProjectCard>
+          <ProjectCard
+            to="/aba-companion"
+            title="ABA Companion"
+            description="Behavior technician workflow · UX/UI & development"
+            background="bg-gradient-to-br from-teal-50 via-teal-100 to-teal-300"
+          >
+            <div className="w-[70%] max-w-xs"><AbaPreview /></div>
           </ProjectCard>
           <ProjectCard
             to="/growthmind"
