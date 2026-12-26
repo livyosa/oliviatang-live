@@ -1,6 +1,24 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/starlight.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/",
+      "destination": "/starlight.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/starlight.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/starlight.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/starlight.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
