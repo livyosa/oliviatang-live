@@ -26,3 +26,12 @@ dist-ssr
 
 test-results/
 playwright-report/
+
+# Local secrets and private keys (do not commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

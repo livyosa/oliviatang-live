@@ -4,9 +4,10 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react(), {
     name: "portfolio-project-thumbnails",
-    async generateBundle(_, bundle) {
+    generateBundle: { order: "post", async handler(_, bundle) {
       const html = bundle["index.html"];
-      if (html && html.type === "asset") {
+      if (!html || html.type !== "asset") this.error("Expected built index.html before generating project pages");
+      {
         const base = String(html.source);
         const projects = [
           ["orbit","ORBIT — Space Visualization","Interactive satellite tracking, orbital visualization and QA.","orbit/p3-follow-desktop.png"],
@@ -30,7 +31,7 @@ export default defineConfig({
       for (const [name, file] of [["growthmind-focus.png","focus-timer.png"],["growthmind-habits.png","habit-list.png"]]) {
         this.emitFile({type:"asset",fileName:name,source:await readFile(new URL("./src/assets/images/screens/"+file,import.meta.url))});
       }
-    },
+    } },
   }],
   base: "/",
   build: {
