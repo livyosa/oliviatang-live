@@ -63,7 +63,7 @@ export default function Projects() {
             to="/aba-companion"
             title="ABA Companion"
             description="Behavior technician workflow · UX/UI & development"
-            background="bg-gradient-to-br from-teal-50 via-teal-100 to-teal-300"
+            background="bg-gradient-to-br from-[#faf7f2] via-[#ead9eb] to-[#c58ab7]"
           >
             <div className="w-[70%] max-w-xs"><AbaPreview /></div>
           </ProjectCard>
