@@ -21,12 +21,13 @@ h1 span,h2 span{color:var(--pv-accent)}.skip-link{position:fixed;top:6px;left:6p
 .section-top h2{font-size:11px;letter-spacing:.08em;color:var(--pv-muted);margin-bottom:12px}
 .experience-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0}
 .experience-list li{min-width:0;border-right:1px solid var(--pv-line)}.experience-list li:last-child{border:0}
-.experience-list button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;width:100%;min-height:76px;padding:6px 10px;background:transparent;color:var(--pv-ink);border:none;cursor:pointer;border-radius:8px}
-.experience-list button:hover{background:var(--pv-panel)}
-.company-mark{font-size:clamp(18px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.1;display:flex;align-items:center;justify-content:center;position:relative;width:min(100%,150px);height:34px;overflow:hidden}
+.experience-list button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;width:100%;min-height:90px;padding:7px 10px;background:transparent;color:var(--pv-ink);border:none;cursor:pointer;border-radius:8px}
+.experience-list button:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--pv-line)}
+.company-mark{font-size:clamp(18px,2.2vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.1;display:flex;align-items:center;justify-content:center;position:relative;width:min(100%,150px);height:52px;overflow:hidden}
 .company-mark img{width:100%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:invert(1) grayscale(1) contrast(1.6) url(#logo-alpha)}
-.company-mark.m0 img{top:74%;filter:grayscale(1) contrast(1.2) url(#logo-alpha);clip-path:inset(25% 0 49%)}
-.company-mark.m2 img{width:90%}
+.company-mark.m0 img{top:50%;transform:translate(-50%,-37.6%);filter:grayscale(1) contrast(1.2) url(#logo-alpha);clip-path:inset(25% 0 49%)}
+.company-mark.m1 img{width:min(100%,124px)}
+.company-mark.m2 img{width:100%}
 .cortica-mark{font-size:25px;font-weight:700;letter-spacing:-.035em}
 [data-theme="light"] .company-mark img{filter:invert(1) grayscale(1) contrast(1.6) url(#logo-alpha) brightness(0)}
 [data-theme="light"] .company-mark.m0 img{filter:grayscale(1) contrast(1.2) url(#logo-alpha) brightness(0)}
@@ -88,6 +89,8 @@ html[data-layout="readable"]{scroll-behavior:auto}
 .experience-controls button:disabled{opacity:.45;cursor:default}
 .experience-list[data-loop="true"]{display:flex;width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;scroll-behavior:auto}
 .experience-list[data-loop="true"]::-webkit-scrollbar{display:none}
+.experience-list[data-loop="true"]{mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.experience-list[data-loop="true"]:focus-within{mask-image:none}
 .experience-list[data-loop="true"] li{flex:0 0 25%;border:0;border-right:1px solid var(--pv-line)}
 .experience-list[data-loop="true"] button:focus-visible{outline-offset:-3px}
 .experience-list:not([data-loop="true"]) li[data-copy]{display:none}
