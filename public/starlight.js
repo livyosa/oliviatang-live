@@ -173,3 +173,26 @@ function activeNav(){
 }
 function wake(){if(!frame)frame=requestAnimationFrame(activeNav)}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);addEventListener('portfolio-view-change',wake);wake();
+
+// Keep scroll and touch gestures on the portfolio until the visitor opts in.
+(function setupOrbitZoom() {
+  const map = document.getElementById('orbit-map');
+  const toggle = document.getElementById('orbit-toggle');
+  const tip = document.getElementById('orbit-tip');
+  if (!map || !toggle || !tip) return;
+
+  function setZoom(enabled) {
+    map.inert = !enabled;
+    toggle.textContent = enabled ? 'Disable zoom' : 'Enable zoom';
+    tip.textContent = enabled ? 'Scroll or pinch to zoom the globe.' : 'Scroll the page, or enable zoom to explore ORBIT.';
+  }
+
+  toggle.addEventListener('click', () => setZoom(map.inert));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !map.inert) setZoom(false);
+    });
+    observer.observe(map.closest('.orbit-stage'));
+  }
+  window.addEventListener('pageshow', () => setZoom(false));
+})();
