@@ -26,6 +26,7 @@ export default function GrowthMindCaseStudy() {
   return (
     <>
       <GrowthMindHeader />
+      <main className="portfolio-case growthmind-case">
       <GrowthMindHero openDemo={setDemo} />
       <GrowthMindOverview />
       <GrowthMindImpact />
@@ -36,6 +37,7 @@ export default function GrowthMindCaseStudy() {
       {demo !== null && <GrowthMindDemo start={demo} onClose={() => setDemo(null)} />}
       <GrowthMindStyleGuide />
       <GrowthMindReflection />
+      </main>
       <GrowthMindFooter />
     </>
   );

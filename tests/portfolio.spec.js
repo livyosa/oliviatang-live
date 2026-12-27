@@ -84,3 +84,32 @@ for (const name of ["GrowthMind"]) {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 }
+
+test("portfolio preferences, work-first layout, and experience details", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/starlight.html");
+  await expect(page.locator("#work .project-card")).toHaveCount(2);
+  await expect(page.locator("#rail button")).toHaveCount(4);
+  await expect(page.getByRole("button", { name: /Riot Games Playtest Participant/ })).toBeVisible();
+  for (const theme of ["Light theme", "Dark theme"]) {
+    await page.getByRole("button", { name: theme, exact: true }).click();
+    await expect(page.getByRole("button", { name: theme, exact: true })).toHaveAttribute("aria-pressed", "true");
+    for (const layout of ["Readable", "Artistic"]) {
+      await page.getByRole("button", { name: layout, exact: true }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-layout", layout.toLowerCase());
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+  await page.getByRole("button", { name: "Light theme" }).click();
+  await page.getByRole("button", { name: "Readable", exact: true }).click();
+  await page.goto("/starlight.html");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-layout", "readable");
+  await page.locator('[data-experience="2"]').click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog").getByText("Playtest Participant")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -10,7 +10,7 @@ export default function OrbitCaseStudy() {
   return (
     <>
       <CaseHeader />
-      <main className="text-slate-100">
+      <main className="portfolio-case text-slate-100">
         <section className="bg-gradient-to-b from-[#17171b] to-[#142c49] pt-24 pb-6 text-center px-6">
           <p className="text-xs font-semibold tracking-widest text-blue-300">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ORBIT</h1>
           <p className="mt-4 text-lg text-slate-200">Designing a satellite tracker that shows how fresh its data is.</p>
