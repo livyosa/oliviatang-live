@@ -56,7 +56,10 @@ h1 span,h2 span{color:var(--pv-accent)}.skip-link{position:fixed;top:6px;left:6p
 .project-card{min-width:0}
 .project-image{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--pv-panel);border:1px solid var(--pv-line);border-radius:12px}
 .project-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
-.project-image:hover img{transform:scale(1.025)}.aba-image{background:#29232b}
+.project-image:hover img{transform:scale(1.025)}.aba-image{position:relative;isolation:isolate;background:radial-gradient(ellipse at 72% 12%,#e1b5d8,transparent 65%),linear-gradient(130deg,#af749f,#653a65 70%,#40213f)}
+.aba-image img{position:absolute;width:78%;height:auto;left:5%;top:14%;border-radius:2%/4%;box-shadow:0 8px 18px #24132255,0 0 0 1px #ffffff55}
+.aba-image img+img{top:auto;bottom:6%;left:auto;right:5%;width:22%;border-radius:12%/6%;box-shadow:0 0 0 2px #18131c,0 0 0 3px #bd9fb6,0 8px 16px #18091877}
+.aba-image img:nth-child(2){right:26%;width:19%;bottom:7%}
 .project-content{padding-top:19px}.project-meta{font-size:11px;letter-spacing:.06em}.project-content h3{font-size:clamp(27px,3vw,42px);margin:9px 0 10px}.project-content h3 span{font-size:.55em;color:var(--pv-accent)}
 .project-content>p:not(.project-meta){font-size:16px;line-height:1.6;color:var(--pv-muted);max-width:52ch}
 .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
@@ -227,7 +230,11 @@ html[data-layout="readable"] .static-intro{display:block}
       <div class="project-content"><p class="project-meta">Product Design · Development · QA</p><h3><a href="#orbit">ORBIT <span aria-hidden="true">↓</span></a></h3><p>Follow a simulated satellite and see when its orbital data was last updated.</p><div class="project-actions"><a class="primary-action" href="#orbit">Case study <span aria-hidden="true">↓</span></a><a href="#orbit-tracker" aria-label="Track a satellite in ORBIT">Try prototype <span aria-hidden="true">↓</span></a></div></div>
     </article>
     <article class="project-card">
-      <a class="project-image aba-image" href="#aba-companion" aria-label="ABA Companion case study"><img src="/aba-session.webp" alt="ABA Companion behavior tracking and session documentation interface" loading="lazy"></a>
+      <a class="project-image aba-image" href="#aba-companion" aria-label="ABA Companion case study">
+        <img src="/aba-session.webp" alt="ABA Companion desktop session workspace" loading="lazy">
+        <img src="/aba-mobile/aba-mobile-schedule.webp" alt="Mobile schedule" loading="lazy">
+        <img src="/aba-mobile/aba-mobile-session.webp" alt="Mobile visual schedule and behavior tracking" loading="lazy">
+      </a>
       <div class="project-content"><p class="project-meta">Product Design · Development</p><h3><a href="#aba-companion">ABA Companion <span aria-hidden="true">↓</span></a></h3><p>Less time navigating. More attention to care. A workflow designed for behavior technicians.</p><div class="project-actions"><a class="primary-action" href="#aba-companion">Case study <span aria-hidden="true">↓</span></a><a href="#aba-demo" aria-label="Try ABA Companion demo">Try prototype <span aria-hidden="true">↓</span></a></div></div>
     </article>
     <article class="project-card">
