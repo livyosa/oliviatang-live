@@ -178,7 +178,7 @@ html[data-layout="readable"] .static-intro{display:block}
 .phone-story p{color:var(--pv-muted);max-width:64ch}
 .phone-story ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 2vw;list-style:none;padding:0;margin:24px 0}
 .phone-story .try-screen{cursor:pointer;background:none;border:none;padding:0;text-align:left;width:100%;display:block;font-size:14px;font-weight:500;color:var(--pv-ink)}
-.phone-story img{width:100%;height:auto;display:block;border-radius:7%/4%;border:1px solid var(--pv-line);margin-bottom:12px}
+.phone-story img{width:100%;height:auto;aspect-ratio:716/1303;object-fit:contain;background:#161319;display:block;border-radius:7%/4%;border:1px solid var(--pv-line);margin-bottom:12px}
 .try-screen:hover img{border-color:var(--pv-accent)}
 .try-screen small{display:block;font-size:14px;color:var(--pv-accent);margin-top:4px}
 #practice{padding:14px;width:min(94vw,420px);max-height:96dvh;text-align:center;overscroll-behavior:contain}
@@ -276,8 +276,7 @@ html[data-layout="readable"] .static-intro{display:block}
   <section class="study" id="aba-companion" aria-labelledby="aba-companion-name">
     <div class="study-label"><span id="aba-companion-name">02 / ABA Companion</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,10 42,26 85,8 116,19 150,30"/><circle cx="4" cy="10" r="1.6" fill="currentColor"/><circle cx="42" cy="26" r="1.6" fill="currentColor"/><circle cx="85" cy="8" r="3" fill="currentColor"/><circle cx="116" cy="19" r="1.6" fill="currentColor"/><circle cx="150" cy="30" r="1.6" fill="currentColor"/></svg></div>
     <div class="study-lead"><h3>More room for care.</h3><p>As a behavior technician, I needed to record what happened without losing sight of the person in front of me. I designed a way to keep tracking within reach throughout a visit.</p></div>
-    <div class="study-tools" id="aba-demo"><span>Open a visit and record an observation. Use fictional data only.</span><a href="https://aba-companion.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen ↗</a></div>
-    <iframe title="ABA Companion interactive prototype" src="https://aba-companion.vercel.app" sandbox="allow-scripts allow-same-origin" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <div id="aba-demo"></div>
     <section class="phone-story" id="aba-mobile" aria-labelledby="phone-title">
       <h4 id="phone-title">A session on mobile</h4>
       <p>Behavior counts and timers stay in reach while the technician switches from the visual schedule to the safety plan. Choose “Try it” below a screen to practice in the working app.</p>
@@ -309,7 +308,7 @@ html[data-layout="readable"] .static-intro{display:block}
 <dialog id="practice" aria-labelledby="practice-title" aria-describedby="practice-tip">
   <button type="button" aria-label="Close practice" id="practice-close">×</button>
   <h2 id="practice-title"></h2>
-  <small id="practice-tip">Practice mode · Fictional data only · Changes reset on close.</small>
+  <small id="practice-tip">Guided practice · Only task controls are active. Close to reset.</small>
   <div class="practice-screen">
     <iframe title="ABA Companion practice app" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
     <div class="success" hidden><strong>✓ Nice job!</strong><span></span></div>
