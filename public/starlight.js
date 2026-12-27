@@ -137,11 +137,11 @@ function paint(t){
  }
  for(const [a,b,m] of points){
  const glow=near(a,b),r=Math.max(.65,2.25-.385*m)+glow*.45*(w<600?.76:1);
- ctx.fillStyle=(light?'rgba(90,76,132,':'rgba(246,248,255,')+Math.min(1,.92-.126*m+.4*glow+(still.matches||staticSky?0:.104*Math.sin(t*.0014+a)))+')';
+ ctx.fillStyle=(light?'rgba(90,76,132,':'rgba(243,240,235,')+Math.min(1,.92-.126*m+.4*glow+(still.matches||staticSky?0:.104*Math.sin(t*.0014+a)))+')';
  ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fill();
  if(r>1.15&&!light){
  const halo=ctx.createRadialGradient(a,b,0,a,b,r*5);
- halo.addColorStop(0,'rgba(233,241,255,.38)');halo.addColorStop(.38,'rgba(220,232,255,.08)');halo.addColorStop(1,'rgba(225,236,255,0)');
+ halo.addColorStop(0,'rgba(212,190,152,.30)');halo.addColorStop(.38,'rgba(212,190,152,.075)');halo.addColorStop(1,'rgba(212,190,152,0)');
  ctx.fillStyle=halo;ctx.fillRect(a-5*r,b-5*r,10*r,10*r)
  }
  }

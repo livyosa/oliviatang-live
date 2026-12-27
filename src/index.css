@@ -194,7 +194,7 @@ body {
 /* Shared portfolio navigation; remain in normal document flow to prevent overlap. */
 .case-nav-header{position:sticky;top:0;z-index:999;background:var(--pv-nav);color:var(--pv-ink);border-bottom:1px solid var(--pv-line);backdrop-filter:blur(14px)}
 .case-nav{min-height:72px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(14px,3vw,42px);padding:10px max(5vw,20px)}
-.case-brand{font-size:26px;font-weight:700;letter-spacing:-.1em;justify-self:start}.case-brand span{font-size:14px;vertical-align:top;color:var(--pv-accent);margin-left:5px}
+.case-brand{font-size:26px;font-weight:700;letter-spacing:-.1em;justify-self:start}.case-brand span{font-size:14px;vertical-align:top;color:var(--pv-gold);margin-left:5px}
 .case-nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,36px);font-size:14px}.case-nav-links a{padding-block:9px}
 .case-nav a:hover{color:var(--pv-accent)}
 html[data-theme="dark"] body,html[data-theme="dark"]{background:var(--pv-bg);color:var(--pv-ink)}
@@ -203,7 +203,7 @@ html[data-theme="light"] body,html[data-theme="light"]{background:var(--pv-bg);c
 .portfolio-case section[id]{scroll-margin-top:100px}
 html[data-theme="light"] .portfolio-case{color:var(--pv-ink)}
 html[data-theme="light"] .portfolio-case>section:not(#tracker){background:var(--pv-bg);color:var(--pv-ink);border-bottom:1px solid var(--pv-line)}
-html[data-theme="light"] .portfolio-case>section:not(#tracker):nth-child(odd){background:#efedf0}
+html[data-theme="light"] .portfolio-case>section:not(#tracker):nth-child(odd){background:#ECE7E2}
 html[data-theme="light"] .portfolio-case>section:not(#tracker) :is([class*="bg-[#202024]"],[class*="bg-[#19191d]"],[class*="bg-[#19212c]"],[class*="bg-[#392b39]"],[class*="bg-[#0d2445]"],[class*="bg-white/10"]){background:var(--pv-panel);color:var(--pv-ink)}
 html[data-theme="light"] .portfolio-case>section:not(#tracker) :is([class*="text-slate-100"],[class*="text-slate-200"],[class*="text-slate-300"],[class*="text-slate-400"],[class*="text-gray-300"],[class*="text-gray-400"],[class*="text-white"]:not([class*="bg-blue-600"]):not([class*="bg-[#63375e]"])){color:var(--pv-muted)}
 html[data-theme="light"] .portfolio-case>section:not(#tracker) :is([class*="text-blue-200"],[class*="text-blue-300"]){color:#24598d}
@@ -222,3 +222,12 @@ html[data-theme="light"] .growthmind-case>section :is([class*="text-gray-100"],[
 html[data-theme="light"] .growthmind-case>section [class*="text-[#b6c9a7]"]{color:#456331}
 html[data-theme="light"] .growthmind-case>section button[class*="bg-[#"]{color:white}
 html[data-theme="light"] .growthmind-case .growthmind-screen-label{color:var(--pv-muted)}
+
+/* Portfolio-wide celestial palette; leave embedded product UIs and branded design sections intact. */
+html[data-theme="dark"] .portfolio-case>section:first-child{background:linear-gradient(145deg,var(--pv-bg),var(--pv-panel));color:var(--pv-ink)}
+html[data-theme="dark"] .portfolio-case>section[class*="bg-[#202024]"]{background:var(--pv-bg);color:var(--pv-ink)}
+html[data-theme="dark"] .portfolio-case>section[class*="bg-[#19191d]"]{background:var(--pv-panel);color:var(--pv-ink)}
+html[data-theme="dark"] .portfolio-case>section:not(#tracker) :is([class*="bg-[#202024]"],[class*="bg-[#19191d]"]){background:#101728;color:var(--pv-ink)}
+html[data-theme="dark"] footer.bg-\[\#151619\]{background:var(--pv-bg);color:var(--pv-muted);border-color:var(--pv-line)}
+html[data-theme="dark"] footer.bg-\[\#151619\] .text-white{color:var(--pv-ink)}
+.case-nav :focus-visible{outline-color:var(--pv-accent)}
