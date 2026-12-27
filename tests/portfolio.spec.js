@@ -23,7 +23,7 @@ test("browse both projects and open ORBIT directly", async ({ page }) => {
     await expect(page.getByText(value, { exact: true })).toBeVisible();
   }
   const main = page.getByRole("main");
-  await expect(main.locator("img")).toHaveCount(7);
+  await expect(main.locator("img")).toHaveCount(0);
   for (const img of await main.locator("img").all()) {
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el => el.decode());
@@ -50,28 +50,28 @@ test("explore the GrowthMind prototype", async ({ page }) => {
   await expect(demo).toHaveCount(0);
 });
 
-test("navigate ORBIT hotspots and the screen gallery", async ({ page }) => {
-  await page.route("https://fonts.googleapis.com/**", route => route.abort());
-  await page.goto("/orbit");
-  await page.getByRole("button", { name: "Try the demo" }).click();
-  const demo = page.getByRole("dialog");
-  const view = demo.locator("img");
-  for (const name of ["Telemetry", "Earth", "Orbit", "200 AU", "Sun", "Radius"]) {
-    await view.evaluate(el => el.decode());
-    await demo.getByRole("button",{name, exact:true}).last().click({timeout:3000});
-  }
-  await expect(demo.getByText(/Solar radius/)).toBeVisible();
-  await demo.getByRole("button",{name:"Mars",exact:true}).click();
-  await view.evaluate(el => el.decode());
-  await demo.getByRole("button",{name:"Surface"}).click();
-  await expect(demo.getByText(/Valles Marineris/)).toBeVisible();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button",{name:/Explore mobile screen: Follow/}).click({timeout:3000});
-  await expect(view).toHaveAttribute("alt","ISS console preview");
-  await demo.getByText(/Close/).click();
-});
+for (const url of ["/orbit#tracker", "/orbit?demo=1"]) {
+  test("inline ORBIT tracker " + url, async ({ page }) => {
+    await page.goto(url);
+    const tracker = page.locator("#tracker");
+    await expect(tracker).toBeInViewport();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await tracker.getByRole("combobox").selectOption("1");
+    await expect(tracker.getByRole("img")).toHaveAccessibleName(/GPS BIII-1/);
+    const slider = tracker.getByRole("slider");
+    await slider.press("ArrowRight");
+    await expect(slider).toHaveValue("61");
+    await tracker.getByRole("button",{name:"Play"}).click();
+    await expect(slider).not.toHaveValue("61");
+    await tracker.getByRole("button",{name:"Pause"}).click();
+    await slider.press("End");
+    await tracker.getByRole("button",{name:"Replay"}).click();
+    await expect(slider).toHaveValue("0");
+    expect(await tracker.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+}
 
-for (const name of ["ORBIT", "GrowthMind"]) {
+for (const name of ["GrowthMind"]) {
   test(name + " homepage demo link survives refresh", async ({ page }) => {
     await page.route("https://fonts.googleapis.com/**", route => route.abort());
     await page.goto("/");

@@ -14,10 +14,14 @@
     "test:security": "node --test scripts/security-check.mjs"
   },
   "dependencies": {
+    "d3-geo": "^3.1.2",
     "framer-motion": "^12.23.26",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "satellite.js": "^6.0.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
