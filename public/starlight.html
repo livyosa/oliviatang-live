@@ -127,6 +127,56 @@ html[data-layout="readable"]{scroll-behavior:auto}
 html[data-layout="readable"] .rotating-intro{display:none}
 html[data-layout="readable"] .static-intro{display:block}
 @media(prefers-reduced-motion:reduce){.rotating-track{animation:none}}
+/* Project index and in-page studies */
+@media(min-width:1000px){
+  [data-layout="artistic"] .projects-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+  .project-content h3{font-size:clamp(28px,2.45vw,38px)}
+}
+.growth-art{display:flex;justify-content:center;gap:4%;background:linear-gradient(135deg,#d6dfae,#819665);padding:5% 0}
+.growth-art img{width:auto;height:100%;border-radius:8%/4%;box-shadow:0 7px 16px #12271733}
+.growth-art img:first-child{transform:translateY(6%) rotate(-6deg)}
+.growth-art img:last-child{transform:translateY(-2%) rotate(5deg)}
+.study{position:relative;isolation:isolate;margin-top:clamp(54px,8vw,116px);border-top:1px solid var(--pv-line)}
+.study::before{content:"";position:absolute;inset:0 -5vw;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 44% at 76% 30%,var(--tint),transparent)}
+#orbit{--tint:#387fdc33}
+#aba-companion{--tint:#ba579733}
+#growthmind{--tint:#8bae6d28}
+.study-label,.study-tools,.study-end{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.study-label{padding:24px 0;color:var(--pv-gold);font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.study-label svg{width:155px;height:38px}
+.study-lead{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px 6vw;margin:16px 0 40px}
+.study-lead h3{font-size:clamp(40px,5vw,78px);text-wrap:balance}
+.study-lead p,.study-notes p{max-width:60ch;line-height:1.7;color:var(--pv-muted);font-size:clamp(16px,1.3vw,19px)}
+.study-tools{font-size:14px;color:var(--pv-muted);margin-bottom:10px}
+.study a{font-size:14px;font-weight:700;display:inline-flex;align-items:center;min-height:44px;color:var(--pv-accent)}
+.study a:hover,.study summary:hover{text-decoration:underline;text-underline-offset:4px}
+.study iframe{width:100%;display:block;height:clamp(560px,76svh,900px);background:#101421;border-radius:14px;border:1px solid var(--pv-line)}
+.study details{margin-top:24px;border-block:1px solid var(--pv-line)}
+.study summary{cursor:pointer;font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:-.03em;padding:22px 0;list-style:none}
+.study summary::-webkit-details-marker{display:none}
+.study summary::after{content:"+";float:right;color:var(--pv-gold)}
+.study details[open] summary::after{content:"−"}
+.study-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:10px 0 34px}
+.study-notes h4{font-size:18px;margin:0 0 8px}
+.study-notes p{font-size:16px}
+.study-end{margin-top:14px}
+.study-end a:first-child{color:var(--pv-muted)}
+.study-gallery{display:flex;justify-content:center;gap:6vw}
+.study-gallery figure{margin:0;width:min(45%,270px);text-align:center}
+.study-gallery img{display:block;width:100%;height:auto;border-radius:9%/4.5%}
+.study-gallery figcaption{margin-top:14px;color:var(--pv-muted)}
+[data-layout="readable"] .study{margin-top:44px}
+[data-layout="readable"] .study::before,[data-layout="readable"] .study-label svg{display:none}
+[data-layout="readable"] .study-lead h3{font-size:36px;letter-spacing:-.03em}
+@media(max-width:850px){
+  .study-lead,.study-notes{grid-template-columns:1fr;gap:20px}
+  .study-lead{margin:4px 0 24px}
+  .study-label svg{width:78px}
+  .study-tools,.study-end{gap:4px 14px}
+  .study summary{padding-right:24px;position:relative}
+  .study summary::after{position:absolute;right:0;top:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script src="/portfolio-view.js"></script>
 </head><body class="portfolio-home">
@@ -152,17 +202,74 @@ html[data-layout="readable"] .static-intro{display:block}
   </ul>
 </section>
 <main id="work" aria-labelledby="work-title">
-  <div class="section-heading"><h2 id="work-title">Selected work<span>.</span></h2></div>
+  <div class="section-heading"><h2 id="work-title">Selected work<span>.</span></h2><p>Three projects about where we put our attention.</p></div>
   <div class="projects-list">
     <article class="project-card">
-      <a class="project-image orbit-image" href="/orbit" aria-label="ORBIT case study"><img src="/orbit/p3-follow-desktop.png" alt="ORBIT satellite tracking interface" fetchpriority="high"></a>
-      <div class="project-content"><p class="project-meta">Product Design · Development · QA</p><h3><a href="/orbit">ORBIT <span aria-hidden="true">↗</span></a></h3><p>Tracking satellites in real time, with clear data freshness and orbital visualization.</p><div class="project-actions"><a class="primary-action" href="/orbit">Case study <span aria-hidden="true">↗</span></a><a href="/orbit#tracker" aria-label="Track a satellite in ORBIT">Try prototype <span aria-hidden="true">↗</span></a></div></div>
+      <a class="project-image orbit-image" href="#orbit" aria-label="ORBIT case study"><img src="/orbit/p3-follow-desktop.png" alt="ORBIT satellite tracking interface" fetchpriority="high"></a>
+      <div class="project-content"><p class="project-meta">Product Design · Development · QA</p><h3><a href="#orbit">ORBIT <span aria-hidden="true">↓</span></a></h3><p>Follow a simulated satellite and see when its orbital data was last updated.</p><div class="project-actions"><a class="primary-action" href="#orbit">Case study <span aria-hidden="true">↓</span></a><a href="#orbit-tracker" aria-label="Track a satellite in ORBIT">Try prototype <span aria-hidden="true">↓</span></a></div></div>
     </article>
     <article class="project-card">
-      <a class="project-image aba-image" href="/aba-companion" aria-label="ABA Companion case study"><img src="/aba-session.webp" alt="ABA Companion behavior tracking and session documentation interface" loading="lazy"></a>
-      <div class="project-content"><p class="project-meta">Product Design · Development</p><h3><a href="/aba-companion">ABA Companion <span aria-hidden="true">↗</span></a></h3><p>Less time navigating. More attention to care. A workflow designed for behavior technicians.</p><div class="project-actions"><a class="primary-action" href="/aba-companion">Case study <span aria-hidden="true">↗</span></a><a href="/aba-companion#demo" aria-label="Try ABA Companion demo">Try prototype <span aria-hidden="true">↗</span></a></div></div>
+      <a class="project-image aba-image" href="#aba-companion" aria-label="ABA Companion case study"><img src="/aba-session.webp" alt="ABA Companion behavior tracking and session documentation interface" loading="lazy"></a>
+      <div class="project-content"><p class="project-meta">Product Design · Development</p><h3><a href="#aba-companion">ABA Companion <span aria-hidden="true">↓</span></a></h3><p>Less time navigating. More attention to care. A workflow designed for behavior technicians.</p><div class="project-actions"><a class="primary-action" href="#aba-companion">Case study <span aria-hidden="true">↓</span></a><a href="#aba-demo" aria-label="Try ABA Companion demo">Try prototype <span aria-hidden="true">↓</span></a></div></div>
+    </article>
+    <article class="project-card">
+      <a class="project-image growth-art" href="#growthmind" aria-label="GrowthMind case study">
+        <img src="/growthmind-habits.png" loading="lazy" alt=""><img src="/growthmind-focus.png" loading="lazy" alt="">
+      </a>
+      <div class="project-content"><p class="project-meta">UX Research · UI Design</p><h3><a href="#growthmind">GrowthMind <span aria-hidden="true">↓</span></a></h3><p>Build a daily habit and see your progress reflected in a growing digital plant.</p>
+      <div class="project-actions"><a class="primary-action" href="#growthmind">Case study ↓</a><a href="#growth-screens">View screens ↓</a></div></div>
     </article>
   </div>
+
+  <section class="study" id="orbit" aria-labelledby="orbit-name">
+    <div class="study-label"><span id="orbit-name">01 / ORBIT</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,25 42,9 85,27 116,16 150,5"/><circle cx="4" cy="25" r="1.6" fill="currentColor"/><circle cx="42" cy="9" r="3" fill="currentColor"/><circle cx="85" cy="27" r="1.6" fill="currentColor"/><circle cx="116" cy="16" r="1.6" fill="currentColor"/><circle cx="150" cy="5" r="1.6" fill="currentColor"/></svg></div>
+    <div class="study-lead"><h3>Making space accessible.</h3><p>A satellite can keep moving on a map even when its data is hours old. I designed ORBIT so you can follow a satellite and check how fresh its position is.</p></div>
+    <div class="study-tools" id="orbit-tracker"><span>Interactive simulation · 10 sample satellites. Select one to trace its path.</span><a href="https://orbit-neon-tau.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen ↗</a></div>
+    <iframe title="ORBIT satellite simulation" src="https://orbit-neon-tau.vercel.app" sandbox="allow-scripts allow-same-origin" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <details>
+      <summary>Design decisions &amp; QA</summary>
+      <div class="study-notes">
+        <div><h4>Two clocks</h4><p>I separated simulation time from the last successful data refresh so motion alone wouldn’t imply a live feed.</p></div>
+        <div><h4>One selection</h4><p>Switch between map and globe without losing the selected satellite. Silver marks the last 30 minutes and orange traces the prediction.</p></div>
+        <div><h4>Testing the tracker</h4><p>The documented prototype passed 38 Chromium checks and 62 Node checks with fixed test data. Scientific accuracy still needs independent review.</p></div>
+      </div>
+    </details>
+    <div class="study-end"><a href="#work">↑ Selected work</a><a href="/orbit">Full case study ↗</a><a href="#aba-companion">ABA Companion ↓</a></div>
+  </section>
+
+  <section class="study" id="aba-companion" aria-labelledby="aba-companion-name">
+    <div class="study-label"><span id="aba-companion-name">02 / ABA Companion</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,10 42,26 85,8 116,19 150,30"/><circle cx="4" cy="10" r="1.6" fill="currentColor"/><circle cx="42" cy="26" r="1.6" fill="currentColor"/><circle cx="85" cy="8" r="3" fill="currentColor"/><circle cx="116" cy="19" r="1.6" fill="currentColor"/><circle cx="150" cy="30" r="1.6" fill="currentColor"/></svg></div>
+    <div class="study-lead"><h3>More room for care.</h3><p>As a behavior technician, I needed to record what happened without losing sight of the person in front of me. I designed a way to keep tracking within reach throughout a visit.</p></div>
+    <div class="study-tools" id="aba-demo"><span>Open a visit and record an observation. Use fictional data only.</span><a href="https://aba-companion.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen ↗</a></div>
+    <iframe title="ABA Companion interactive prototype" src="https://aba-companion.vercel.app" sandbox="allow-scripts allow-same-origin" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+    <details>
+      <summary>From session tracking to signed notes</summary>
+      <div class="study-notes">
+        <div><h4>During a visit</h4><p>Moving between a timer, visual schedule and session plan can interrupt recording. I kept tracking available alongside those tools.</p></div>
+        <div><h4>After a visit</h4><p>The prototype separates draft notes from signed records. A correction request preserves the signed version for review.</p></div>
+        <div><h4>What needs testing</h4><p>This concept draws on my experience. Mobile workflows, access controls, privacy and clinical suitability still need validation.</p></div>
+      </div>
+    </details>
+    <div class="study-end"><a href="#work">↑ Selected work</a><a href="/aba-companion">Full case study ↗</a><a href="#growthmind">GrowthMind ↓</a></div>
+  </section>
+
+  <section class="study" id="growthmind" aria-labelledby="growthmind-name">
+    <div class="study-label"><span id="growthmind-name">03 / GrowthMind</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,32 42,33 85,20 116,21 150,8"/><circle cx="4" cy="32" r="1.6" fill="currentColor"/><circle cx="42" cy="33" r="1.6" fill="currentColor"/><circle cx="85" cy="20" r="1.6" fill="currentColor"/><circle cx="116" cy="21" r="3" fill="currentColor"/><circle cx="150" cy="8" r="1.6" fill="currentColor"/></svg></div>
+    <div class="study-lead"><h3>Making small habits visible.</h3><p>It’s easy to miss progress when each day looks much like the last. Our team gave each completed habit a visible effect. A plant grows a little more every time.</p></div>
+    <div class="study-gallery" id="growth-screens">
+      <figure><img src="/growthmind-habits.png" width="319" height="655" loading="lazy" alt="GrowthMind habit list"><figcaption>Choose a habit</figcaption></figure>
+      <figure><img src="/growthmind-focus.png" width="319" height="649" loading="lazy" alt="GrowthMind focus timer"><figcaption>Start a focus session</figcaption></figure>
+    </div>
+    <details>
+      <summary>Research, interface design &amp; team lessons</summary>
+      <div class="study-notes">
+        <div><h4>My role</h4><p>I led research, persona development and UI design on a four-person team with Joshua, Kyle and Zaira in 2025.</p></div>
+        <div><h4>The design</h4><p>The habit list helps people decide what to do next. A timer supports a single session, while the plant shows progress over time.</p></div>
+        <div><h4>What I’d change</h4><p>We designed competing versions of the home screen. Next time I’d assign a screen owner and agree on type, colors and icons before splitting up the work.</p></div>
+      </div>
+    </details>
+    <div class="study-end"><a href="#work">↑ Selected work</a><a href="/growthmind">Full case study ↗</a><a href="#about">About me ↓</a></div>
+  </section>
 </main>
 <aside id="about" aria-labelledby="about-title"><div><p class="eyebrow">About</p><h2 id="about-title">Hi, I’m Liv<span>.</span></h2><p class="about-intro">I went back to school for web design while working as a behavior technician. I thought I’d be learning how to make websites. <em>Then I got curious about everything behind the screen.</em></p><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><a class="text-link" href="/Olivia_Tang_Resume.pdf">View resume ↗</a></div><img class="about-portrait" src="/olivia-portrait.jpg" alt="Olivia Tang" width="240" height="240" loading="lazy"></aside>
 <footer id="contact"><p class="eyebrow">Contact</p><h2>Let’s talk<span>.</span></h2><div class="footer-links"><a href="mailto:oliviatang.ot@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn ↗</a><a href="/" data-section="home">Back to top ↑</a></div></footer>
