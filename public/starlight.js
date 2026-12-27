@@ -196,3 +196,45 @@ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);a
   }
   window.addEventListener('pageshow', () => setZoom(false));
 })();
+
+// Target centers and sizes are percentages of the original mobile captures.
+(function setupMobilePractice() {
+  const tasks = {
+    schedule: ['Start Alex’s session.', 'Session started.', 50, 35.7, 86, 6.4],
+    session: ['Mark “Clean up” complete.', 'All four activities complete.', 49.5, 69, 84, 6],
+    safety: ['Stop the task refusal timer.', 'Timer stopped at 1:35.', 89.5, 50.8, 12, 5],
+    signature: ['Tap “Sign here” to add a demo mark.', 'Practice mark added.', 50, 47.8, 86, 18]
+  };
+  const modal = document.getElementById('practice');
+  const title = modal.querySelector('h2');
+  const target = modal.querySelector('.target');
+  const success = modal.querySelector('.success');
+  const status = modal.querySelector('[role=status]');
+  let timer;
+  document.querySelectorAll('.try-screen').forEach(button => {
+    button.addEventListener('click', () => {
+      const [task, result, x, y, w, h] = tasks[button.dataset.task];
+      const source = button.querySelector('img');
+      const img = modal.querySelector('img');
+      img.width = Number(source.getAttribute('width'));
+      img.height = Number(source.getAttribute('height'));
+      img.src = source.src;
+      title.textContent = task;
+      target.setAttribute('aria-label', task);
+      Object.assign(target.style, {left:x+'%', top:y+'%', width:w+'%', height:h+'%'});
+      success.querySelector('span').textContent = result;
+      success.hidden = true;
+      status.textContent = '';
+      target.hidden = false;
+      modal.showModal();
+    });
+  });
+  target.addEventListener('click', () => {
+    target.hidden = true;
+    success.hidden = false;
+    status.textContent = 'Nice job! ' + success.querySelector('span').textContent;
+    timer = setTimeout(() => modal.close(), 1700);
+  });
+  modal.querySelector('#practice-close').addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => clearTimeout(timer));
+})();
