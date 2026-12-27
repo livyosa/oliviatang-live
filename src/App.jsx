@@ -11,7 +11,7 @@ export default function App() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     const pages = {
-      "/": { title: "Olivia Tang | Product Designer & Developer | Los Angeles", description: "Olivia Tang is a Los Angeles-based product designer and developer focused on UX/UI design, React development, and quality assurance. Explore ORBIT, GrowthMind and ABA Companion." },
+      "/": { title: "Olivia Tang | Product Designer & Developer | Los Angeles", description: "Olivia Tang is a Los Angeles-based product designer and developer focused on UX/UI design, React development, and quality assurance. Explore ORBIT and ABA Companion." },
       "/aba-companion": { title: "ABA Companion — UX/UI Case Study | Olivia Tang", description: "Explore a behavior technician workflow design concept." },
       "/orbit": { title: "ORBIT — Space Tracking Case Study | Olivia Tang", description: "Explore ORBIT, Olivia Tang's space tracking product design and development case study." },
       "/growthmind": { title: "GrowthMind — UX/UI Case Study | Olivia Tang", description: "Explore Olivia Tang's GrowthMind UX/UI design case study." },
