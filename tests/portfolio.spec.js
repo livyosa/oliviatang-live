@@ -56,17 +56,11 @@ for (const url of ["/orbit#tracker", "/orbit?demo=1"]) {
     const tracker = page.locator("#tracker");
     await expect(tracker).toBeInViewport();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await tracker.getByRole("combobox").selectOption("1");
-    await expect(tracker.getByRole("img")).toHaveAccessibleName(/GPS BIII-1/);
-    const slider = tracker.getByRole("slider");
-    await slider.press("ArrowRight");
-    await expect(slider).toHaveValue("61");
-    await tracker.getByRole("button",{name:"Play"}).click();
-    await expect(slider).not.toHaveValue("61");
-    await tracker.getByRole("button",{name:"Pause"}).click();
-    await slider.press("End");
-    await tracker.getByRole("button",{name:"Replay"}).click();
-    await expect(slider).toHaveValue("0");
+    const monitor = tracker.locator('iframe[title="ORBIT interactive satellite monitor"]');
+    await expect(monitor).toBeVisible();
+    await expect(monitor).toHaveAttribute("src", "https://orbit-neon-tau.vercel.app");
+    await expect(tracker.getByRole("link", { name: /Open full screen/ })).toHaveAttribute("href", "https://orbit-neon-tau.vercel.app");
+    await expect(tracker.getByRole("heading", { name: "Explore ORBIT" })).toBeVisible();
     expect(await tracker.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
 }

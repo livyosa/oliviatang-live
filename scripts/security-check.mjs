@@ -17,6 +17,7 @@ test('global response headers enforce the browser security policy', () => {
   assert.deepEqual(csp['default-src'], ["'self'"]);
   assert.deepEqual(csp['script-src'], ["'self'"]);
   assert.deepEqual(csp['script-src-attr'], ["'none'"]);
+  assert.deepEqual(csp['frame-src'], ["https://aba-companion.vercel.app", "https://orbit-neon-tau.vercel.app"]);
   assert.deepEqual(csp['frame-ancestors'], ["'none'"]);
   assert.deepEqual(csp['object-src'], ["'none'"]);
   assert.deepEqual(csp['form-action'], ["'none'"]);
