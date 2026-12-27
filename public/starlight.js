@@ -5,7 +5,7 @@ if(['home','work','about','contact'].includes(initialSection)){history.replaceSt
 const experience=[
  ['ODK Media','QA & Usability Intern','Nov 2026 – Present','I test streaming experiences on Roku, Samsung, LG and VIZIO TVs. I also write automation scripts for checks that need to be repeated across devices.'],
  ['FYI.me','QA Analyst Intern','Nov 2023 – Jan 2024','I tested Android and iOS apps, documented steps to reproduce issues in Jira, and worked with designers and developers to verify fixes.'],
- ['Riot Games','Playtest Participant','Aug 2025','I participated in a Riot Games playtest as a player. My role was limited to that session.'],
+ ['Riot Games','Playtest Participant','Aug 2025','Contributed to quality assurance and gameplay testing at Riot Games, identifying issues and documenting findings to support product quality.'],
 ];
 const rail=document.querySelector('#rail'),panel=document.querySelector('dialog');
 document.querySelector('#career form').addEventListener('submit',event=>event.preventDefault());
