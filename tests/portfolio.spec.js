@@ -90,7 +90,7 @@ test("portfolio preferences, work-first layout, and experience details", async (
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/starlight.html");
   await expect(page.locator("#work .project-card")).toHaveCount(2);
-  await expect(page.locator("#rail button")).toHaveCount(4);
+  await expect(page.locator("#rail li:not([data-copy]) button")).toHaveCount(4);
   await expect(page.getByRole("button", { name: /Riot Games Playtest Participant/ })).toBeVisible();
   for (const theme of ["Light theme", "Dark theme"]) {
     await page.getByRole("button", { name: theme, exact: true }).click();
@@ -106,10 +106,27 @@ test("portfolio preferences, work-first layout, and experience details", async (
   await page.goto("/starlight.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("html")).toHaveAttribute("data-layout", "readable");
-  await page.locator('[data-experience="2"]').click();
+  await page.locator('li:not([data-copy]) [data-experience="2"]').click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog").getByText("Playtest Participant")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("artistic experience carousel moves, pauses and stays static in Readable mode", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/starlight.html");
+  const rail = page.locator("#rail");
+  await expect(rail).toHaveAttribute("data-loop", "true");
+  await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Pause carousel" }).click();
+  const pausedAt = await rail.evaluate(el => el.scrollLeft);
+  await page.waitForTimeout(250);
+  expect(await rail.evaluate(el => el.scrollLeft)).toBe(pausedAt);
+  await page.getByRole("button", { name: "Next company" }).click();
+  expect(await rail.evaluate(el => el.scrollLeft)).not.toBe(pausedAt);
+  await page.getByRole("button", { name: "Readable", exact: true }).click();
+  await expect(rail).toHaveAttribute("data-loop", "false");
+  await expect(page.getByRole("button", { name: "Play carousel" })).not.toBeVisible();
 });
