@@ -27,7 +27,7 @@ export default function OrbitTracker() {
           allow="fullscreen"
           allowFullScreen
         />
-        <p className="mt-3 text-sm text-slate-300">Original ORBIT application. Satellite availability depends on its data service; the interface reports when data is unavailable.</p>
+        <p className="mt-3 text-sm text-slate-300">Original ORBIT application · Interactive simulation with ten sample satellites, not live orbital positions.</p>
       </div>
     </section>
   );
