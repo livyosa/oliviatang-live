@@ -114,6 +114,19 @@ html[data-layout="readable"]{scroll-behavior:auto}
 .experience-list:not([data-loop="true"]) li[data-copy]{display:none}
 @media(max-width:820px){.experience-list[data-loop="true"] li{flex-basis:50%}}
 @media(max-width:460px){.section-top{gap:6px}.section-top h2{font-size:10px;letter-spacing:.04em}.experience-controls button{width:31px;height:34px}}
+
+/* Animated headline is an Artistic-only detail. Readable retains the original copy. */
+.rotating-intro{max-width:100%;line-height:1.2}
+.static-intro{display:none}
+.rotating-word{display:block;height:1.32em;overflow:hidden;color:var(--pv-accent);font-weight:700;line-height:1.32}
+.rotating-track{display:block;animation:heroWordRoll 15s infinite}
+.rotating-track>span{display:block;height:1.32em;white-space:nowrap}
+.rotating-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes heroWordRoll{0%,13%{transform:translateY(0)}16.666%,29.666%{transform:translateY(-1.32em)}33.333%,46.333%{transform:translateY(-2.64em)}50%,63%{transform:translateY(-3.96em)}66.666%,79.666%{transform:translateY(-5.28em)}83.333%,96.333%{transform:translateY(-6.6em)}100%{transform:translateY(-7.92em)}}
+.rotating-intro:hover .rotating-track{animation-play-state:paused}
+html[data-layout="readable"] .rotating-intro{display:none}
+html[data-layout="readable"] .static-intro{display:block}
+@media(prefers-reduced-motion:reduce){.rotating-track{animation:none}}
 </style>
 <script src="/portfolio-view.js"></script>
 </head><body class="portfolio-home">
@@ -126,7 +139,7 @@ html[data-layout="readable"]{scroll-behavior:auto}
 </nav>
 <div class="page-shell">
 <header id="home" class="intro-panel">
-  <div class="intro-name"><p class="eyebrow">Product Designer &amp; Developer</p><h1>Olivia Tang<span>.</span></h1><p class="headline">I design interfaces that make the next step clear.</p></div>
+  <div class="intro-name"><p class="eyebrow">Product Designer &amp; Developer</p><h1>Olivia Tang<span>.</span></h1><p class="headline rotating-intro">I design and build <span class="rotating-word" aria-hidden="true"><span class="rotating-track"><span>interfaces.</span><span>products.</span><span>websites.</span><span>apps.</span><span>games.</span><span>experiences.</span><span>interfaces.</span></span></span><span class="rotating-sr">interfaces, products, websites, apps, games and experiences.</span></p><p class="headline static-intro">I design interfaces that make the next step clear.</p></div>
   <div class="intro-detail"><p>UX/UI, front-end development and quality assurance.<span class="intro-location">Based in Los Angeles, CA.</span></p><p id="skyDate" class="sky-date">Los Angeles · Live sky</p></div>
 </header>
 <section id="career" aria-labelledby="experience-title">
