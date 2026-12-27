@@ -185,10 +185,9 @@ html[data-layout="readable"] .static-intro{display:block}
 #practice::backdrop{background:#070916dc}
 #practice h2{font-size:20px;letter-spacing:-.02em;line-height:1.25;text-align:left;margin:0 44px 0 0;min-height:44px;display:flex;align-items:center}
 #practice small{display:block;color:var(--pv-muted);margin:6px 0 12px}
-.practice-screen{position:relative;margin:auto;width:min(100%,35dvh)}
-.practice-screen img{display:block;width:100%;height:auto;border-radius:16px}
-#practice .target{float:none;position:absolute;border:2px solid #ffe2a4;box-shadow:0 0 0 3px #201328a8,0 0 0 999px #10081530;clip-path:inset(-5px round 14px);border-radius:10px;background:#ffdfa315;min-height:36px;min-width:38px;transform:translate(-50%,-50%)}
-#practice .target:focus-visible{outline:3px solid white;outline-offset:1px}
+.practice-screen{position:relative}
+.practice-screen iframe{display:block;width:100%;height:calc(90dvh - 125px);min-height:240px;border:0;border-radius:12px;background:var(--pv-bg)}
+.try-screen small{padding:10px 0;min-height:44px}
 #practice .success{position:absolute;inset:0;display:grid;place-content:center;gap:8px;background:#121021ed;color:white;border-radius:16px;padding:12px}
 #practice .success[hidden]{display:none}
 .success strong{font-size:26px;color:#dbcbff}
@@ -281,12 +280,12 @@ html[data-layout="readable"] .static-intro{display:block}
     <iframe title="ABA Companion interactive prototype" src="https://aba-companion.vercel.app" sandbox="allow-scripts allow-same-origin" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
     <section class="phone-story" id="aba-mobile" aria-labelledby="phone-title">
       <h4 id="phone-title">A session on mobile</h4>
-      <p>Behavior counts and timers stay in reach while the technician switches from the visual schedule to the safety plan. Pick a screen to try a one-tap task.</p>
+      <p>Behavior counts and timers stay in reach while the technician switches from the visual schedule to the safety plan. Choose “Try it” below a screen to practice in the working app.</p>
       <ol>
-        <li><button class="try-screen" data-task="schedule" aria-haspopup="dialog"><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-schedule.webp" alt="Scheduled visits and a pending note"><span>01</span>Daily schedule <small>Try it →</small></button></li>
-        <li><button class="try-screen" data-task="session" aria-haspopup="dialog"><img loading="lazy" width="716" height="1402" src="/aba-mobile/aba-mobile-session.webp" alt="Visual schedule with a behavior counter and running timer"><span>02</span>Active session <small>Try it →</small></button></li>
-        <li><button class="try-screen" data-task="safety" aria-haspopup="dialog"><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-safety.webp" alt="Expanded crisis plan with tracking controls still visible"><span>03</span>Safety panel <small>Try it →</small></button></li>
-        <li><button class="try-screen" data-task="signature" aria-haspopup="dialog"><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-signature.webp" alt="Practice signature field and note locking confirmation"><span>04</span>Sign &amp; lock <small>Try it →</small></button></li>
+        <li><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-schedule.webp" alt="Scheduled visits and a pending note"><button class="try-screen" data-task="schedule" aria-haspopup="dialog"><span>01</span>Daily schedule <small>Try it →</small></button></li>
+        <li><img loading="lazy" width="716" height="1402" src="/aba-mobile/aba-mobile-session.webp" alt="Visual schedule with a behavior counter and running timer"><button class="try-screen" data-task="session" aria-haspopup="dialog"><span>02</span>Active session <small>Try it →</small></button></li>
+        <li><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-safety.webp" alt="Expanded crisis plan with tracking controls still visible"><button class="try-screen" data-task="safety" aria-haspopup="dialog"><span>03</span>Safety panel <small>Try it →</small></button></li>
+        <li><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-signature.webp" alt="Practice signature field and note locking confirmation"><button class="try-screen" data-task="signature" aria-haspopup="dialog"><span>04</span>Sign &amp; lock <small>Try it →</small></button></li>
       </ol>
     </section>
     <details>
@@ -310,10 +309,9 @@ html[data-layout="readable"] .static-intro{display:block}
 <dialog id="practice" aria-labelledby="practice-title" aria-describedby="practice-tip">
   <button type="button" aria-label="Close practice" id="practice-close">×</button>
   <h2 id="practice-title"></h2>
-  <small id="practice-tip">Tap the highlighted area. Demo only, nothing is saved.</small>
+  <small id="practice-tip">Practice mode · Fictional data only · Changes reset on close.</small>
   <div class="practice-screen">
-    <img alt="">
-    <button type="button" class="target" autofocus></button>
+    <iframe title="ABA Companion practice app" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
     <div class="success" hidden><strong>✓ Nice job!</strong><span></span></div>
   </div>
   <div role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>

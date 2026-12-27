@@ -197,58 +197,42 @@ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);a
   window.addEventListener('pageshow', () => setZoom(false));
 })();
 
-// Target centers and sizes are percentages of the original mobile captures.
+// Only accept task completion from the current embedded practice app.
 (function setupMobilePractice() {
+  const origin = 'https://aba-companion.vercel.app';
   const tasks = {
-    schedule: ['Tap “Finish notes” for Riley.', 'You found Riley’s pending note.', 76.6, 54, 32, 6.5],
-    session: ['Mark “Clean up” complete.', 'All four activities complete.', 49.5, 69, 84, 6],
-    safety: ['Add one elopement using +.', 'Elopement count increased to 3.', 42.7, 50.7, 10, 5],
-    signature: ['Tap “Sign here” or “Cancel”.', 'Practice mark added.', 50, 47.8, 86, 18]
+    schedule: ['Open Riley’s “Finish notes”.', {notes:'Riley’s note is open.'}],
+    session: ['Mark “Clean up” complete.', {cleanup:'All four activities complete.'}],
+    safety: ['Add one elopement using +.', {count:'One occurrence recorded.'}],
+    signature: ['Draw a fictional mark and sign, or cancel.', {signed:'Practice note signed.', cancel:'Signing canceled.'}]
   };
   const modal = document.getElementById('practice');
-  const title = modal.querySelector('h2');
-  const target = modal.querySelector('.target');
-  const cancel = target.cloneNode(false);
-  cancel.removeAttribute('autofocus');
-  cancel.setAttribute('aria-label', 'Cancel signature');
-  Object.assign(cancel.style, {left:'17%', top:'73.4%', width:'20%', height:'6.4%'});
-  target.after(cancel);
+  const frame = modal.querySelector('iframe');
   const success = modal.querySelector('.success');
   const status = modal.querySelector('[role=status]');
-  let timer;
+  let task, timer;
   document.querySelectorAll('.try-screen').forEach(button => {
     button.addEventListener('click', () => {
-      const [task, result, x, y, w, h] = tasks[button.dataset.task];
-      const source = button.querySelector('img');
-      const img = modal.querySelector('img');
-      img.width = Number(source.getAttribute('width'));
-      img.height = Number(source.getAttribute('height'));
-      img.src = source.src;
-      title.textContent = task;
-      cancel.hidden = button.dataset.task !== 'signature';
-      modal.querySelector('#practice-tip').textContent = cancel.hidden
-        ? 'Tap the highlighted area. Demo only, nothing is saved.'
-        : 'Either choice works. No signature is saved.';
-      target.setAttribute('aria-label', cancel.hidden ? task : 'Sign here');
-      Object.assign(target.style, {left:x+'%', top:y+'%', width:w+'%', height:h+'%'});
-      success.querySelector('span').textContent = result;
+      task = button.dataset.task;
+      modal.querySelector('h2').textContent = tasks[task][0];
       success.hidden = true;
       status.textContent = '';
-      target.hidden = false;
+      frame.src = origin + '/?practice=' + task;
       modal.showModal();
     });
   });
-  function finish(event) {
-    if (!success.hidden) return;
-    if (event.currentTarget === cancel) success.querySelector('span').textContent = 'Signature canceled.';
-    cancel.hidden = true;
-    target.hidden = true;
+  window.addEventListener('message', ({source, origin:sender, data}) => {
+    if (!modal.open || !success.hidden || source !== frame.contentWindow || sender !== origin ||
+        data?.type !== 'aba-complete' || data.task !== task || !Object.hasOwn(tasks[task][1], data.action)) return;
+    const result = tasks[task][1][data.action];
+    success.querySelector('span').textContent = result;
     success.hidden = false;
-    status.textContent = 'Nice job! ' + success.querySelector('span').textContent;
+    status.textContent = 'Nice job! ' + result;
     timer = setTimeout(() => modal.close(), 1700);
-  }
-  target.addEventListener('click', finish);
-  cancel.addEventListener('click', finish);
+  });
   modal.querySelector('#practice-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => clearTimeout(timer));
+  modal.addEventListener('close', () => {
+    clearTimeout(timer);
+    frame.removeAttribute('src');
+  });
 })();
