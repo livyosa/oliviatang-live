@@ -1,4 +1,3 @@
-import { useState } from "react";
 import OrbitTracker from "./OrbitTracker";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
 import CaseFooter from "../components/growthmind/GrowthMindFooter";
@@ -8,7 +7,6 @@ const split = wrap + " grid md:grid-cols-[1fr_1.4fr] gap-6 items-start";
 const heading = "font-extrabold text-2xl uppercase tracking-wider";
 const band = "py-14";
 export default function OrbitCaseStudy() {
-  const [step, setStep] = useState(0);
   return (
     <>
       <CaseHeader />
@@ -43,12 +41,9 @@ export default function OrbitCaseStudy() {
                 ["Follow", "Trace the last 30 minutes in silver and the predicted path in orange."],
                 ["Inspect", "Compare the simulation clock with the source timestamp and last successful refresh."],
               ].map(([title, detail], index) => (
-                <li key={title}>
-                  <button type="button" aria-pressed={step===index} onClick={()=>setStep(index)}
-                    className={"h-full w-full rounded-xl border-2 p-5 text-left shadow-sm "+(step===index?"border-blue-300 bg-[#17365a]":"border-transparent bg-[#202024] hover:border-slate-500")}>
-                  <span className="text-xs font-bold text-blue-300">STEP {index + 1}{step===index?" · Selected":""}</span><span className="mt-2 block font-semibold">{title}</span>
-                  <span className="block text-slate-300">{detail}</span>
-                  </button>
+                <li key={title} className="rounded-xl bg-[#202024] p-5 shadow-sm">
+                  <span className="text-xs font-bold text-blue-300">STEP {index + 1}</span><h3 className="mt-2 font-semibold">{title}</h3>
+                  <p className="text-slate-300">{detail}</p>
                 </li>
               ))}
             </ol>
