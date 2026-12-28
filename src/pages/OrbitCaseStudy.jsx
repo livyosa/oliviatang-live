@@ -30,7 +30,7 @@ export default function OrbitCaseStudy() {
             <div className="space-y-5 text-gray-300">
               <p className="text-lg leading-relaxed">A satellite can keep moving on a map even when the app has stopped receiving new orbital data. I separated the simulation clock from the last retrieval time so viewers can tell the difference.</p>
               <blockquote className="border-l-4 border-blue-400 pl-5 text-lg italic text-blue-200">When was the data behind this position last updated?</blockquote>
-              <p>I designed the workflows and controls, built the interface with AI coding assistance and ran the regression suite.</p>
+              <p>My scope covered product design, interaction design, implementation and regression testing. The prototype explores how to communicate data freshness without interrupting exploration.</p>
             </div>
           </div>
         </section>
@@ -59,7 +59,7 @@ export default function OrbitCaseStudy() {
         <section className="py-16 bg-[#0d2445] text-white"><div className={wrap}><p className="text-sm font-semibold text-blue-200">05 / DESIGN ITERATIONS</p><h2 className="mt-3 text-3xl font-extrabold">From complexity to clarity</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{[["Ambiguous data freshness","Separate simulation and retrieval timestamps"],["Large changes in scale","Logarithmic zoom and distance presets"],["Crowded mobile scene","Collapsible inspector"],["Switching between objects","Consistent control placement"]].map(([before,after])=><div key={before} className="rounded-2xl bg-white/10 p-6"><p className="text-sm text-blue-200">Design challenge</p><p className="font-semibold">{before}</p><p className="mt-4 text-sm text-blue-200">Design response</p><p className="font-semibold">{after}</p></div>)}</div></div></section>
 
 
-        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
+        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">I prioritized continuity over adding more controls: the selected object, camera range and data freshness remain the focus across map, globe and inspector views. A collapsible inspector trades persistent detail for more viewing space on smaller screens.</p></div></section>
         <BrandSystem product="orbit"/>
 
         <section className={band + " bg-[#202024]"}>
@@ -97,7 +97,7 @@ export default function OrbitCaseStudy() {
                 </div>
               ))}
             </dl>
-            <p className="max-w-2xl text-gray-300">These results cover the pictured prototype. Playwright used fixed test data in Chromium. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
+            <p className="max-w-2xl text-gray-300">These results establish regression coverage for the prototype, not evidence of user comprehension or scientific accuracy. Playwright used fixed test data in Chromium. Next, I would observe users identifying stale data and switching views without losing their selected object. Independent scientific validation, fresh provider checks and visual review of Earth and Mars remain open.</p>
           </div>
         </section>
 
