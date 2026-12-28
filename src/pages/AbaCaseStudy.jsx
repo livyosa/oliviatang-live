@@ -24,8 +24,7 @@ const sections=[
  ["Validation and next steps","Test mobile and tablet workflows, keyboard accessibility, signature reset and role boundaries. Clinical validation, secure authentication, privacy review and production readiness remain outside this concept. AI suggestions require human approval; the on-device model has not been independently validated."]
 ];
 export default function AbaCaseStudy(){
- return <><CaseHeader/><main className="portfolio-case text-slate-100" style={{fontFamily:"Nunito Sans, system-ui, sans-serif"}}>
- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" />
+ return <><CaseHeader/><main className="portfolio-case text-slate-100">
  <section className="bg-gradient-to-b from-[#17171b] to-[#382437] pt-28 pb-16 text-center"><div className={wrap}><p className="text-xs font-semibold tracking-widest text-[#e3afd9]">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ABA Companion</h1><p className="mt-4 text-lg">Less time navigating. More attention to care.</p><p className="mt-3 text-sm text-slate-300">Independent concept · December 2026</p></div></section>
  <ToolsMethods product="aba"/>
  <PracticeGallery/>
