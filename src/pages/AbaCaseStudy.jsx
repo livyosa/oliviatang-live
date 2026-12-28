@@ -1,3 +1,4 @@
+import ToolsMethods from "./ToolsMethods";
 import BrandSystem from "./BrandSystem";
 import { useState, useEffect, useRef } from "react";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
@@ -23,8 +24,10 @@ const sections=[
  ["Validation and next steps","Test mobile and tablet workflows, keyboard accessibility, signature reset and role boundaries. Clinical validation, secure authentication, privacy review and production readiness remain outside this concept. AI suggestions require human approval; the on-device model has not been independently validated."]
 ];
 export default function AbaCaseStudy(){
- return <><CaseHeader/><main className="portfolio-case text-slate-100">
+ return <><CaseHeader/><main className="portfolio-case text-slate-100" style={{fontFamily:"Nunito Sans, system-ui, sans-serif"}}>
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" />
  <section className="bg-gradient-to-b from-[#17171b] to-[#382437] pt-28 pb-16 text-center"><div className={wrap}><p className="text-xs font-semibold tracking-widest text-[#e3afd9]">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ABA Companion</h1><p className="mt-4 text-lg">Less time navigating. More attention to care.</p><p className="mt-3 text-sm text-slate-300">Independent concept · December 2026</p></div></section>
+ <ToolsMethods product="aba"/>
  <PracticeGallery/>
  {[sections[0],sections[2]].map(([title,detail],i)=><section key={title} className={"py-14 "+(i%2?"bg-[#19191d]":"bg-[#202024]")}><div className={wrap+" grid gap-6 md:grid-cols-[1fr_1.4fr]"}><h2 className="text-2xl font-extrabold uppercase tracking-wider">{title}</h2><p className="leading-relaxed text-slate-300">{detail}</p></div></section>)}
  <section className="bg-[#19191d] py-14"><div className={wrap}><h2 className="text-2xl font-extrabold uppercase tracking-wider">Session flow</h2><ol className="mt-8 grid gap-4 sm:grid-cols-3">{["Open scheduled visit","Review client plan","Record observations","Review session note","Draw signature and lock","Request correction if needed"].map((step,i)=><li key={step} className="rounded-xl bg-[#202024] p-5 shadow-sm"><span className="text-xs font-bold text-[#e3afd9]">STEP {i+1}</span><p className="mt-2 font-semibold">{step}</p></li>)}</ol></div></section>
