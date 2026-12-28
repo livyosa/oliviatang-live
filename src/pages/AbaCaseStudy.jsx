@@ -37,62 +37,66 @@ export default function AbaCaseStudy(){
  </main><CaseFooter/></>;
 }
 
-const appOrigin = "https://aba-companion.vercel.app";
+// Percentages of the original screenshots: center x/y, width and height.
 const exercises = [
-  ["schedule", "Daily schedule", "Open Riley’s “Finish notes”.", {notes:"Riley’s note is open."}],
-  ["session", "Active session", "Mark “Clean up” complete.", {cleanup:"All four activities complete."}],
-  ["safety", "Safety panel", "Add one elopement using +.", {count:"One occurrence recorded."}],
-  ["signature", "Sign & lock", "Draw a fictional mark and sign, or cancel.", {signed:"Practice note signed.", cancel:"Signing canceled."}]
+  ["schedule", "Daily schedule", "Open Riley’s pending note.", [["Finish notes",76.6,54,32,6.5]]],
+  ["session", "Active session", "Mark Clean up complete.", [["Clean up",49.5,69,84,6]]],
+  ["safety", "Safety panel", "Add one elopement.", [["Record elopement",42.7,50.7,10,5]]],
+  ["signature", "Signature", "Tap Sign here or Cancel.", [["Sign here",50,47.8,86,18],["Cancel",17,73.4,20,6.4]]]
 ];
 
+function ScreenTask({item}) {
+  const [id,title,instruction,targets] = item;
+  const [misses, setMisses] = useState(0);
+  const [success, setSuccess] = useState("");
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function answer(correct) {
+    if (success) return;
+    if (!correct) {
+      setMisses(n => n + 1);
+      return;
+    }
+    setSuccess(misses ? "Well done!" : "Nice job!");
+    setMisses(0);
+    timer.current = setTimeout(() => setSuccess(""), 1800);
+  }
+  return <article className="min-w-0">
+    <h3 className="font-bold">{title}</h3>
+    <p id={"task-"+id} className="mt-1 mb-3 min-h-10 text-sm text-slate-300">{instruction}</p>
+    <div className="relative overflow-hidden rounded-2xl border border-slate-600 bg-black" style={{aspectRatio:"716/1303"}}>
+      <div className="absolute inset-y-0 left-1/2 -translate-x-1/2" style={{width:id==="session"?"92.94%":"100%"}}>
+        <button type="button" tabIndex={-1} aria-hidden="true" className="block h-full w-full cursor-pointer" onClick={()=>answer(false)}>
+          <img draggable={false} className="block h-full w-full" src={"/aba-mobile/aba-mobile-"+id+".webp"} alt=""/>
+        </button>
+        {targets.map(([label,x,y,w,h])=><button key={label} type="button" aria-label={label} aria-describedby={"task-"+id}
+          className="absolute cursor-pointer rounded-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"
+          style={{left:x+"%",top:y+"%",width:w+"%",height:h+"%",minWidth:32,minHeight:32,transform:"translate(-50%,-50%)",
+            boxShadow:misses?"0 0 0 2px #ffe496, 0 0 16px #ffe49677":"none"}}
+          onClick={()=>answer(true)}/>)}
+      </div>
+      <div role="status" aria-live="polite" className="pointer-events-none absolute inset-x-0 top-[12%] text-center">
+        {(success||misses>0)&&<strong className="inline-block rounded-full px-4 py-2 text-sm shadow-lg"
+          style={{background:success?"#b8f4de":"#ffe9b5",color:"#211826"}}>
+          {success || (misses%2 ? "Try again!" : "You can do it!")}
+        </strong>}
+      </div>
+    </div>
+  </article>;
+}
+
 function PracticeGallery() {
-  const [task, select] = useState(null);
-  const [result, setResult] = useState("");
-  const dialog = useRef(null);
-  const frame = useRef(null);
   useEffect(() => {
     if (["#demo","#aba-mobile"].includes(location.hash))
       document.getElementById("demo")?.scrollIntoView({behavior:"instant"});
   }, []);
-  useEffect(() => {
-    if (!task) return;
-    const modal = dialog.current;
-    modal.showModal();
-    let timer;
-    function complete({origin, source, data}) {
-      if (timer || origin !== appOrigin || source !== frame.current?.contentWindow ||
-          data?.type !== "aba-complete" || data.task !== task[0] || !Object.hasOwn(task[3], data.action)) return;
-      setResult(task[3][data.action]);
-      timer = setTimeout(() => modal.close(), 1700);
-    }
-    window.addEventListener("message", complete);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("message", complete);
-    };
-  }, [task]);
   return <section id="demo" className="scroll-mt-28 bg-[#171419] px-5 py-10">
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
       <h2 className="text-3xl font-bold">A session on mobile</h2>
-      <p className="my-5 max-w-2xl text-slate-300">Try a guided task in ABA Companion. Tracking controls stay within reach while you switch between activities and the safety plan.</p>
-      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-        {exercises.map(item => <div key={item[0]}>
-          <img className="block w-full rounded-2xl border border-slate-600 bg-[#161319] object-contain" style={{aspectRatio:"716/1303"}} src={"/aba-mobile/aba-mobile-"+item[0]+".webp"} alt={item[1]}/>
-          <button className="try-screen mt-3 text-left font-semibold" aria-haspopup="dialog" onClick={()=>select(item)}>
-            {item[1]}<span className="block py-2 text-[#e3afd9]">Try it →</span>
-          </button>
-        </div>)}
+      <p className="my-5 max-w-2xl text-slate-300">Tap directly on each screen to complete the task above it. If you miss, a highlight will show you where to try again.</p>
+      <div className="mx-auto grid max-w-xs grid-cols-1 gap-7 sm:max-w-2xl sm:grid-cols-2 lg:max-w-none lg:grid-cols-4 lg:gap-5">
+        {exercises.map(item=><ScreenTask key={item[0]} item={item}/>)}
       </div>
     </div>
-    <dialog id="practice" ref={dialog} aria-labelledby="practice-title" onClose={()=>{select(null);setResult("");}}
-      className="m-auto rounded-2xl bg-slate-900 p-3 text-white backdrop:bg-black/70" style={{width:"min(94vw,420px)",maxHeight:"96dvh"}}>
-      <button className="float-right h-11 w-11 text-2xl" aria-label="Close practice" onClick={()=>dialog.current.close()}>×</button>
-      <h2 className="text-xl font-bold" id="practice-title">{task?.[2]}</h2>
-      <p className="my-3 text-sm">Only task controls are active. Close to reset.</p>
-      <div className="relative">
-        {task && <iframe ref={frame} title="ABA Companion practice app" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={appOrigin+"/?practice="+task[0]} className="block w-full rounded-xl" style={{height:"max(240px, 90dvh - 125px)"}}/>}
-        <div role="status">{result && <div className="success absolute inset-0 grid place-content-center rounded-xl bg-slate-900/95 text-center"><strong className="text-2xl">Nice job!</strong>{result}</div>}</div>
-      </div>
-    </dialog>
   </section>;
 }
