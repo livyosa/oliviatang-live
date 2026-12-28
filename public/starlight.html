@@ -23,7 +23,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pv-accent);outline-
 a:hover{color:var(--pv-accent)}p,h1,h2,h3{margin:0}h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.055em}
 h1 span,h2 span{color:var(--pv-accent)}.skip-link{position:fixed;top:6px;left:6px;transform:translateY(-150%);background:var(--pv-panel);padding:12px;z-index:30}.skip-link:focus{transform:none}
 #bits{position:fixed;width:100%;height:100%;inset:0;z-index:-1;pointer-events:none;opacity:.68}
-.site-nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(14px,3vw,42px);min-height:72px;padding:10px max(5vw,20px);border-bottom:1px solid var(--pv-line);background:var(--pv-nav);backdrop-filter:blur(14px)}
+.site-nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(14px,3vw,42px);min-height:72px;padding:10px max(5vw,20px);border-bottom:1px solid var(--pv-line);background:var(--pv-nav);backdrop-filter:blur(14px)}
 .brand{font-weight:700;font-size:26px;letter-spacing:-.1em;justify-self:start}.brand span{font-size:14px;color:var(--pv-gold);vertical-align:top;margin-left:5px}
 .nav-links{display:flex;gap:clamp(15px,3vw,36px);font-size:14px;align-items:center}.nav-links a{padding-block:9px}.nav-links a[aria-current="page"]{color:var(--pv-accent)}
 .page-shell{max-width:1440px;margin:auto;padding:0 max(5vw,20px)}
@@ -92,7 +92,7 @@ html:has(dialog[open]){overflow:hidden}
 [data-layout="readable"] .project-image img{transition:none;transform:none}
 [data-layout="readable"] html{scroll-behavior:auto}
 @media(max-width:820px){
-.site-nav{grid-template-columns:1fr auto;gap:4px 12px;padding-block:8px}.site-nav .view-controls{grid-column:1/-1;justify-content:center}
+.site-nav{grid-template-columns:1fr auto;gap:4px 12px;padding-block:8px}
 html{scroll-padding-top:132px}.intro-panel{grid-template-columns:1fr;gap:15px;padding-top:32px}.intro-detail{justify-self:start;max-width:55ch}.sky-date{margin-top:8px}
 .projects-list{grid-template-columns:1fr;gap:40px}.section-heading h2{font-size:42px}.experience-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.experience-list li:nth-child(2){border-right:0}.experience-list li:nth-child(-n+2){border-bottom:1px solid var(--pv-line)}
 #work{padding-top:26px;padding-bottom:48px}#about{grid-template-columns:1fr 130px;gap:18px}#about,#contact{padding:36px 0}
@@ -135,14 +135,14 @@ html[data-layout="readable"] .rotating-intro{display:none}
 html[data-layout="readable"] .static-intro{display:block}
 @media(prefers-reduced-motion:reduce){.rotating-track{animation:none}}
 </style>
-<script src="/portfolio-view.js"></script>
+<script src="/portfolio-view.js?dark-only"></script>
 </head><body class="portfolio-home">
 <a class="skip-link" href="#work">Skip to work</a>
 <canvas id="bits" aria-hidden="true"></canvas>
 <nav class="site-nav" aria-label="Main">
   <a class="brand" href="/" data-section="home" aria-label="Olivia Tang home">OT<span>✦</span></a>
   <div class="nav-links"><a href="/work" data-section="work">Work</a><a href="/about" data-section="about">About</a><a href="/contact" data-section="contact">Contact</a></div>
-  <div class="view-controls"><div class="view-segment" role="group" aria-label="Color theme"><button type="button" data-view-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme">☀ <span>Light</span></button><button type="button" data-view-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme">☾ <span>Dark</span></button></div></div>
+  
 </nav>
 <div class="page-shell">
 <header id="home" class="intro-panel">
