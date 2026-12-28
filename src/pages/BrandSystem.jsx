@@ -1,5 +1,50 @@
 import { useState } from "react";
 
+/*! SVGs exported from ABA Companion’s lucide-react package.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 const systems = {
   aba: {
     name: "ABA Companion",
@@ -11,7 +56,16 @@ const systems = {
       ["Lavender", "#F2E4F8", "Active surface"],
       ["Ivory", "#FBF8F3", "Light canvas"]
     ],
-    icons: [["M5 12l4 4 10-10","Completed"],["M9 3h6M12 6v2M12 11v4l3 1M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0","In progress"],["M5 3h10l4 4v14H5zM9 11h6M9 15h4","Note pending"]],
+    icons: [
+      [<><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></>, "Scheduled"],
+      [<><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></>, "In progress"],
+      [<><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"></path><path d="M14.487 7.858A1 1 0 0 1 14 7V2"></path><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"></path><path d="M8 18h1"></path></>, "Note pending"],
+      [<><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></>, "Completed"],
+      [<><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></>, "Overdue"],
+      [<><circle cx="12" cy="16" r="1"></circle><rect x="3" y="10" width="18" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3"></path></>, "Locked"],
+      [<><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></>, "Location"],
+      [<><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></>, "Session time"]
+    ],
     states: ["Resume session","Finish notes","Sign & lock"],
     caption: "A filled button prioritizes the active visit. The outline keeps notes available. Sign & lock stays disabled until a mark is drawn."
   },
@@ -25,7 +79,16 @@ const systems = {
       ["Silver", "#E2E8F0", "Text & history"],
       ["Amber", "#FB923C", "Predicted path"]
     ],
-    icons: [["M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0","Locate"],["M3 18Q8 3 21 6m-4-3 4 3-3 4","Follow"],["M16 16l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0","Inspect"]],
+    icons: [
+      [<path d="M3 6h3m3 0h12M3 12h3m3 0h12M3 18h3m3 0h12"/>,"Catalog"],
+      [<><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></>,"Reset view"],
+      [<path d="M5 12h14M12 5v14"/>,"Zoom in"],
+      [<path d="M5 12h14"/>,"Zoom out"],
+      [<circle cx="12" cy="12" r="4.5" stroke="#131E30" fill="white"/>,"Satellite"],
+      [<circle cx="12" cy="12" r="7.5" stroke="white" strokeWidth="1" fill="#60A5FA"/>,"Selected"],
+      [<path d="M2 17Q11 5 22 7" stroke="#E2E8F0"/>,"Past path"],
+      [<path d="M2 17Q11 5 22 7" stroke="#FB923C"/>,"Predicted"]
+    ],
     states: ["Enable zoom","Open full screen ↗"],
     caption: "The filled control enables globe interaction. The outlined link opens a larger view. A blue outline around the globe signals when zoom is active."
   }
@@ -62,17 +125,29 @@ export default function BrandSystem({product}) {
         </div>
         <div className="bb-type" style={{fontFamily:orbit?"system-ui, sans-serif":"Inter, system-ui, sans-serif"}}>
           <h3>Typography</h3>
-          <div className="bb-spec"><span aria-hidden="true">Aa</span><div><b>{orbit?"System sans":"Inter"}</b><br/>{orbit?"Monospace for data":"System fallback"}</div></div>
-          <div className="bb-line"><b style={{fontSize:22}}>{orbit?"Satellite tracking":"Daily schedule"}</b><small>Heading</small></div>
-          <div className="bb-line"><span>{orbit?"Follow the selected orbit":"Functional communication"}</span><small>Body</small></div>
-          <div className="bb-line"><code>{orbit?"14:32:08 UTC":"00:30:24"}</code><small>Timer</small></div>
+          <div className="bb-spec"><span aria-hidden="true">Aa</span><div><b>{orbit?"System sans":"Inter"}</b><br/>{orbit?"Monospace for data":"System sans-serif fallback"}</div></div>
+          {(orbit?[
+            ["ORBIT",19,650,"Wordmark"],
+            ["Satellite monitor",16,600,"Semibold"],
+            ["Follow",14,400,"Regular"],
+            ["14:32:08 UTC",13,400,"Monospace"]
+          ]:[
+            ["Daily schedule",24,700,"Bold"],
+            ["Client tools",16,700,"Bold"],
+            ["Trial progress",14,400,"Regular"],
+            ["00:30:24",18,400,"Monospace"]
+          ]).map(([text,size,weight,style])=><div className="bb-line" key={text}>
+            <span style={{fontSize:size,fontWeight:weight,letterSpacing:style==="Wordmark"?".24em":"normal",
+              fontFamily:style==="Monospace"?"ui-monospace, Consolas, monospace":"inherit"}}>{text}</span>
+            <small>{size} px · {style} {weight}</small>
+          </div>)}
         </div>
       </div>
       <details>
         <summary>Icons, components &amp; states</summary>
         <div className="bb-grid">
-          <div><h3>Iconography</h3><div className="bb-icons">{icons.map(([path,label])=><span key={label}>
-            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>{label}
+          <div><h3>{orbit?"Icons & map symbols":"Iconography · Lucide"}</h3><div className="bb-icons">{icons.map(([path,label])=><span key={label}>
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={orbit?1.7:2} strokeLinecap="round" strokeLinejoin="round">{path}</svg>{label}
           </span>)}</div></div>
           <div><h3>{name} controls</h3>
             <div className="bb-controls">{states.map(label=><span key={label}>{label}</span>)}</div>
@@ -111,6 +186,8 @@ const styles=`
 .brand-board details .bb-grid{padding:12px 0 32px}
 .bb-icons,.bb-controls{justify-content:flex-start;margin:20px 0 14px;font-size:13px}
 .bb-icons{gap:22px}
+.bb-grid .bb-icons{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:18px 4px;background:var(--base);color:white;padding:20px 8px;border-radius:14px}
+@media(max-width:460px){.bb-grid .bb-icons{grid-template-columns:repeat(2,1fr)}}
 .bb-icons svg{margin:0 auto 8px}
 .bb-controls span{padding:10px 14px;border:1px solid;border-radius:12px;font-weight:bold}
 .bb-controls span:first-child{background:var(--brand);color:#10131D;border-color:transparent}
