@@ -1,3 +1,4 @@
+import ToolsMethods from "./ToolsMethods";
 import BrandSystem from "./BrandSystem";
 import OrbitTracker from "./OrbitTracker";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
@@ -17,6 +18,7 @@ export default function OrbitCaseStudy() {
           <p className="mt-4 text-lg text-slate-200">Designing a satellite tracker that shows how fresh its data is.</p>
           <p className="mt-3 text-sm text-slate-400">Independent prototype · December 2026</p>
         </section>
+        <ToolsMethods product="orbit"/>
         <OrbitTracker />
         <section className={band + " bg-[#202024]"}>
           <div className={split}>
