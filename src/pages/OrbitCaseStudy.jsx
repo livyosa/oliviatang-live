@@ -1,3 +1,4 @@
+import BrandSystem from "./BrandSystem";
 import OrbitTracker from "./OrbitTracker";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
 import CaseFooter from "../components/growthmind/GrowthMindFooter";
@@ -50,27 +51,14 @@ export default function OrbitCaseStudy() {
           </div>
         </section>
 
-        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
+
         <section className="py-14 bg-[#19212c]"><div className={split}><h2 className={heading}>Persona</h2><p className="leading-relaxed text-slate-300">Illustrative persona: a space enthusiast exploring satellites and planetary positions who needs clear scale, predictable navigation and transparent data timestamps. This is a design hypothesis, not a validated research participant.</p></div></section>
         <section className="py-16 bg-[#19191d]"><div className={wrap}><p className="text-sm font-semibold text-blue-300">04 / EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">Exploring the solar system</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Discover","Choose a target","Shared object selection"],["Follow","Track its path","Past and predicted paths"],["Inspect","Review telemetry","Visible timestamps and camera range"],["Explore","Change scale","Consistent controls across views"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-[#202024] p-5 border border-blue-900"><p className="text-xs uppercase font-bold text-blue-300">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-400">{solution}</p></article>)}</div></div></section>
         <section className="py-16 bg-[#0d2445] text-white"><div className={wrap}><p className="text-sm font-semibold text-blue-200">05 / DESIGN ITERATIONS</p><h2 className="mt-3 text-3xl font-extrabold">From complexity to clarity</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{[["Ambiguous data freshness","Separate simulation and retrieval timestamps"],["Large changes in scale","Logarithmic zoom and distance presets"],["Crowded mobile scene","Collapsible inspector"],["Switching between objects","Consistent control placement"]].map(([before,after])=><div key={before} className="rounded-2xl bg-white/10 p-6"><p className="text-sm text-blue-200">Design challenge</p><p className="font-semibold">{before}</p><p className="mt-4 text-sm text-blue-200">Design response</p><p className="font-semibold">{after}</p></div>)}</div></div></section>
 
 
-        <section className={band + " bg-[#19212c]"}>
-          <div className={wrap}>
-            <h2 className={heading}>Visual system</h2>
-            <p className="mt-4 max-w-xl text-gray-300">I used dark panels to keep the planets in focus. Blue marks active controls, while the camera range and source labels stay visible against the scene.</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
-              {[["Canvas", "#080D16"], ["Panels", "#131E30"], ["Controls", "#60A5FA"], ["Text", "#E2E8F0"]].map(([label, color]) => (
-                <div key={color}>
-                  <div className="h-24 rounded-xl ring-1 ring-black/5 mb-3" style={{ backgroundColor: color }} />
-                  <p className="font-semibold">{label}</p>
-                  <p className="font-mono text-sm text-gray-400">{color}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">Keep the selected object, camera range and data freshness visible across map, globe and inspector views. Use consistent controls across desktop and mobile.</p></div></section>
+        <BrandSystem product="orbit"/>
 
         <section className={band + " bg-[#202024]"}>
           <div className={split}>
