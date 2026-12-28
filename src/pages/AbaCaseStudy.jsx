@@ -39,7 +39,7 @@ export default function AbaCaseStudy(){
 
 const appOrigin="https://aba-companion.vercel.app";
 const tasks={
- schedule:["Daily schedule","Choose any appointment. Tap Start session, then Confirm start.","started"],
+ schedule:["Daily schedule","It’s 3 PM. Resume Charlie Reed’s 2:30 PM session after a short break.","resumed"],
  session:["Active session","Mark Clean up complete on the visual schedule.","cleanup"],
  safety:["Safety panel","Tap + to record one elopement.","count"],
  signature:["Signature","Draw a fictional mark, then tap Sign & lock.","signed"]
@@ -56,9 +56,9 @@ function PracticeGallery(){
  useEffect(()=>{
   function receive({source,origin,data}){
    if(origin!==appOrigin||source!==frame.current?.contentWindow||data?.task!==task)return;
-   if(data.type==="aba-retry")show("Try again! This demo keeps your session open.");
+   if(data.type==="aba-retry")show(previous=>task==="schedule"&&!previous.startsWith("Nice job!")?"Try again! Look for Charlie’s in-progress session.":"Try again! This demo keeps your session open.");
    if(data.type==="aba-complete"&&tasks[task].slice(2).includes(data.action))
-    show("Nice job! Keep exploring or try another task.");
+    show(task==="signature"?"Nice job! Charlie’s note is signed and locked.":"Nice job! Keep exploring or try another task.");
   }
   window.addEventListener("message",receive);
   return ()=>window.removeEventListener("message",receive);
@@ -68,7 +68,7 @@ function PracticeGallery(){
   <div className="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-2 md:gap-12">
    <div>
     <h2 className="text-3xl font-bold">A session on mobile</h2>
-    <p className="my-5 text-slate-300">Choose a task and explore the working app. Switching tasks clears your practice data.</p>
+    <p className="my-5 text-slate-300">Follow Charlie’s session from a short break to a signed note. Each task opens a fresh practice example.</p>
     <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
      {Object.entries(tasks).map(([key,[label]])=><button key={key} aria-pressed={task===key} onClick={()=>open(key)}
       className={"rounded-xl border px-3 py-3 text-left font-semibold "+(task===key?"border-transparent bg-[#dfadd4] text-[#251321]":"border-white/30 hover:bg-white/10")}>{label}</button>)}
