@@ -123,9 +123,9 @@ export default function BrandSystem({product}) {
           </div>
           <p className="bb-hint" role="status">{notice||"Select a color to copy its HEX code."}</p>
         </div>
-        <div className="bb-type" style={{fontFamily:orbit?"system-ui, sans-serif":"Nunito Sans, system-ui, sans-serif"}}>
+        <div className="bb-type" style={{fontFamily:orbit?"system-ui, sans-serif":"Inter, system-ui, sans-serif"}}>
           <h3>Typography</h3>
-          <div className="bb-spec"><span aria-hidden="true">Aa</span><div><b>{orbit?"System sans":"Nunito Sans"}</b><br/>{orbit?"Monospace for data":"System sans-serif fallback"}</div></div>
+          <div className="bb-spec"><span aria-hidden="true">Aa</span><div><b>{orbit?"System sans":"Inter"}</b><br/>{orbit?"Monospace for data":"System sans-serif fallback"}</div></div>
           {(orbit?[
             ["ORBIT",19,650,"Wordmark"],
             ["Satellite monitor",16,600,"Semibold"],
