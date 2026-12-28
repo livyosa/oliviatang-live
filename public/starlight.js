@@ -236,36 +236,3 @@ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);a
     frame.removeAttribute('src');
   });
 })();
-
-(function projectShowcase(){
-  const buttons = document.querySelectorAll('.feature-links button');
-  function expand(button, open){
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    panel.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Hide prototype ↑' : 'Try prototype ↓';
-    return panel;
-  }
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const panel = expand(button, button.getAttribute('aria-expanded') !== 'true');
-    if (!panel.hidden) panel.scrollIntoView({block:'start'});
-  }));
-  function revealLink(){
-    const target = document.getElementById(location.hash.slice(1));
-    const panel = target?.closest('.play');
-    if (!panel) return;
-    expand(panel.parentElement.querySelector('.feature-links button'), true);
-    target.scrollIntoView({behavior:'instant'});
-  }
-  revealLink();
-  window.addEventListener('hashchange', revealLink);
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('revealed');
-      observer.unobserve(entry.target);
-    }
-  }, {rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.feature').forEach(feature => observer.observe(feature));
-})();

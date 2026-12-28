@@ -130,8 +130,17 @@ html[data-layout="readable"]{scroll-behavior:auto}
 html[data-layout="readable"] .rotating-intro{display:none}
 html[data-layout="readable"] .static-intro{display:block}
 @media(prefers-reduced-motion:reduce){.rotating-track{animation:none}}
-.study{position:relative;isolation:isolate;margin-top:32px;border-top:1px solid var(--pv-line)}
-.study::before{content:"";position:absolute;inset:0 -5vw;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 44% at 76% 46%,var(--tint),transparent)}
+/* Project index and in-page studies */
+@media(min-width:1000px){
+  [data-layout="artistic"] .projects-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
+  .project-content h3{font-size:clamp(28px,2.45vw,38px)}
+}
+
+
+
+
+.study{position:relative;isolation:isolate;margin-top:clamp(54px,8vw,116px);border-top:1px solid var(--pv-line)}
+.study::before{content:"";position:absolute;inset:0 -5vw;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 44% at 76% 30%,var(--tint),transparent)}
 #orbit{--tint:#387fdc33}
 #aba-companion{--tint:#ba579733}
 
@@ -200,47 +209,6 @@ html[data-layout="readable"] .static-intro{display:block}
   .study summary::after{position:absolute;right:0;top:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* Numbered project reveals */
-.feature-art .project-image{container-type:inline-size;position:relative}
-.feature-art .orbit-image{background:radial-gradient(ellipse at 60% 30%,#6288ae,#243c60 62%,#10192d)}
-.feature-art .project-image img:first-child{position:absolute;left:9%;top:6%;width:82%;height:auto;border:1.1cqw solid #101017;border-radius:1.8cqw 1.8cqw .4cqw .4cqw;box-shadow:0 0 0 .18cqw #c6c6cd,0 2cqw 4cqw #03030b60;transform:none}
-.feature-art .aba-image img:first-child{left:6%;top:13%;width:79%}
-.feature-art .project-image:before{content:"";position:absolute;top:85.8%;left:3%;width:94%;height:3.6%;background:linear-gradient(90deg,#666675,#e0e0e6 3%,#9899a3 9%,#c6c7d0 50%,#9899a3 91%,#e0e0e6 97%,#666675);border-radius:.3cqw .3cqw 2cqw 2cqw;box-shadow:0 .5cqw .4cqw #05061570,inset 0 -.6cqw .5cqw #24253591;z-index:1}
-.feature-art .aba-image:before{top:76.5%;width:87%;left:2%}
-.feature-art .aba-image img+img{z-index:2;border:.75cqw solid #101014;box-shadow:0 0 0 .2cqw #b6a9b9,0 1cqw 2cqw #12091588}
-.phone-story img{border:clamp(4px,.5vw,8px) solid #0e0e13;border-radius:12%/6.6%;box-shadow:0 0 0 1px #a99fac,0 0 0 2px #514d5a,0 12px 22px #05051630;margin-bottom:18px}
-.feature{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:5vw;padding:clamp(36px,6vw,88px) 0}
-[data-layout="artistic"] .feature{min-height:min(76svh,880px)}
-.feature h3{font-size:clamp(44px,5.3vw,82px);line-height:1;letter-spacing:-.055em}
-.feature .study-label{justify-content:flex-start;padding:0 0 20px;gap:24px}
-.feature .study-label svg{width:110px}
-.discipline{color:var(--pv-accent);font-size:14px;font-weight:600;margin:16px 0}
-.story-copy{color:var(--pv-muted);max-width:48ch;line-height:1.65;font-size:clamp(16px,1.3vw,19px)}
-.feature-links{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;margin-top:26px}
-.feature-links button,.feature-links a{font-size:14px;font-weight:700;min-height:46px}
-.feature-links button{cursor:pointer;color:var(--pv-ink);background:none;border:0;padding:0}
-.feature-links button:hover{color:var(--pv-gold)}
-.feature-links a{background:var(--pv-selected);color:var(--pv-selected-ink);border-radius:24px;padding:0 18px}
-.feature-art{border-radius:16px;overflow:hidden;box-shadow:0 22px 54px #07081726}
-.feature-art a.project-image{display:block;min-height:0}
-.feature-art:focus-within{outline:3px solid var(--pv-accent);outline-offset:4px}
-.study .notes{margin:0 0 36px;border-bottom:0}
-.study .notes summary{font-size:17px;letter-spacing:0}
-.play{padding-bottom:30px}
-.play .phone-story{margin-top:0}
-@media(max-width:850px){
- .feature{grid-template-columns:1fr;gap:26px}
- .feature-art{grid-row:1}
- .feature h3{font-size:clamp(36px,8vw,58px)}
- .feature .study-label{padding-bottom:8px}
- .feature-links{margin-top:18px}
-}
-@media(prefers-reduced-motion:no-preference){
- [data-layout="artistic"] .feature.revealed{animation:rise .65s ease-out both}
- [data-layout="artistic"] .revealed .project-image{animation:settle .9s ease-out both}
- @keyframes rise{from{opacity:.12;transform:translateY(32px)}}
- @keyframes settle{from{transform:scale(1.055)}}
-}
 </style>
 <script src="/portfolio-view.js"></script>
 </head><body class="portfolio-home">
@@ -268,20 +236,8 @@ html[data-layout="readable"] .static-intro{display:block}
 <main id="work" aria-labelledby="work-title">
   <div class="section-heading"><h2 id="work-title">Selected work<span>.</span></h2></div>
   <section class="study" id="orbit" aria-labelledby="orbit-name">
-    <div class="feature">
-      <div class="feature-copy">
-        <div class="study-label"><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,25 42,9 85,27 116,16 150,5"/><circle cx="4" cy="25" r="1.6" fill="currentColor"/><circle cx="42" cy="9" r="3" fill="currentColor"/><circle cx="85" cy="27" r="1.6" fill="currentColor"/><circle cx="116" cy="16" r="1.6" fill="currentColor"/><circle cx="150" cy="5" r="1.6" fill="currentColor"/></svg></div>
-        <h3 id="orbit-name">ORBIT</h3>
-        <p class="discipline">Product design · Development · QA</p>
-        <p class="story-copy">A satellite can keep moving on a map long after its data goes stale. I designed a tracker that shows when the data was last updated alongside the simulated orbit.</p>
-        <div class="feature-links">
-          <a href="/orbit">View case study ↗</a>
-          <button type="button" aria-expanded="false" aria-controls="orbit-play">Try prototype ↓</button>
-        </div>
-      </div>
-      <div class="feature-art"><a class="project-image orbit-image" href="/orbit" aria-label="ORBIT case study"><img src="/orbit/p3-follow-desktop.png" alt="ORBIT satellite tracking interface" fetchpriority="high"></a></div>
-    </div>
-    <div class="play" id="orbit-play" hidden>
+    <div class="study-label"><span id="orbit-name">ORBIT</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,25 42,9 85,27 116,16 150,5"/><circle cx="4" cy="25" r="1.6" fill="currentColor"/><circle cx="42" cy="9" r="3" fill="currentColor"/><circle cx="85" cy="27" r="1.6" fill="currentColor"/><circle cx="116" cy="16" r="1.6" fill="currentColor"/><circle cx="150" cy="5" r="1.6" fill="currentColor"/></svg></div>
+    <div class="study-lead"><h3>Making space accessible.</h3><p>A satellite can keep moving on a map even when its data is hours old. I designed ORBIT so you can follow a satellite and check how fresh its position is.</p></div>
     <div class="study-tools" id="orbit-tracker"><span>Interactive simulation · 10 sample satellites. Select one to trace its path.</span><a href="https://orbit-neon-tau.vercel.app" target="_blank" rel="noopener noreferrer">Open full screen ↗</a></div>
     <div class="orbit-stage">
       <div class="orbit-controls">
@@ -290,8 +246,7 @@ html[data-layout="readable"] .static-intro{display:block}
       </div>
       <iframe id="orbit-map" inert title="ORBIT satellite simulation" src="https://orbit-neon-tau.vercel.app" sandbox="allow-scripts allow-same-origin" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
     </div>
-    </div>
-    <details class="notes">
+    <details>
       <summary>Design decisions &amp; QA</summary>
       <div class="study-notes">
         <div><h4>Two clocks</h4><p>I separated simulation time from the last successful data refresh so motion alone wouldn’t imply a live feed.</p></div>
@@ -299,28 +254,12 @@ html[data-layout="readable"] .static-intro{display:block}
         <div><h4>Testing the tracker</h4><p>The documented prototype passed 38 Chromium checks and 62 Node checks with fixed test data. Scientific accuracy still needs independent review.</p></div>
       </div>
     </details>
-
+    <div class="study-end"><a href="#work">↑ Selected work</a><a href="/orbit">Full case study ↗</a><a href="#aba-companion">ABA Companion ↓</a></div>
   </section>
 
   <section class="study" id="aba-companion" aria-labelledby="aba-companion-name">
-    <div class="feature">
-      <div class="feature-copy">
-        <div class="study-label"><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,10 42,26 85,8 116,19 150,30"/><circle cx="4" cy="10" r="1.6" fill="currentColor"/><circle cx="42" cy="26" r="1.6" fill="currentColor"/><circle cx="85" cy="8" r="3" fill="currentColor"/><circle cx="116" cy="19" r="1.6" fill="currentColor"/><circle cx="150" cy="30" r="1.6" fill="currentColor"/></svg></div>
-        <h3 id="aba-companion-name">ABA Companion</h3>
-        <p class="discipline">Product design · Development</p>
-        <p class="story-copy">As a behavior technician, I needed to record observations while staying present with a client. I designed a mobile workspace that keeps tracking controls within reach across activities.</p>
-        <div class="feature-links">
-          <a href="/aba-companion">View case study ↗</a>
-          <button type="button" aria-expanded="false" aria-controls="aba-companion-play">Try prototype ↓</button>
-        </div>
-      </div>
-      <div class="feature-art"><a class="project-image aba-image" href="/aba-companion" aria-label="ABA Companion case study">
-        <img src="/aba-session.webp" alt="ABA Companion desktop session workspace" loading="lazy">
-        <img src="/aba-mobile/aba-mobile-schedule.webp" alt="Mobile schedule" loading="lazy">
-        <img src="/aba-mobile/aba-mobile-session.webp" alt="Mobile visual schedule and behavior tracking" loading="lazy">
-      </a></div>
-    </div>
-    <div class="play" id="aba-companion-play" hidden>
+    <div class="study-label"><span id="aba-companion-name">ABA Companion</span><svg aria-hidden="true" viewBox="0 0 156 38"><polyline fill="none" stroke="currentColor" opacity=".55" points="4,10 42,26 85,8 116,19 150,30"/><circle cx="4" cy="10" r="1.6" fill="currentColor"/><circle cx="42" cy="26" r="1.6" fill="currentColor"/><circle cx="85" cy="8" r="3" fill="currentColor"/><circle cx="116" cy="19" r="1.6" fill="currentColor"/><circle cx="150" cy="30" r="1.6" fill="currentColor"/></svg></div>
+    <div class="study-lead"><h3>More room for care.</h3><p>As a behavior technician, I needed to record what happened without losing sight of the person in front of me. I designed a way to keep tracking within reach throughout a visit.</p></div>
     <div id="aba-demo"></div>
     <section class="phone-story" id="aba-mobile" aria-labelledby="phone-title">
       <h4 id="phone-title">A session on mobile</h4>
@@ -332,8 +271,7 @@ html[data-layout="readable"] .static-intro{display:block}
         <li><img loading="lazy" width="716" height="1303" src="/aba-mobile/aba-mobile-signature.webp" alt="Practice signature field and note locking confirmation"><button class="try-screen" data-task="signature" aria-haspopup="dialog">Sign &amp; lock <small>Try it →</small></button></li>
       </ol>
     </section>
-    </div>
-    <details class="notes">
+    <details>
       <summary>From session tracking to signed notes</summary>
       <div class="study-notes">
         <div><h4>During a visit</h4><p>Moving between a timer, visual schedule and session plan can interrupt recording. I kept tracking available alongside those tools.</p></div>
@@ -341,7 +279,7 @@ html[data-layout="readable"] .static-intro{display:block}
         <div><h4>What needs testing</h4><p>This concept draws on my experience. Mobile workflows, access controls, privacy and clinical suitability still need validation.</p></div>
       </div>
     </details>
-
+    <div class="study-end"><a href="#work">↑ Selected work</a><a href="/aba-companion">Full case study ↗</a><a href="#about">About me ↓</a></div>
   </section>
 
 
