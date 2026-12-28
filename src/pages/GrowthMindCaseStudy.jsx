@@ -4,7 +4,6 @@ import GrowthMindHeader from "../components/growthmind/GrowthMindHeader";
 import GrowthMindHero from "../components/growthmind/GrowthMindHero";
 import GrowthMindOverview from "../components/growthmind/GrowthMindOverview";
 import GrowthMindImpact from "../components/growthmind/GrowthMindImpact";
-import GrowthMindPersona from "../components/growthmind/GrowthMindPersona";
 import GrowthMindFlow from "../components/growthmind/GrowthMindFlow";
 import GrowthMindWireframes from "../components/growthmind/GrowthMindWireframes";
 import GrowthMindScreens, { GrowthMindDemo } from "../components/growthmind/GrowthMindScreens";
@@ -30,7 +29,7 @@ export default function GrowthMindCaseStudy() {
       <GrowthMindHero openDemo={setDemo} />
       <GrowthMindOverview />
       <GrowthMindImpact />
-      <GrowthMindPersona />
+
       <GrowthMindFlow />
       <GrowthMindWireframes />
       <GrowthMindScreens openDemo={setDemo} />
