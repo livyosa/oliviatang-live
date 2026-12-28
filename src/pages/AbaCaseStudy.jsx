@@ -37,29 +37,86 @@ export default function AbaCaseStudy(){
  </main><CaseFooter/></>;
 }
 
-// Percentages of the original screenshots: center x/y, width and height.
+// Control bounds measured on 215px-wide copies of the uncropped app views.
+const headerControls = [
+  ["Back to schedule",4,5,60,25],["Switch role",165,9,46,34],
+  ["Safety",54,48,40,29],["End session",95,48,61,29]
+];
+const tabs = ["Safety tab","Team","Notes tab","Info","Toggle panel"];
+const controls = {
+  schedule:[
+    ["Correction inbox",8,28,199,27],["Start Alex’s session",16,127,184,25],
+    ["Finish notes",135,200,66,28,true],["Start Charlie’s session",16,276,184,26],
+    ["Start Sam’s session",16,350,184,27]
+  ],
+  session:[
+    ...headerControls,["Client tools",12,84,190,33],
+    ...["Timer","Tokens","First/then","Choices","Schedule"].map((n,i)=>[n,17+i*36,119,36,33]),
+    ["Edit",138,156,33,30],["Expand schedule",172,156,28,30],
+    ...["Check in","Play","Snack","Clean up"].map((n,i)=>[n,17,189+i*29,181,27,i===3]),
+    ...["Goals","Behaviors","Notes"].map((n,i)=>[n,8+i*67,318,65,28]),
+    ["Record elopement",79,353,28,32],["Stop timer",178,353,28,32],
+    ...tabs.map((n,i)=>[n,6+i*44,388,i===4?28:43,30])
+  ],
+  safety:[
+    ...headerControls,
+    ...["Independent","Visual","Gestural","Verbal","Modeling","Partial physical"].map((n,i)=>
+      [n,17+i%2*93,99+Math.floor(i/2)*29,89,i<4?26:19]),
+    ["Record elopement",77,181,28,34,true],["Stop timer",179,181,29,34],
+    ...tabs.map((n,i)=>[n,6+i*44,216,i===4?28:43,29]),
+    ["Early warning signs",6,288,202,56],["Intervention procedures",6,348,202,42]
+  ],
+  signature:[
+    ["Reset signature",13,223,83,23],["Cancel",13,273,46,28,true],
+    ["Sign & lock",61,273,140,28,true]
+  ]
+};
 const exercises = [
-  ["schedule", "Daily schedule", "Open Riley’s pending note.", [["Finish notes",76.6,54,32,6.5]]],
-  ["session", "Active session", "Mark Clean up complete.", [["Clean up",49.5,69,84,6]]],
-  ["safety", "Safety panel", "Add one elopement.", [["Record elopement",42.7,50.7,10,5]]],
-  ["signature", "Signature", "Tap Sign here or Cancel.", [["Sign here",50,47.8,86,18],["Cancel",17,73.4,20,6.4]]]
+  ["schedule","Daily schedule","Open Riley’s pending note."],
+  ["session","Active session","Mark Clean up complete."],
+  ["safety","Safety panel","Add one elopement."],
+  ["signature","Signature","Draw a practice mark and sign, or cancel."]
 ];
 
 function ScreenTask({item}) {
-  const [id,title,instruction,targets] = item;
+  const [id,title,instruction] = item;
   const [misses, setMisses] = useState(0);
   const [success, setSuccess] = useState("");
+  const [hint, setHint] = useState("");
+  const [ink, setInk] = useState("");
+  const pointer = useRef(null);
   const timer = useRef(null);
+  const height = id==="session" ? 421 : 391;
+  const bounds = (x,y,w,h) => ({left:x/215*100+"%",top:y/height*100+"%",width:w/215*100+"%",height:h/height*100+"%"});
   useEffect(() => () => clearTimeout(timer.current), []);
-  function answer(correct) {
+  function answer(correct,label) {
     if (success) return;
-    if (!correct) {
-      setMisses(n => n + 1);
-      return;
+    if (label==="Reset signature") {
+      setInk(""); setMisses(0); setHint("Pad cleared"); return;
     }
+    if (label==="Sign & lock" && !ink.includes("L")) {
+      setHint("Draw a mark first"); setMisses(n=>n+1); return;
+    }
+    if (!correct) {
+      setHint(""); setMisses(n=>n+1); return;
+    }
+    setHint(""); setInk("");
     setSuccess(misses ? "Well done!" : "Nice job!");
     setMisses(0);
     timer.current = setTimeout(() => setSuccess(""), 1800);
+  }
+  function draw(e,start) {
+    if (success || !e.isPrimary) return;
+    const pad=e.currentTarget;
+    if(start){
+      pointer.current=e.pointerId;
+      pad.setPointerCapture(e.pointerId);
+      setHint("");setMisses(0);
+    } else if(pointer.current!==e.pointerId) return;
+    const box=pad.getBoundingClientRect();
+    const x=Math.round((e.clientX-box.left)*480/box.width);
+    const y=Math.round((e.clientY-box.top)*180/box.height);
+    setInk(old=>old+(start?"M":"L")+x+" "+y);
   }
   return <article className="min-w-0">
     <h3 className="font-bold">{title}</h3>
@@ -69,16 +126,31 @@ function ScreenTask({item}) {
         <button type="button" tabIndex={-1} aria-hidden="true" className="block h-full w-full cursor-pointer" onClick={()=>answer(false)}>
           <img draggable={false} className="block h-full w-full" src={"/aba-mobile/aba-mobile-"+id+".webp"} alt=""/>
         </button>
-        {targets.map(([label,x,y,w,h])=><button key={label} type="button" aria-label={label} aria-describedby={"task-"+id}
-          className="absolute cursor-pointer rounded-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"
-          style={{left:x+"%",top:y+"%",width:w+"%",height:h+"%",minWidth:32,minHeight:32,transform:"translate(-50%,-50%)",
-            boxShadow:misses?"0 0 0 2px #ffe496, 0 0 16px #ffe49677":"none"}}
-          onClick={()=>answer(true)}/>)}
+        {id==="signature" && <button type="button" aria-label="Draw a practice mark or press Enter for a sample" aria-describedby="task-signature"
+          className="absolute touch-none cursor-crosshair rounded-lg focus-visible:outline focus-visible:outline-white"
+          style={{...bounds(15,152,185,70),background:ink?"#181419":"transparent",boxShadow:misses&&!ink?"0 0 0 2px #ffe496":"none"}}
+          onPointerDown={e=>draw(e,true)} onPointerMove={e=>draw(e,false)}
+          onLostPointerCapture={()=>{pointer.current=null;}}
+          onClick={e=>{if(e.detail===0&&!success){setInk("M80 110 L160 50 L125 138 L224 75 L205 120 L380 98");setHint("");setMisses(0);}}}>
+          <svg className="block h-full w-full" viewBox="0 0 480 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d={ink} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>}
+        {controls[id].map(([label,x,y,w,h,correct])=>{
+          const sign=label==="Sign & lock";
+          const ready=sign && ink.includes("L");
+          const highlight=misses && correct && (!sign || ready);
+          return <button key={label} type="button" aria-label={label} aria-describedby={"task-"+id}
+            className="absolute cursor-pointer rounded-md hover:ring-1 hover:ring-white/70 active:ring-2 active:ring-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            style={{...bounds(x,y,w,h),background:ready?"#864473":"transparent",color:"white",fontSize:12,
+              boxShadow:highlight?"0 0 0 2px #ffe496, 0 0 16px #ffe49677":undefined}}
+            onClick={()=>answer(correct,label)}>{ready?label:null}</button>;
+        })}
       </div>
       <div role="status" aria-live="polite" className="pointer-events-none absolute inset-x-0 top-[12%] text-center">
-        {(success||misses>0)&&<strong className="inline-block rounded-full px-4 py-2 text-sm shadow-lg"
+        {(success||hint||misses>0)&&<strong className="inline-block rounded-full px-4 py-2 text-sm shadow-lg"
           style={{background:success?"#b8f4de":"#ffe9b5",color:"#211826"}}>
-          {success || (misses%2 ? "Try again!" : "You can do it!")}
+          {success || hint || (misses%2 ? "Try again!" : "You can do it!")}
         </strong>}
       </div>
     </div>
@@ -93,7 +165,7 @@ function PracticeGallery() {
   return <section id="demo" className="scroll-mt-28 bg-[#171419] px-5 py-10">
     <div className="mx-auto max-w-6xl">
       <h2 className="text-3xl font-bold">A session on mobile</h2>
-      <p className="my-5 max-w-2xl text-slate-300">Tap directly on each screen to complete the task above it. If you miss, a highlight will show you where to try again.</p>
+      <p className="my-5 max-w-2xl text-slate-300">Tap directly on each screen to complete the task above it. Use a fictional mark for the signature. Nothing is saved.</p>
       <div className="mx-auto grid max-w-xs grid-cols-1 gap-7 sm:max-w-2xl sm:grid-cols-2 lg:max-w-none lg:grid-cols-4 lg:gap-5">
         {exercises.map(item=><ScreenTask key={item[0]} item={item}/>)}
       </div>
