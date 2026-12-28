@@ -39,7 +39,7 @@ export default function AbaCaseStudy(){
 
 const appOrigin="https://aba-companion.vercel.app";
 const tasks={
- schedule:["Daily schedule","Open Finish notes for Riley Parker.","notes"],
+ schedule:["Daily schedule","Tap Start session for Alex Morgan, then Confirm start.","started"],
  session:["Active session","Mark Clean up complete on the visual schedule.","cleanup"],
  safety:["Safety panel","Tap + to record one elopement.","count"],
  signature:["Signature","Draw a fictional mark, then tap Sign & lock.","signed"]
