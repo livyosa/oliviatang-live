@@ -29,7 +29,7 @@ export default function OrbitTracker() {
           </a>
         </div>
         <div className="sticky top-24 z-10 mb-2 flex items-center gap-3 rounded-lg bg-slate-900 p-2 text-sm text-white">
-          <button type="button" aria-controls="orbit-map" className="shrink-0 rounded-full bg-blue-200 px-4 py-3 font-semibold text-slate-950" onClick={()=>setZoom(!zoom)}>
+          <button type="button" aria-controls="orbit-map" aria-pressed={zoom} className={"shrink-0 rounded-full px-4 py-3 font-semibold "+(zoom?"bg-blue-700 text-white ring-2 ring-blue-300":"bg-blue-200 text-slate-950")} onClick={()=>setZoom(!zoom)}>
             {zoom ? "Disable zoom" : "Enable zoom"}
           </button>
           {zoom ? "Scroll or pinch to zoom." : "Enable zoom to interact with the globe."}
@@ -38,7 +38,7 @@ export default function OrbitTracker() {
           src={orbitUrl}
           title="ORBIT interactive satellite monitor"
           className="block w-full rounded-xl border border-slate-700 bg-[#080d16]"
-          style={{ pointerEvents: zoom ? "auto" : "none", height: "clamp(560px, 85svh, 900px)" }}
+          style={{ outline: zoom ? "2px solid #93c5fd" : undefined, pointerEvents: zoom ? "auto" : "none", height: "clamp(560px, 85svh, 900px)" }}
           sandbox="allow-scripts allow-same-origin"
           allow="fullscreen"
           allowFullScreen
