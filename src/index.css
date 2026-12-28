@@ -193,7 +193,7 @@ body {
 
 /* Shared portfolio navigation; remain in normal document flow to prevent overlap. */
 .case-nav-header{position:sticky;top:0;z-index:999;background:var(--pv-nav);color:var(--pv-ink);border-bottom:1px solid var(--pv-line);backdrop-filter:blur(14px)}
-.case-nav{min-height:72px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(14px,3vw,42px);padding:10px max(5vw,20px)}
+.case-nav{min-height:72px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(14px,3vw,42px);padding:10px max(5vw,20px)}
 .case-brand{font-size:26px;font-weight:700;letter-spacing:-.1em;justify-self:start}.case-brand span{font-size:14px;vertical-align:top;color:var(--pv-gold);margin-left:5px}
 .case-nav-links{display:flex;align-items:center;gap:clamp(15px,3vw,36px);font-size:14px}.case-nav-links a{padding-block:9px}
 .case-nav a:hover{color:var(--pv-accent)}
@@ -215,7 +215,7 @@ html[data-layout="readable"] .portfolio-case>section:not(#tracker) h2{letter-spa
 html[data-layout="readable"] .portfolio-case>section:not(#tracker) p{line-height:1.7}
 html[data-layout="readable"] .growthmind-carousel-track,html[data-layout="readable"] .growthmind-wireframe-track{animation:none}
 html[data-layout="readable"] .growthmind-carousel,html[data-layout="readable"] .growthmind-wireframe-carousel{overflow-x:auto}
-@media(max-width:820px){.case-nav{grid-template-columns:1fr auto;gap:4px 12px;padding-block:8px}.case-nav .view-controls{grid-column:1/-1;justify-content:center}.portfolio-case section[id]{scroll-margin-top:132px}.portfolio-case>section:first-child{padding-top:32px}}
+@media(max-width:820px){.case-nav{grid-template-columns:1fr auto;gap:4px 12px;padding-block:8px}.portfolio-case section[id]{scroll-margin-top:132px}.portfolio-case>section:first-child{padding-top:32px}}
 
 html[data-theme="light"] .growthmind-case>section :is([class*="bg-[#25291f]"],[class*="bg-[#30392b]"]){background:var(--pv-panel)}
 html[data-theme="light"] .growthmind-case>section :is([class*="text-gray-100"],[class*="text-neutral-200"],[class*="text-gray-300"],[class*="text-gray-400"],[class*="text-[#dbe4d2]"],[class*="text-[#FFF6DB]"]){color:var(--pv-muted)}
