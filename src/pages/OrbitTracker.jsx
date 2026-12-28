@@ -1,8 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const orbitUrl = "https://orbit-neon-tau.vercel.app";
 
 export default function OrbitTracker() {
+  const [zoom, setZoom] = useState(false);
+  const map = useRef(null);
+  useEffect(() => {
+    if (!zoom || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setZoom(false);
+    });
+    observer.observe(map.current);
+    return () => observer.disconnect();
+  }, [zoom]);
   useEffect(() => {
     if (location.hash === "#tracker" || new URLSearchParams(location.search).get("demo") === "1") {
       document.getElementById("tracker")?.scrollIntoView({ behavior: "instant" });
@@ -18,11 +28,17 @@ export default function OrbitTracker() {
             Open full screen ↗
           </a>
         </div>
-        <iframe
+        <div className="sticky top-24 z-10 mb-2 flex items-center gap-3 rounded-lg bg-slate-900 p-2 text-sm text-white">
+          <button type="button" aria-controls="orbit-map" className="shrink-0 rounded-full bg-blue-200 px-4 py-3 font-semibold text-slate-950" onClick={()=>setZoom(!zoom)}>
+            {zoom ? "Disable zoom" : "Enable zoom"}
+          </button>
+          {zoom ? "Scroll or pinch to zoom." : "Enable zoom to interact with the globe."}
+        </div>
+        <iframe ref={map} id="orbit-map" inert={!zoom}
           src={orbitUrl}
           title="ORBIT interactive satellite monitor"
           className="block w-full rounded-xl border border-slate-700 bg-[#080d16]"
-          style={{ height: "clamp(560px, 85svh, 900px)" }}
+          style={{ pointerEvents: zoom ? "auto" : "none", height: "clamp(560px, 85svh, 900px)" }}
           sandbox="allow-scripts allow-same-origin"
           allow="fullscreen"
           allowFullScreen

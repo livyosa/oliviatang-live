@@ -1,3 +1,14 @@
+const legacyProjectLinks = new Map([
+  ['#orbit','/orbit'], ['#orbit-tracker','/orbit#tracker'],
+  ['#aba-companion','/aba-companion'], ['#aba-demo','/aba-companion#demo'],
+  ['#aba-mobile','/aba-companion#demo']
+]);
+function redirectProject(){
+  const path = legacyProjectLinks.get(location.hash);
+  if (path) location.replace(path);
+}
+redirectProject();
+addEventListener('hashchange', redirectProject);
 if(location.pathname==='/starlight.html')history.replaceState(null,'','/'+location.search+location.hash);
 const initialSection=location.hash.slice(1)||location.pathname.slice(1);
 const sections=['home','work','about','contact'];
@@ -174,65 +185,3 @@ function activeNav(){
 function wake(){if(!frame)frame=requestAnimationFrame(activeNav)}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);addEventListener('portfolio-view-change',wake);wake();
 
-// Keep scroll and touch gestures on the portfolio until the visitor opts in.
-(function setupOrbitZoom() {
-  const map = document.getElementById('orbit-map');
-  const toggle = document.getElementById('orbit-toggle');
-  const tip = document.getElementById('orbit-tip');
-  if (!map || !toggle || !tip) return;
-
-  function setZoom(enabled) {
-    map.inert = !enabled;
-    toggle.textContent = enabled ? 'Disable zoom' : 'Enable zoom';
-    tip.textContent = enabled ? 'Scroll or pinch to zoom the globe.' : 'Scroll the page, or enable zoom to explore ORBIT.';
-  }
-
-  toggle.addEventListener('click', () => setZoom(map.inert));
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && !map.inert) setZoom(false);
-    });
-    observer.observe(map.closest('.orbit-stage'));
-  }
-  window.addEventListener('pageshow', () => setZoom(false));
-})();
-
-// Only accept task completion from the current embedded practice app.
-(function setupMobilePractice() {
-  const origin = 'https://aba-companion.vercel.app';
-  const tasks = {
-    schedule: ['Open Riley’s “Finish notes”.', {notes:'Riley’s note is open.'}],
-    session: ['Mark “Clean up” complete.', {cleanup:'All four activities complete.'}],
-    safety: ['Add one elopement using +.', {count:'One occurrence recorded.'}],
-    signature: ['Draw a fictional mark and sign, or cancel.', {signed:'Practice note signed.', cancel:'Signing canceled.'}]
-  };
-  const modal = document.getElementById('practice');
-  const frame = modal.querySelector('iframe');
-  const success = modal.querySelector('.success');
-  const status = modal.querySelector('[role=status]');
-  let task, timer;
-  document.querySelectorAll('.try-screen').forEach(button => {
-    button.addEventListener('click', () => {
-      task = button.dataset.task;
-      modal.querySelector('h2').textContent = tasks[task][0];
-      success.hidden = true;
-      status.textContent = '';
-      frame.src = origin + '/?practice=' + task;
-      modal.showModal();
-    });
-  });
-  window.addEventListener('message', ({source, origin:sender, data}) => {
-    if (!modal.open || !success.hidden || source !== frame.contentWindow || sender !== origin ||
-        data?.type !== 'aba-complete' || data.task !== task || !Object.hasOwn(tasks[task][1], data.action)) return;
-    const result = tasks[task][1][data.action];
-    success.querySelector('span').textContent = result;
-    success.hidden = false;
-    status.textContent = 'Nice job! ' + result;
-    timer = setTimeout(() => modal.close(), 1700);
-  });
-  modal.querySelector('#practice-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => {
-    clearTimeout(timer);
-    frame.removeAttribute('src');
-  });
-})();

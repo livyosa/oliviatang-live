@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import CaseHeader from "../components/growthmind/GrowthMindHeader";
 import CaseFooter from "../components/growthmind/GrowthMindFooter";
 
@@ -24,7 +24,7 @@ const sections=[
 export default function AbaCaseStudy(){
  return <><CaseHeader/><main className="portfolio-case text-slate-100">
  <section className="bg-gradient-to-b from-[#17171b] to-[#382437] pt-28 pb-16 text-center"><div className={wrap}><p className="text-xs font-semibold tracking-widest text-[#e3afd9]">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ABA Companion</h1><p className="mt-4 text-lg">Less time navigating. More attention to care.</p><p className="mt-3 text-sm text-slate-300">Independent concept · December 2026</p></div></section>
- <section id="demo" className="scroll-mt-24 bg-[#171419] px-3 py-6 sm:px-6"><div className="mx-auto max-w-6xl"><h2 className="text-2xl font-bold">Explore ABA Companion</h2><p className="mt-2 text-sm text-slate-300">Open a scheduled visit, record sample observations and explore session documentation. Fictional data only; do not enter real client information.</p><a href="https://aba-companion.vercel.app" target="_blank" rel="noopener noreferrer" className="my-4 inline-block font-semibold text-[#e3afd9] underline">Open full screen ↗</a><iframe title="ABA Companion interactive prototype" src="https://aba-companion.vercel.app" className="block w-full rounded-xl border border-[#59445a] bg-[#171419]" style={{height:"clamp(560px,85svh,900px)"}} sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer"/></div></section>
+ <PracticeGallery/>
  {sections.slice(0,3).map(([title,detail],i)=><section key={title} className={"py-14 "+(i%2?"bg-[#19191d]":"bg-[#202024]")}><div className={wrap+" grid gap-6 md:grid-cols-[1fr_1.4fr]"}><h2 className="text-2xl font-extrabold uppercase tracking-wider">{title}</h2><p className="leading-relaxed text-slate-300">{detail}</p></div></section>)}
  <section className="bg-[#19191d] py-14"><div className={wrap}><h2 className="text-2xl font-extrabold uppercase tracking-wider">Session flow</h2><ol className="mt-8 grid gap-4 sm:grid-cols-3">{["Open scheduled visit","Review client plan","Record observations","Review session note","Draw signature and lock","Request correction if needed"].map((step,i)=><li key={step} className="rounded-xl bg-[#202024] p-5 shadow-sm"><span className="text-xs font-bold text-[#e3afd9]">STEP {i+1}</span><p className="mt-2 font-semibold">{step}</p></li>)}</ol></div></section>
  <section className="py-16 bg-[#19191d]"><div className={wrap}><p className="text-sm font-semibold text-[#e3afd9]">04 / EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">A day in the life of a BT</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Before","Find the visit","Clear schedule states"],["During","Track behavior","Pinned recording and interchangeable tools"],["After","Complete notes","Graphs, comments and AI Assist"],["Follow-up","Correct a signed note","Department routing and version history"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-[#202024] p-5 border border-[#59445a]"><p className="text-xs uppercase font-bold text-[#e3afd9]">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-300">{solution}</p></article>)}</div></div></section>
@@ -35,4 +35,64 @@ export default function AbaCaseStudy(){
  
  {sections.slice(3).map(([title,detail])=><section key={title} className="py-14 bg-[#19191d]"><div className={wrap+" grid gap-6 md:grid-cols-[1fr_1.4fr]"}><h2 className="text-2xl font-extrabold uppercase tracking-wider">{title}</h2><p className="leading-relaxed text-slate-300">{detail}</p></div></section>)}
  </main><CaseFooter/></>;
+}
+
+const appOrigin = "https://aba-companion.vercel.app";
+const exercises = [
+  ["schedule", "Daily schedule", "Open Riley’s “Finish notes”.", {notes:"Riley’s note is open."}],
+  ["session", "Active session", "Mark “Clean up” complete.", {cleanup:"All four activities complete."}],
+  ["safety", "Safety panel", "Add one elopement using +.", {count:"One occurrence recorded."}],
+  ["signature", "Sign & lock", "Draw a fictional mark and sign, or cancel.", {signed:"Practice note signed.", cancel:"Signing canceled."}]
+];
+
+function PracticeGallery() {
+  const [task, select] = useState(null);
+  const [result, setResult] = useState("");
+  const dialog = useRef(null);
+  const frame = useRef(null);
+  useEffect(() => {
+    if (["#demo","#aba-mobile"].includes(location.hash))
+      document.getElementById("demo")?.scrollIntoView({behavior:"instant"});
+  }, []);
+  useEffect(() => {
+    if (!task) return;
+    const modal = dialog.current;
+    modal.showModal();
+    let timer;
+    function complete({origin, source, data}) {
+      if (timer || origin !== appOrigin || source !== frame.current?.contentWindow ||
+          data?.type !== "aba-complete" || data.task !== task[0] || !Object.hasOwn(task[3], data.action)) return;
+      setResult(task[3][data.action]);
+      timer = setTimeout(() => modal.close(), 1700);
+    }
+    window.addEventListener("message", complete);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("message", complete);
+    };
+  }, [task]);
+  return <section id="demo" className="scroll-mt-28 bg-[#171419] px-5 py-10">
+    <div className="mx-auto max-w-5xl">
+      <h2 className="text-3xl font-bold">A session on mobile</h2>
+      <p className="my-5 max-w-2xl text-slate-300">Try a guided task in ABA Companion. Tracking controls stay within reach while you switch between activities and the safety plan.</p>
+      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        {exercises.map(item => <div key={item[0]}>
+          <img className="block w-full rounded-2xl border border-slate-600 bg-[#161319] object-contain" style={{aspectRatio:"716/1303"}} src={"/aba-mobile/aba-mobile-"+item[0]+".webp"} alt={item[1]}/>
+          <button className="try-screen mt-3 text-left font-semibold" aria-haspopup="dialog" onClick={()=>select(item)}>
+            {item[1]}<span className="block py-2 text-[#e3afd9]">Try it →</span>
+          </button>
+        </div>)}
+      </div>
+    </div>
+    <dialog id="practice" ref={dialog} aria-labelledby="practice-title" onClose={()=>{select(null);setResult("");}}
+      className="m-auto rounded-2xl bg-slate-900 p-3 text-white backdrop:bg-black/70" style={{width:"min(94vw,420px)",maxHeight:"96dvh"}}>
+      <button className="float-right h-11 w-11 text-2xl" aria-label="Close practice" onClick={()=>dialog.current.close()}>×</button>
+      <h2 className="text-xl font-bold" id="practice-title">{task?.[2]}</h2>
+      <p className="my-3 text-sm">Only task controls are active. Close to reset.</p>
+      <div className="relative">
+        {task && <iframe ref={frame} title="ABA Companion practice app" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" src={appOrigin+"/?practice="+task[0]} className="block w-full rounded-xl" style={{height:"max(240px, 90dvh - 125px)"}}/>}
+        <div role="status">{result && <div className="success absolute inset-0 grid place-content-center rounded-xl bg-slate-900/95 text-center"><strong className="text-2xl">Nice job!</strong>{result}</div>}</div>
+      </div>
+    </dialog>
+  </section>;
 }
