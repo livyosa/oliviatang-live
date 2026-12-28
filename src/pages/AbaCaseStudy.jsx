@@ -42,7 +42,7 @@ const tasks={
  schedule:["Daily schedule","Open Finish notes for Riley Parker.","notes"],
  session:["Active session","Mark Clean up complete on the visual schedule.","cleanup"],
  safety:["Safety panel","Tap + to record one elopement.","count"],
- signature:["Signature","Draw a fictional mark and sign, or choose Cancel.","signed","cancel"]
+ signature:["Signature","Draw a fictional mark, then tap Sign & lock.","signed"]
 };
 function PracticeGallery(){
  const frame=useRef(null);
