@@ -1,7 +1,8 @@
-/* Shared color and layout preferences. Keep the setting across page navigation. */
+/* Shared color preference. Keep the setting across page navigation. */
 (function () {
   const root = document.documentElement;
-  const options = {theme: ['dark', 'light'], layout: ['artistic', 'readable']};
+  root.dataset.layout = 'artistic';
+  const options = {theme: ['dark', 'light']};
   const key = name => 'ot-portfolio-' + name;
   function saved(name) {
     try { return localStorage.getItem(key(name)); } catch { return null; }
@@ -22,10 +23,9 @@
   }
   for (const name of Object.keys(options)) set(name, options[name].includes(saved(name)) ? saved(name) : options[name][0], false);
   document.addEventListener('click', event => {
-    const button = event.target.closest('button[data-view-theme],button[data-view-layout]');
+    const button = event.target.closest('button[data-view-theme]');
     if (!button) return;
-    const name = button.hasAttribute('data-view-theme') ? 'theme' : 'layout';
-    set(name, button.getAttribute('data-view-' + name));
+    set("theme", button.dataset.viewTheme);
   });
   document.addEventListener('DOMContentLoaded', sync);
   new MutationObserver(records => {
