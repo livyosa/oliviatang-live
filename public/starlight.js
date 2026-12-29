@@ -15,7 +15,7 @@ const sections=['home','work','about','contact'];
 if(sections.includes(initialSection)){history.replaceState(null,'',initialSection==='home'?'/':'/'+initialSection);requestAnimationFrame(()=>document.getElementById(initialSection)?.scrollIntoView({behavior:'instant'}));}
 const experience=[
  ['ODK Media','QA & Usability Intern','Nov 2026 – Present','I test streaming experiences on Roku, Samsung, LG and VIZIO TVs. I also write automation scripts for checks that need to be repeated across devices.'],
- ['FYI.me','QA Analyst Intern','Nov 2023 – Jan 2024','I tested Android and iOS apps, documented steps to reproduce issues in Jira, and worked with designers and developers to verify fixes.'],
+ ['FYI.ai','QA Analyst Intern','Nov 2023 – Jan 2024','I tested Android and iOS apps, documented steps to reproduce issues in Jira, and worked with designers and developers to verify fixes.'],
  ['Riot Games','Playtest Participant','Aug 2025','Contributed to quality assurance and gameplay testing at Riot Games, identifying issues and documenting findings to support product quality.'],
  ['Cortica','Behavior Technician','Previous role','Supported individualized behavior programs, recorded session observations and collaborated with the care team.'],
 ];

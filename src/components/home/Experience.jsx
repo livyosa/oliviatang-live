@@ -14,7 +14,7 @@ const roles = [
   },
   {
     title: "QA Analyst Intern",
-    organization: "FYI.me · Los Angeles, CA",
+    organization: "FYI.ai · Los Angeles, CA",
     dates: "Nov 2023 – Jan 2024",
     summary: "Tested iOS and Android apps for usability and functional issues. Documented steps to reproduce bugs in Jira and worked with designers and developers to verify fixes.",
   },
