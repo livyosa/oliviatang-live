@@ -70,7 +70,18 @@ function PracticeGallery(){
   window.addEventListener("message",receive);
   return ()=>window.removeEventListener("message",receive);
  },[task]);
- function open(key){select(key);restart(n=>n+1);show("");}
+ function open(key){
+  select(key);restart(n=>n+1);show("");
+  if(window.matchMedia("(max-width: 767px)").matches){
+   requestAnimationFrame(()=>{
+    const panel=frame.current?.parentElement;
+    if(!panel)return;
+    const {top,bottom}=panel.getBoundingClientRect();
+    if(top<72||bottom>window.innerHeight)
+     panel.scrollIntoView({block:"start",behavior:"instant"});
+   });
+  }
+ }
  return <section id="demo" className="scroll-mt-24 bg-[#171419] px-4 py-10 text-white">
   <div className="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-2 md:gap-12">
    <div>
@@ -81,7 +92,7 @@ function PracticeGallery(){
       className={"rounded-xl border px-3 py-3 text-left font-semibold "+(task===key?"border-transparent bg-[#dfadd4] text-[#251321]":"border-white/30 hover:bg-white/10")}>{label}</button>)}
     </div>
    </div>
-   <div className="mx-auto w-full max-w-[410px]">
+   <div className="mx-auto w-full max-w-[410px] scroll-mt-24">
     <div className="mb-3 flex items-center justify-between gap-3 text-sm">
      <div role="status">{message||tasks[task][1]}</div>
      <button className="p-2 underline" onClick={()=>open(task)}>Reset</button>
