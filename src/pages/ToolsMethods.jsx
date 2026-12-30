@@ -15,7 +15,7 @@ const icons = {
 export default function ToolsMethods({product}) {
   const orbit=product==="orbit";
   const stack=["Figma","React","TypeScript","Tailwind CSS",...(orbit?["Three.js","Leaflet","satellite.js"]:["Lucide"]),"ChatGPT","Codex","Playwright"];
-  const methods=orbit?["AI-assisted domain research","Map and globe comparisons","Regression testing"]:["Firsthand practice","Task analysis","Scenario-based testing"];
+  const methods=orbit?["Domain research","Map and globe comparisons","Regression testing"]:["Firsthand practice","Task analysis","Scenario-based testing"];
   return <section aria-label="Tools and methods" style={{background:"var(--pv-panel)",color:"var(--pv-ink)"}}>
     <div className="mx-auto max-w-[62.5rem] px-6 py-7">
       <h2 className="text-sm font-bold uppercase tracking-widest">Tools &amp; methods</h2>
@@ -31,11 +31,11 @@ export default function ToolsMethods({product}) {
       <details className="mt-5 border-t pt-4" style={{borderColor:"var(--pv-line)"}}>
         <summary className="cursor-pointer font-semibold">{orbit?"Designing beyond my expertise":"Designing from experience"}</summary>
         <p className="mt-3 max-w-2xl leading-relaxed" style={{color:"var(--pv-muted)"}}>{orbit?
-          "I used ChatGPT to explore orbital mechanics and understand how a satellite’s estimated position can keep changing even when its source data is old. That distinction shaped the interface. I separated the simulation clock from the data timestamp and checked that the selected satellite stayed in focus across map and globe views.":
+          "Research into orbital mechanics shaped the interface: I separated the simulation clock from the data timestamp and kept the selected satellite in focus across map and globe views.":
           "As a behavior technician, I needed to record events while keeping my attention on the client. I broke a session into tasks and looked for moments when switching screens could interrupt recording. That led me to keep the counter and timer visible even with the safety panel open."}</p>
         <p className="mt-3 max-w-2xl leading-relaxed" style={{color:"var(--pv-muted)"}}>{orbit?
-          "I used Codex to help implement the controls and Playwright to check interactions against fixed simulation data.":
-          "I used ChatGPT to explore workflow alternatives, Codex to help build the prototype and Playwright to test scenarios such as canceling a signature and reopening the pad."}</p>
+          "I tested controls against fixed simulation data.":
+          "I tested workflows such as canceling a signature and reopening the pad."}</p>
       </details>
     </div>
   </section>;
