@@ -1,40 +1,32 @@
-import { motion } from "framer-motion";
 
 export default function GrowthMindOverview() {
   return (
-    <section className="bg-[#202024] py-24">
-      <div className="max-w-[62.5rem] mx-auto px-6 grid md:grid-cols-[1fr_1.3fr] gap-12 items-start">
-        <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100"
-          initial={{ x: -40, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
+    <section className="bg-[#202024] py-14 md:py-16">
+      <div className="max-w-[62.5rem] mx-auto px-6 grid md:grid-cols-[1fr_1.3fr] gap-6 md:gap-10 items-start">
+        <h2
+          className="font-extrabold text-2xl uppercase tracking-wider text-slate-100"
         >
           OVERVIEW
-        </motion.h2>
+        </h2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
+        <div
         >
-          <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          <p className="text-slate-300 leading-relaxed mb-4">
             GrowthMind is a mobile habit-tracking app that turns every completed habit into
             growth for a digital plant, giving progress a visual, tangible form instead of
             a checklist. The idea: the same way compounding builds up money over time,
             small daily habits compound into meaningful change.
           </p>
 
-          <p className="text-sm text-gray-400 mb-6">
+          <p className="text-slate-300 leading-relaxed mb-4">The project began as an education app before shifting toward habit tracking.</p>
+          <p className="text-sm text-slate-400 mb-6">
             A team project with Joshua, Kyle, and Zaira — 2025. I led user research,
             persona development, and UI design across the flow.
           </p>
 
-          <blockquote className="border-l-4 border-[#7c9473] pl-5 py-1 text-gray-300 italic">
+          <blockquote className="border-l-4 border-[#7c9473] pl-5 py-1 text-slate-300 italic">
             "Habits are the compound interest of self-improvement."
-            <span className="block not-italic text-sm text-gray-400 mt-1">
+            <span className="block not-italic text-sm text-slate-400 mt-1">
               — James Clear, Atomic Habits
             </span>
           </blockquote>
@@ -51,7 +43,7 @@ export default function GrowthMindOverview() {
               )
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

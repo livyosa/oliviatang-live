@@ -1,73 +1,37 @@
-import { motion } from "framer-motion";
-
 export default function GrowthMindPersona() {
   return (
-    <section className="bg-[#202024] py-24">
-      <div className="max-w-[62.5rem] mx-auto px-6">
-
-        {/* Goal statement */}
-        <motion.div
-          className="max-w-2xl mb-20"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
-          <h2 className="font-extrabold text-2xl tracking-[0.15em] text-gray-100 mb-4">
-            GOAL
-          </h2>
-          <p className="text-gray-300 text-lg leading-relaxed">
-            Empower users to grow into their best selves by fostering habits with kindness,
-            accountability, and visual progress — using a system inspired by growth and
-            nature instead of guilt-driven streak counters.
-          </p>
-        </motion.div>
-
-        {/* Persona */}
-        <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-gray-100 mb-8"
-          initial={{ x: -40, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
-          PERSONA
-        </motion.h2>
-
-        <motion.div
-          className="bg-[#25291f] rounded-2xl p-8 md:p-10 grid md:grid-cols-[auto_1fr] gap-8 items-start"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          viewport={{ once: true }}
-        >
-          <div className="w-20 h-20 rounded-full bg-[#7c9473] flex items-center justify-center text-white text-2xl font-bold shrink-0">
-            HS
+    <>
+      <section className="bg-[#202024] py-14">
+        <div className="max-w-[62.5rem] mx-auto px-6 grid gap-6 md:grid-cols-[1fr_1.4fr]">
+          <h2 className="text-2xl font-extrabold uppercase tracking-wider">Goal</h2>
+          <p className="text-slate-300 leading-relaxed">Empower users to grow into their best selves by fostering habits with kindness, accountability, and visual progress — using a system inspired by growth and nature instead of guilt-driven streak counters.</p>
+        </div>
+      </section>
+      <section id="persona" className="bg-[#19191d] py-14">
+        <div className="max-w-[62.5rem] mx-auto px-6">
+          <h2 className="text-2xl font-extrabold uppercase tracking-wider">Persona</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-[1fr_1.5fr]">
+            <div className="rounded-2xl border border-[#495647] bg-[#202024] p-6">
+              <div aria-hidden="true" className="grid h-20 w-20 place-items-center rounded-full bg-[#37572c] text-white text-2xl font-bold">HS</div>
+              <h3 className="mt-4 text-3xl font-bold">Hana Song</h3>
+              <p className="mt-3 text-slate-300">College student balancing school, swim team, and gaming</p>
+            </div>
+            <div className="grid gap-4">
+              <article className="rounded-2xl border border-[#495647] bg-[#202024] p-5">
+                <h3 className="font-bold text-[#b6c9a7]">Pain points</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-300">
+                  <li>Struggles with ADHD, poor time management, and motivation</li>
+                  <li>Feels pressured to succeed and often compares herself to others</li>
+                </ul>
+              </article>
+              <article className="rounded-2xl border border-[#495647] bg-[#202024] p-5">
+                <h3 className="font-bold text-[#b6c9a7]">Goals</h3>
+                <p className="mt-3 text-sm text-slate-300">Aims to improve sleep habits and make time for guitar practice</p>
+              </article>
+            </div>
           </div>
-
-          <div>
-            <h3 className="font-bold text-xl text-gray-100">Hana Song</h3>
-            <p className="text-sm text-gray-400 mb-5">
-              College student balancing school, swim team, and gaming
-            </p>
-
-            <ul className="space-y-2 text-gray-300 text-sm">
-              <li className="flex gap-2">
-                <span className="text-[#b6c9a7]">•</span>
-                Struggles with ADHD, poor time management, and motivation
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#b6c9a7]">•</span>
-                Feels pressured to succeed and often compares herself to others
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#b6c9a7]">•</span>
-                Aims to improve sleep habits and make time for guitar practice
-              </li>
-            </ul>
-          </div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

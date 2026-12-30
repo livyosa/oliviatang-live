@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 
 import signIn from "../../assets/images/screens/sign-in.png";
 import createHabit from "../../assets/images/screens/create-habit.png";
@@ -31,40 +30,35 @@ const screens = [
 
 function ScreenCard({ screen, onOpen }) {
   return (
-    <article className="growthmind-screen-card">
-      <button type="button" onClick={onOpen} aria-label={"Try " + screen.title} className="growthmind-screen-slot focus-visible:outline-amber-300">
-        <img src={screen.src} alt={`${screen.title} GrowthMind app screen`} />
+    <article className="min-w-0 snap-start">
+      <button type="button" onClick={onOpen} aria-label={"Try " + screen.title} className="block w-full rounded-xl bg-[#17171b] border border-[#495647] p-3 hover:border-[#b6c9a7] focus-visible:outline-[#b6c9a7]">
+        <img loading="lazy" className="block w-full h-auto object-contain" src={screen.src} alt={`${screen.title} GrowthMind app screen`} />
       </button>
-      <p className="growthmind-screen-label">{screen.title}</p>
+      <p className="mt-3 text-sm text-center text-slate-300">{screen.title}</p>
     </article>
   );
 }
 
 export default function GrowthMindScreens({ openDemo }) {
-  const loop = [...screens, ...screens];
 
   return (
-    <section className="bg-[#3f5c34] py-24 overflow-hidden">
-      <div className="max-w-[72rem] mx-auto px-6 mb-12">
-        <motion.h2
-          className="font-extrabold text-2xl tracking-[0.15em] text-[#FFF6DB] mb-3"
-          initial={{ x: -40, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
+    <section className="bg-[#19191d] py-14 md:py-16 overflow-hidden">
+      <div className="max-w-[62.5rem] mx-auto px-6 mb-8">
+        <h2
+          className="font-extrabold text-2xl uppercase tracking-wider text-slate-100 mb-3"
         >
           FINAL SCREENS
-        </motion.h2>
-        <p className="text-[#dbe4d2] max-w-2xl">
+        </h2>
+        <p className="text-slate-300 max-w-2xl">
           Individual UI states from onboarding, habit creation, focus, reflection, and progress.
-          Select a screen to try the prototype.
+          Select a screen to try the prototype. Swipe through all screens on mobile.
         </p>
       </div>
 
-      <div className="growthmind-carousel" aria-label="GrowthMind final interface screens">
-        <div className="growthmind-carousel-track">
-          {loop.map((screen, index) => (
-            <ScreenCard key={`${screen.title}-${index}`} screen={screen} onOpen={() => openDemo(index % screens.length)} />
+      <div className="mx-auto max-w-[62.5rem] px-6" aria-label="GrowthMind final interface screens">
+        <div className="grid grid-flow-col auto-cols-[minmax(150px,70%)] gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:grid-flow-row md:grid-cols-4 md:overflow-visible">
+          {screens.map((screen, index) => (
+            <ScreenCard key={screen.title} screen={screen} onOpen={() => openDemo(index)} />
           ))}
         </div>
       </div>
