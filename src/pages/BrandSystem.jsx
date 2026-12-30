@@ -100,8 +100,8 @@ const systems = {
       [<path d="M2 17Q11 5 22 7" stroke="#E2E8F0"/>,"Past path"],
       [<path d="M2 17Q11 5 22 7" stroke="#FB923C"/>,"Predicted"]
     ],
-    states: ["Enable zoom","Open full screen ↗"],
-    caption: "The filled control enables globe interaction. The outlined link opens a larger view. A blue outline around the globe signals when zoom is active."
+    states: ["Lock controls","Open full screen"],
+    caption: "Lock controls makes the page easier to scroll; Enable controls restores globe interaction. The outlined link opens a larger view."
   }
 };
 

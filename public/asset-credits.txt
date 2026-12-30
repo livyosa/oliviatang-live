@@ -6,7 +6,12 @@ ABA illustrative portrait: Annika Palmari / Unsplash (https://unsplash.com/photo
 Star and constellation data: Olaf Frohn's D3-Celestial, see existing source attribution in starlight.js.
 Original application diagrams and map markers: data-driven visualizations, not stock artwork.
 
-UI icons: Lucide Static 0.468.0, https://lucide.dev/license.
+UI icons: Lucide Static 0.468.0, https://lucide.dev/license (portfolio, ORBIT demo, GrowthMind controls); ABA Companion uses its own lucide-react package.
+
+Demo visual assets and typography:
+ABA Companion: DM Sans (Colophon Foundry / DM Sans Project Authors), SIL Open Font License 1.1, https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt. Original UI and fictional data; no stock photography in the practice app.
+ORBIT: Natural Earth public-domain land polygons, https://www.naturalearthdata.com/about/terms-of-use/; original procedural globe, map and data marks; system UI and system monospace fonts. Demo license notices: https://orbit-neon-tau.vercel.app/?licenses=1.
+GrowthMind: original case-study screen artwork (existing design assets). Modal controls use Mukta Vaani (Ek Type), SIL OFL 1.1, https://github.com/google/fonts/blob/main/ofl/muktavaani/OFL.txt. Embedded screen artwork is not modified; its individual historic icon sources have not been independently verified.
 Brand tool badges: Simple Icons 13.21.0, https://simpleicons.org; Devicon 2.16.0, https://devicon.dev (Playwright).
 All brand marks remain their respective owners' trademarks and are used only to identify tools. No affiliation is implied. ChatGPT, Codex and satellite.js use generic Lucide pictograms, not official logos.
 

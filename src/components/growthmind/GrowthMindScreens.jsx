@@ -93,6 +93,17 @@ const actions = [
   [back,["Weekly view",10,42,70,16,8],tabs[1],tabs[2]]
 ];
 
+// Lucide Static 0.468.0 artwork; license notices at /asset-credits.txt.
+function DemoIcon({name}) {
+  return (
+    <svg data-icon={name} aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="inline-block shrink-0">
+      {name === "x" ? <><path d="M18 6 6 18"/><path d="m6 6 12 12"/></> :
+       name === "pause" ? <><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></> :
+       <polygon points="6 3 20 12 6 21 6 3"/>}
+    </svg>
+  );
+}
+
 export function GrowthMindDemo({ start, onClose }) {
   const dialog = useRef(null);
   const [step, setStep] = useState(start);
@@ -117,11 +128,12 @@ export function GrowthMindDemo({ start, onClose }) {
   return (
     <dialog ref={dialog} aria-label="GrowthMind prototype" onCancel={onClose}
       onClick={e => { if (e.target === dialog.current) onClose(); }}
+      style={{fontFamily:"'Mukta Vaani', sans-serif"}}
       className="m-auto rounded-3xl bg-[#fff8e5] text-[#294328] backdrop:bg-black/70 w-[min(94vw,28rem)] max-h-[96dvh]">
       <div className="p-4 flex flex-col items-center gap-3">
         <div className="flex w-full items-center justify-between gap-2">
           <strong aria-live="polite">{screen.title}</strong>
-          <button className="rounded-full border border-green-900/30 px-3 py-2 text-sm" onClick={onClose}>Close ✕</button>
+          <button className="inline-flex items-center gap-1 rounded-full border border-green-900/30 px-3 py-2 text-sm" onClick={onClose}>Close <DemoIcon name="x"/></button>
         </div>
         <div className="relative w-[min(100%,318px,32dvh)]">
           <img key={screen.title} src={screen.src} className="block w-full" alt={screen.title + " sample screen"} />
@@ -132,7 +144,7 @@ export function GrowthMindDemo({ start, onClose }) {
                 (hints ? "ring-2 ring-amber-300 bg-amber-200/10 shadow-[0_0_0_3px_#23371966]" : "")} />
           ))}
           {step === 6 && <button aria-label={paused ? "Resume timer" : "Pause timer"} onClick={() => setPaused(!paused)}
-            className={"absolute left-[42%] top-[84%] w-[16%] h-[8%] bg-[#fff1c8] rounded-full text-[#45631c] " + (hints ? "ring-2 ring-amber-400" : "")}>{paused ? "▶" : "Ⅱ"}</button>}
+            className={"absolute grid place-items-center left-[42%] top-[84%] w-[16%] h-[8%] bg-[#fff1c8] rounded-full text-[#45631c] " + (hints ? "ring-2 ring-amber-400" : "")}><DemoIcon name={paused?"play":"pause"}/></button>}
         </div>
         <p className="text-sm text-center">{step === 6 ? "Sample timer · Stop to leave or finish below." : hints ? "Tap a highlighted area to explore." : "Tap the screen controls to explore."}</p>
         <div className="flex flex-wrap justify-center items-center gap-3 text-sm font-semibold">
