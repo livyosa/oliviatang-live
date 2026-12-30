@@ -73,7 +73,7 @@ export default function AbaCaseStudy(){
 function ScreenFeature({title,file,detail,reverse=false,children}){
  return <figure className={"grid items-center gap-6 py-9 md:gap-10 "+(reverse?"md:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]":"md:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]")}>
  <figcaption className={reverse?"md:order-2":""}>{title==="Reflection"?<h2 className="text-2xl font-bold">{title}</h2>:<h3 className="text-2xl font-bold">{title}</h3>}<p className="mt-3 leading-relaxed text-slate-300">{detail}</p>{children}</figcaption>
- <a href={"/"+file} target="_blank" rel="noopener noreferrer" aria-label={"View full size: "+title} className={"block overflow-hidden bg-[#171419] ring-1 ring-slate-700 "+(reverse?"md:order-1":"")}><img src={"/"+file} alt={(file==="aba-completed.webp"?"Completed visits and signed-note status":title)+" — ABA Companion desktop prototype"} loading="lazy" className="block w-full h-auto"/></a>
+ <a href={"/"+file} target="_blank" rel="noopener noreferrer" aria-label={"View full size: "+title} className={"block overflow-hidden rounded-2xl bg-[#171419] ring-1 ring-slate-700 "+(reverse?"md:order-1":"")}><img src={"/"+file} alt={(file==="aba-completed.webp"?"Completed visits and signed-note status":title)+" — ABA Companion desktop prototype"} loading="lazy" className="block w-full h-auto"/></a>
  </figure>;
 }
 
