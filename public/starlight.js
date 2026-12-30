@@ -26,7 +26,7 @@ const panel=document.querySelector('dialog');
 const projectLink=document.createElement('a');
 projectLink.href='/aba-companion';
 projectLink.className='text-link';
-projectLink.textContent='Explore ABA Companion ↗';
+projectLink.textContent='Explore ABA Companion ';projectLink.insertAdjacentHTML('beforeend',"<svg data-icon=\"arrow-up-right\" aria-hidden=\"true\" focusable=\"false\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-.18em;flex-shrink:0\"><path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" /></svg>");
 projectLink.hidden=true;
 panel.append(projectLink);
 const rail=document.querySelector('#rail');
@@ -75,7 +75,7 @@ panel.addEventListener('click',e=>{const r=panel.getBoundingClientRect();if(e.ta
  }
  function label(){
    toggle.disabled=motion.matches;
-   toggle.textContent=running&&!motion.matches?'Ⅱ':'▶';
+   toggle.innerHTML=running&&!motion.matches?"<svg data-icon=\"pause\" aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-.18em;flex-shrink:0\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />\n  <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /></svg>":"<svg data-icon=\"play\" aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline-block;vertical-align:-.18em;flex-shrink:0\"><polygon points=\"6 3 20 12 6 21 6 3\" /></svg>";
    const name=motion.matches?'Auto-scroll disabled for reduced motion':running?'Pause carousel':'Play carousel';
    toggle.setAttribute('aria-label',name);toggle.title=name;
  }
