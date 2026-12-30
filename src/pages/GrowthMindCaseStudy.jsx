@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import NextProject from "./NextProject";
 import GrowthMindHeader from "../components/growthmind/GrowthMindHeader";
 import GrowthMindHero from "../components/growthmind/GrowthMindHero";
 import GrowthMindOverview from "../components/growthmind/GrowthMindOverview";
@@ -50,15 +50,7 @@ export default function GrowthMindCaseStudy() {
       <GrowthMindScreens openDemo={setDemo} />
       {demo !== null && <GrowthMindDemo start={demo} onClose={() => setDemo(null)} />}
       <GrowthMindReflection />
-      <section className="bg-[#202024] py-14" aria-labelledby="gm-next-project">
-        <div className="mx-auto max-w-[62.5rem] px-6">
-          <h2 id="gm-next-project" className="mb-5 text-sm font-semibold uppercase tracking-widest text-slate-400">Next project</h2>
-          <Link to="/aba-companion" className="group grid items-center gap-6 overflow-hidden rounded-2xl ring-1 ring-slate-700 bg-[#171419] p-5 md:grid-cols-[1.7fr_1fr] md:p-8">
-            <img src="/aba-session.webp" alt="ABA Companion session tracking interface" loading="lazy" className="block w-full h-auto rounded-xl"/>
-            <div><h3 className="text-3xl font-extrabold">ABA Companion</h3><p className="mt-2 text-sm text-slate-300">Product design &amp; development</p></div>
-          </Link>
-        </div>
-      </section>
+      <NextProject project="aba" />
       </main>
       <GrowthMindFooter />
     </>
