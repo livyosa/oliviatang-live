@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ColorSwatch from "../components/ColorSwatch";
+import growthmindIcons from "../assets/images/growthmind-icons.png";
 
 /*! SVGs exported from ABA Companion’s lucide-react package.
 ISC License
@@ -47,6 +48,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 const systems = {
+  growthmind: {
+    name: "GrowthMind",
+    story: "A palette of green and warm gold reflects growth and warmth.",
+    colors: [
+      ["Primary", "#72882B", "Growth"],
+      ["Tint #1", "#567120", "Growth", true],
+      ["Tint #2", "#3A5A15", "Growth", true],
+      ["Background", "#FFF1C9", "Warmth"],
+      ["Secondary", "#FFC043", "Warmth"],
+      ["Supporting", "#C27114", "Warmth"],
+      ["Accent", "#914D12", "Warmth", true]
+    ],
+    typography: [
+      ["Logo", "Pacifico Regular", "62px · line-height 1.1"],
+      ["Headings", "Mukta Vaani 800 / 600 / 400", "32 / 24 / 20 / 16px"],
+      ["Body", "Mukta Vaani Light 300", "14px · line-height 1.6"],
+      ["Indicia", "Merriweather Regular", "12px · line-height 1.6"]
+    ]
+  },
   aba: {
     name: "ABA Companion",
     story: "Plum highlights primary actions. Icons and labels communicate session status.",
@@ -107,7 +127,8 @@ const systems = {
 };
 
 export default function BrandSystem({product}) {
-  const {name,story,colors,icons,states,caption}=systems[product];
+  const {name,story,colors,icons,states,caption,typography}=systems[product];
+  const growthmind=product==="growthmind";
   const orbit=product==="orbit";
   const [notice,setNotice]=useState("");
   async function copy(hex){
@@ -118,7 +139,7 @@ export default function BrandSystem({product}) {
       setNotice("Select and copy "+hex);
     }
   }
-  return <section className="brand-board" aria-labelledby="brand-title" style={{"--brand":orbit?"#60A5FA":"#C58AB7","--base":colors[0][1]}}>
+  return <section className="brand-board" aria-labelledby="brand-title" style={{"--brand":growthmind?"#b6c9a7":orbit?"#60A5FA":"#C58AB7","--base":growthmind?"#243326":colors[0][1]}}>
     <style>{styles}</style>
     <div className="bb-wrap">
       <h2 id="brand-title" className="text-2xl font-extrabold uppercase tracking-wider">Brand &amp; design system</h2>
@@ -126,7 +147,7 @@ export default function BrandSystem({product}) {
       <div className="bb-grid">
         <div>
           <h3>Color palette</h3>
-          <div className="bb-hive">
+          <div className={"bb-hive"+(growthmind?" bb-hive--seven":"")}>
             {colors.map(([label,hex,role,dark])=><button type="button" key={hex}
               aria-label={'Copy '+label+' '+hex+' for '+role} title={role}
               onClick={()=>copy(hex)}>
@@ -134,12 +155,13 @@ export default function BrandSystem({product}) {
               <span className="sr-only">{label} {hex}</span>
             </button>)}
           </div>
+          {growthmind && <p className="bb-hint">Growth: primary and tints · Warmth: background, secondary, supporting and accent.</p>}
           <p className="bb-hint" role="status">{notice||"Select a color to copy its HEX code."}</p>
         </div>
         <div className="bb-type" style={{fontFamily:orbit?"system-ui, sans-serif":"DM Sans, system-ui, sans-serif"}}>
           <h3>Typography</h3>
-          <div className="bb-spec"><span aria-hidden="true">Aa</span><div><b>{orbit?"System sans":"DM Sans"}</b><br/>{orbit?"Monospace for data":"System sans-serif fallback"}</div></div>
-          {(orbit?[
+          <div className="bb-spec"><span aria-hidden="true" style={growthmind?{fontFamily:"Pacifico, cursive"}:undefined}>Aa</span><div><b>{growthmind?"Pacifico Regular":orbit?"System sans":"DM Sans"}</b><br/>{growthmind?"Mukta Vaani · Merriweather":orbit?"Monospace for data":"System sans-serif fallback"}</div></div>
+          {growthmind?typography.map(([role,font,spec])=><div className="bb-line" key={role}><div><small>{role}</small><p className="font-semibold">{font}</p></div><small>{spec}</small></div>):(orbit?[
             ["ORBIT",19,650,"Wordmark"],
             ["Satellite monitor",16,600,"Semibold"],
             ["Follow",14,400,"Regular"],
@@ -157,8 +179,8 @@ export default function BrandSystem({product}) {
         </div>
       </div>
       <details>
-        <summary>Icons, components &amp; states</summary>
-        <div className="bb-grid">
+        <summary>{growthmind?"Iconography":"Icons, components & states"}</summary>
+        {growthmind?<div className="mt-5 mb-6"><img src={growthmindIcons} alt="GrowthMind original iconography set" className="block w-full max-w-3xl h-auto rounded-xl bg-[#ebe9e1] p-3" /></div>:<div className="bb-grid">
           <div><h3>{orbit?"Lucide icons & map symbols":"Iconography · Lucide"}</h3><div className="bb-icons">{icons.map(([path,label])=><span key={label}>
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={orbit?1.7:2} strokeLinecap="round" strokeLinejoin="round">{path}</svg>{label}
           </span>)}</div></div>
@@ -166,7 +188,7 @@ export default function BrandSystem({product}) {
             <div className="bb-controls">{states.map(label=><span key={label}>{label}</span>)}</div>
             <p>{caption}</p>
           </div>
-        </div>
+        </div>}
       </details>
     </div>
   </section>;
@@ -182,6 +204,14 @@ const styles=`
 .bb-hive button{position:relative;grid-column:span 2;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-width:0;font:clamp(11px,3.6cqw,16px)/1.45 system-ui;padding:0}
 .bb-hive button:nth-child(4){grid-column:2/span 2}
 .bb-hive button:nth-child(n+4){margin-top:-27%}
+.bb-hive--seven button:nth-child(1){grid-row:1;grid-column:2/span 2}
+.bb-hive--seven button:nth-child(2){grid-row:1;grid-column:4/span 2}
+.bb-hive--seven button:nth-child(3){grid-row:2;grid-column:1/span 2}
+.bb-hive--seven button:nth-child(4){grid-row:2;grid-column:3/span 2}
+.bb-hive--seven button:nth-child(5){grid-row:2;grid-column:5/span 2}
+.bb-hive--seven button:nth-child(6){grid-row:3;grid-column:2/span 2}
+.bb-hive--seven button:nth-child(7){grid-row:3;grid-column:4/span 2}
+.bb-hive--seven button:nth-child(n+3){margin-top:-27%}
 .bb-hive button:hover{transform:scale(.98)}
 .bb-hive button:focus-visible{outline:0;transform:scale(.93)}
 .bb-hint,.bb-line small,.brand-board details p{font-size:13px;line-height:1.55;color:var(--pv-muted,#c3c7d3)}
