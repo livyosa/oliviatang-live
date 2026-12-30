@@ -31,8 +31,8 @@ export default function NextProject({ project }) {
     <section className="py-14 bg-[#202024]" aria-labelledby="next-project-title" style={{fontFamily:"DM Sans, system-ui, sans-serif"}}>
       <div className="max-w-[62.5rem] mx-auto px-6">
         <h2 id="next-project-title" className="mb-5 text-sm font-semibold uppercase tracking-widest text-slate-400">Next project</h2>
-        <Link to={to} className="group grid items-center gap-6 overflow-hidden rounded-2xl ring-1 ring-slate-700 bg-[#171419] p-5 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:p-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-          <div className="flex aspect-[8/5] min-w-0 items-center justify-center overflow-hidden rounded-xl bg-[#24242c] p-2 ring-1 ring-white/10">
+        <Link to={to} className="group grid items-center gap-6 overflow-hidden rounded-2xl ring-1 ring-slate-700 bg-[#24242c] p-5 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:p-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <div className="flex aspect-[8/5] min-w-0 items-center justify-center">
             <img src={image} alt={alt} loading="lazy" className="block h-auto w-auto max-h-full max-w-full rounded-lg border border-slate-500/50 object-contain shadow-lg motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]"/>
           </div>
           <div className="flex min-w-0 items-center justify-between gap-5">
