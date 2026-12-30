@@ -14,7 +14,7 @@
 @media(max-width:460px){.view-segment button{padding:7px 9px;font-size:11px;min-height:36px}.view-controls{gap:5px}.view-segment{padding:2px}}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.portfolio-home{margin:0;background:var(--pv-bg);color:var(--pv-ink);font:400 16px/1.5 Roboto,Arial,sans-serif;isolation:isolate}
 html[data-layout="artistic"] body.portfolio-home::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 74% 16%,var(--pv-wash),transparent 57%)}
 html[data-layout="artistic"] body.portfolio-home::before,body.portfolio-home #bits{height:100vh;height:100lvh;bottom:auto}
@@ -65,15 +65,16 @@ h1 span,h2 span{color:var(--pv-accent)}.skip-link{position:fixed;top:6px;left:6p
 .aba-image img+img{top:auto;bottom:6%;left:auto;right:5%;width:22%;border-radius:12%/6%;box-shadow:0 0 0 2px #18131c,0 0 0 3px #bd9fb6,0 8px 16px #18091877}
 .aba-image img:nth-child(2){right:26%;width:19%;bottom:7%}
 .project-content{padding-top:19px}.project-meta{font-size:11px;letter-spacing:.06em}.project-content h3{font-size:clamp(27px,3vw,42px);margin:9px 0 10px}.project-content h3 span{font-size:.55em;color:var(--pv-accent)}
-.project-content>p:not(.project-meta){font-size:16px;line-height:1.6;color:var(--pv-muted);max-width:52ch}
+.project-content>p:not(.project-meta){font-size:15px;line-height:1.45;color:var(--pv-muted);max-width:52ch}
 .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
 .project-actions a,.text-link{display:inline-flex;min-height:44px;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--pv-accent)}
+dialog .text-link[hidden]{display:none}
 .project-actions .primary-action{padding:0 15px;border:1px solid var(--pv-line);border-radius:7px;color:var(--pv-ink);background:var(--pv-panel)}
 .project-actions .primary-action:hover{border-color:var(--pv-gold);color:var(--pv-gold)}
 #about,#contact{border-top:1px solid var(--pv-line);padding:52px 0}
 #about{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start}
 #about h2,#contact h2{font-size:clamp(40px,6vw,80px);margin:8px 0 16px}
-#about p:not(.eyebrow){max-width:68ch;color:var(--pv-muted);margin-bottom:18px}.about-intro{font-size:clamp(20px,2.3vw,29px);line-height:1.4;color:var(--pv-ink)!important}.about-intro em{font-style:normal;color:var(--pv-accent)}
+#about p:not(.eyebrow){max-width:68ch;color:var(--pv-muted);margin-bottom:18px}.about-intro{font-size:clamp(18px,2vw,23px);line-height:1.45;color:var(--pv-ink)!important}.about-intro em{font-style:normal;color:var(--pv-accent)}
 .about-portrait{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .footer-links{display:flex;flex-wrap:wrap;gap:20px 30px}.footer-links a{font-weight:700;border-bottom:1px solid var(--pv-accent);padding:10px 0}
 dialog{color:var(--pv-ink);background:var(--pv-panel);border:1px solid var(--pv-line);border-radius:14px;width:min(90vw,540px);max-height:90dvh;padding:30px}
@@ -172,7 +173,7 @@ html[data-layout="readable"] .static-intro{display:block}
         <img src="/aba-mobile/aba-mobile-session.webp" alt="Mobile visual schedule and behavior tracking" loading="lazy">
       </a>
       <div class="project-content"><p class="project-meta">Product Design · Development</p><h3><a href="/aba-companion">ABA Companion <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
-  <path d="M7 17 17 7" /></svg></a></h3><p>Record trials and track behavior without leaving the active session.</p><div class="project-actions"><a class="primary-action" href="/aba-companion">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></h3><p>Track behavior during active sessions.</p><div class="project-actions"><a class="primary-action" href="/aba-companion">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a><a href="/aba-companion#demo" aria-label="Try ABA Companion demo">Try prototype <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a></div></div>
     </article>
@@ -182,14 +183,14 @@ html[data-layout="readable"] .static-intro{display:block}
         <img src="/growthmind-focus.png" alt="Focus timer" loading="lazy">
       </a>
       <div class="project-content"><p class="project-meta">UX/UI Design · Prototyping</p><h3><a href="/growthmind">GrowthMind <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
-  <path d="M7 17 17 7" /></svg></a></h3><p>Plan daily habits, start a focus timer, and review progress across the week.</p><div class="project-actions"><a class="primary-action" href="/growthmind">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></h3><p>Build habits and stay focused.</p><div class="project-actions"><a class="primary-action" href="/growthmind">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a><a href="/growthmind?demo=1" aria-label="Try GrowthMind demo">Try prototype <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a></div></div>
     </article>
     <article class="project-card">
       <a class="project-image orbit-image" href="/orbit" aria-label="ORBIT case study"><img src="/orbit/p3-follow-desktop.png" alt="ORBIT satellite tracking interface" loading="lazy"></a>
       <div class="project-content"><p class="project-meta">Product Design · Development · QA</p><h3><a href="/orbit">ORBIT <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
-  <path d="M7 17 17 7" /></svg></a></h3><p>Follow a simulated satellite and see when its orbital data was last updated.</p><div class="project-actions"><a class="primary-action" href="/orbit">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a></h3><p>Explore simulated satellites and data freshness.</p><div class="project-actions"><a class="primary-action" href="/orbit">View case study <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a><a href="/orbit#tracker" aria-label="Track a satellite in ORBIT">Try prototype <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a></div></div>
     </article>
@@ -197,7 +198,7 @@ html[data-layout="readable"] .static-intro{display:block}
   </div>
 
 </main>
-<aside id="about" aria-labelledby="about-title"><div><p class="eyebrow">About</p><h2 id="about-title">Hi, I’m Liv<span>.</span></h2><p class="about-intro">I went back to school for web design while working as a behavior technician. I thought I’d be learning how to make websites. <em>Then I got curious about everything behind the screen.</em></p><p>I entered the tech space and couldn’t get enough. Turns out, there’s a whole universe to explore.</p><a class="text-link" href="/Olivia_Tang_Resume.pdf">View resume <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
+<aside id="about" aria-labelledby="about-title"><div><p class="eyebrow">About</p><h2 id="about-title">Hi, I’m Liv<span>.</span></h2><p class="about-intro">I went from behavioral care to web design. <em>Turns out, there’s a whole universe to explore.</em></p><a class="text-link" href="/Olivia_Tang_Resume.pdf">View resume <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a></div><img class="about-portrait" src="/olivia-portrait.jpg" alt="Olivia Tang" width="240" height="240" loading="lazy"></aside>
 <footer id="contact"><p class="eyebrow">Contact</p><h2>Let’s talk<span>.</span></h2><div class="footer-links"><a href="mailto:oliviatang.ot@gmail.com">Email me <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
   <path d="M7 17 17 7" /></svg></a><a href="https://linkedin.com/in/oliviatang-ot">LinkedIn <svg data-icon="arrow-up-right" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-.18em;flex-shrink:0"><path d="M7 7h10v10" />
