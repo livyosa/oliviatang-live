@@ -1,3 +1,4 @@
+import NextProject from "./NextProject";
 import ToolsMethods from "./ToolsMethods";
 import BrandSystem from "./BrandSystem";
 import OrbitTracker from "./OrbitTracker";
@@ -110,6 +111,7 @@ export default function OrbitCaseStudy() {
             </div>
           </div>
         </section>
+        <NextProject project="growthmind" />
       </main>
       <CaseFooter />
     </>

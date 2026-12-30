@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
+import NextProject from "./NextProject";
 import GrowthMindHeader from "../components/growthmind/GrowthMindHeader";
 import GrowthMindHero from "../components/growthmind/GrowthMindHero";
 import GrowthMindOverview from "../components/growthmind/GrowthMindOverview";
@@ -26,18 +27,30 @@ export default function GrowthMindCaseStudy() {
   return (
     <>
       <GrowthMindHeader />
-      <main className="portfolio-case growthmind-case">
+      <main className="portfolio-case growthmind-case text-slate-100" style={{fontFamily:"DM Sans, system-ui, sans-serif"}}>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" />
       <GrowthMindHero openDemo={setDemo} />
+      <section aria-label="Project overview" className="bg-[#19191d] py-8">
+        <dl className="mx-auto grid max-w-[62.5rem] grid-cols-2 gap-x-6 gap-y-5 px-6 md:grid-cols-4">
+          {[
+            ["Role", "UX researcher & UI designer"],
+            ["Scope", "Mobile habit tracking"],
+            ["Deliverable", "Team design & interactive prototype"],
+            ["Research basis", "Independent research & student survey"]
+          ].map(([label, value]) => <div key={label}><dt className="text-xs font-semibold uppercase tracking-wider text-[#b6c9a7]">{label}</dt><dd className="mt-2 text-sm font-medium text-slate-100">{value}</dd></div>)}
+        </dl>
+      </section>
       <GrowthMindOverview />
       <GrowthMindImpact />
 
       <GrowthMindPersona />
       <GrowthMindFlow />
       <GrowthMindWireframes />
+      <GrowthMindStyleGuide />
       <GrowthMindScreens openDemo={setDemo} />
       {demo !== null && <GrowthMindDemo start={demo} onClose={() => setDemo(null)} />}
-      <GrowthMindStyleGuide />
       <GrowthMindReflection />
+      <NextProject project="aba" />
       </main>
       <GrowthMindFooter />
     </>
