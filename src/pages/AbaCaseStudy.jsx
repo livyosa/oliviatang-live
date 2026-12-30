@@ -65,7 +65,6 @@ export default function AbaCaseStudy(){
  <section className="py-14 bg-[#19191d]"><div className={wrap}>
  <ScreenFeature title="Reflection" file="aba-completed.webp" detail="Designing from my experience as a BT taught me to prioritize continuity over adding more features." reverse>
  <p className="mt-4 text-slate-300">Next, I would test task completion, errors, navigation and accessibility with BTs across mobile and tablet.</p>
- <p className="mt-5 text-xs leading-relaxed text-slate-400">Independent concept, not a clinical system. Clinical, privacy and authentication validation remain pending. Prototype features are not independently validated.</p>
  </ScreenFeature></div></section>
  </main><CaseFooter/></>;
 }
