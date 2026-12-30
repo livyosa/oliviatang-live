@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ColorSwatch from "../components/ColorSwatch";
 
 /*! SVGs exported from ABA Companion’s lucide-react package.
 ISC License
@@ -128,8 +129,9 @@ export default function BrandSystem({product}) {
           <div className="bb-hive">
             {colors.map(([label,hex,role,dark])=><button type="button" key={hex}
               aria-label={'Copy '+label+' '+hex+' for '+role} title={role}
-              style={{backgroundColor:hex,color:dark?"#fff":"#10131D"}} onClick={()=>copy(hex)}>
-              <strong>{label}</strong><code>{hex}</code>
+              onClick={()=>copy(hex)}>
+              <ColorSwatch hex={hex} label={label} dark={dark} className="absolute inset-0 block h-full w-full" />
+              <span className="sr-only">{label} {hex}</span>
             </button>)}
           </div>
           <p className="bb-hint" role="status">{notice||"Select a color to copy its HEX code."}</p>
@@ -177,11 +179,10 @@ const styles=`
 .bb-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:start}
 .bb-grid h3{font:700 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase}
 .bb-hive{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:460px;margin:24px auto 12px;container-type:inline-size}
-.bb-hive button{grid-column:span 2;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-width:0;font:clamp(11px,3.6cqw,16px)/1.45 system-ui;padding:0}
+.bb-hive button{position:relative;grid-column:span 2;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-width:0;font:clamp(11px,3.6cqw,16px)/1.45 system-ui;padding:0}
 .bb-hive button:nth-child(4){grid-column:2/span 2}
 .bb-hive button:nth-child(n+4){margin-top:-27%}
-.bb-hive code{font-size:clamp(10px,3.1cqw,13px)}
-.bb-hive button:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+.bb-hive button:hover{transform:scale(.98)}
 .bb-hive button:focus-visible{outline:0;transform:scale(.93)}
 .bb-hint,.bb-line small,.brand-board details p{font-size:13px;line-height:1.55;color:var(--pv-muted,#c3c7d3)}
 .bb-hint{text-align:center;user-select:text}

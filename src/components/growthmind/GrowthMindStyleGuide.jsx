@@ -1,4 +1,5 @@
 import icons from "../../assets/images/growthmind-icons.png";
+import ColorSwatch from "../ColorSwatch";
 
 const greens = [
   { name: "Primary", hex: "#72882B" },
@@ -66,9 +67,9 @@ export default function GrowthMindStyleGuide() {
               <div className="flex gap-3 flex-wrap">
                 {greens.map((c) => (
                   <div key={c.hex} className="text-center">
-                    <div
-                      className="w-16 h-16 shadow-sm mb-2 [clip-path:polygon(25%_0%,75%_0%,100%_50%,75%_100%,25%_100%,0%_50%)]"
-                      style={{ backgroundColor: c.hex }}
+                    <ColorSwatch
+                      className="block w-16 h-16 shadow-sm mb-2 [clip-path:polygon(25%_0%,75%_0%,100%_50%,75%_100%,25%_100%,0%_50%)]"
+                      hex={c.hex}
                     />
                     <p className="text-xs text-slate-300">{c.name}</p>
                     <p className="text-[11px] text-slate-400">{c.hex}</p>
@@ -82,9 +83,9 @@ export default function GrowthMindStyleGuide() {
               <div className="flex gap-3 flex-wrap">
                 {golds.map((c) => (
                   <div key={c.hex} className="text-center">
-                    <div
-                      className="w-16 h-16 rounded-lg shadow-sm mb-2 border border-black/5"
-                      style={{ backgroundColor: c.hex }}
+                    <ColorSwatch
+                      className="block w-16 h-16 rounded-lg shadow-sm mb-2 border border-black/5"
+                      hex={c.hex}
                     />
                     <p className="text-xs text-slate-300">{c.name}</p>
                     <p className="text-[11px] text-slate-400">{c.hex}</p>
