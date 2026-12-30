@@ -80,10 +80,21 @@ const systems = {
       ["Amber", "#FB923C", "Predicted path"]
     ],
     icons: [
-      [<path d="M3 6h3m3 0h12M3 12h3m3 0h12M3 18h3m3 0h12"/>,"Catalog"],
-      [<><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></>,"Reset view"],
-      [<path d="M5 12h14M12 5v14"/>,"Zoom in"],
-      [<path d="M5 12h14"/>,"Zoom out"],
+      [<><path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" /></>,"Catalog"],
+      [<><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></>,"Reset view"],
+      [<><circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="11" x2="11" y1="8" y2="14" />
+  <line x1="8" x2="14" y1="11" y2="11" /></>,"Zoom in"],
+      [<><circle cx="11" cy="11" r="8" />
+  <line x1="21" x2="16.65" y1="21" y2="16.65" />
+  <line x1="8" x2="14" y1="11" y2="11" /></>,"Zoom out"],
       [<circle cx="12" cy="12" r="4.5" stroke="#131E30" fill="white"/>,"Satellite"],
       [<circle cx="12" cy="12" r="7.5" stroke="white" strokeWidth="1" fill="#60A5FA"/>,"Selected"],
       [<path d="M2 17Q11 5 22 7" stroke="#E2E8F0"/>,"Past path"],
@@ -146,7 +157,7 @@ export default function BrandSystem({product}) {
       <details>
         <summary>Icons, components &amp; states</summary>
         <div className="bb-grid">
-          <div><h3>{orbit?"Icons & map symbols":"Iconography · Lucide"}</h3><div className="bb-icons">{icons.map(([path,label])=><span key={label}>
+          <div><h3>{orbit?"Lucide icons & map symbols":"Iconography · Lucide"}</h3><div className="bb-icons">{icons.map(([path,label])=><span key={label}>
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={orbit?1.7:2} strokeLinecap="round" strokeLinejoin="round">{path}</svg>{label}
           </span>)}</div></div>
           <div><h3>{name} controls</h3>
