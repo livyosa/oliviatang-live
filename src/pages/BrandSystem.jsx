@@ -48,7 +48,7 @@ SOFTWARE.
 const systems = {
   aba: {
     name: "ABA Companion",
-    story: "Plum draws attention to the next action. A timer, checkmark or label explains each session state, even without color.",
+    story: "Plum highlights primary actions. Icons and labels communicate session status.",
     colors: [
       ["Charcoal", "#171419", "Dark canvas", true],
       ["Plum", "#80426F", "Primary action", true],
@@ -67,7 +67,7 @@ const systems = {
       [<><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></>, "Session time"]
     ],
     states: ["Resume session","Finish notes","Sign & lock"],
-    caption: "A filled button prioritizes the active visit. The outline keeps notes available. Sign & lock stays disabled until a mark is drawn."
+    caption: "Primary actions stand out. Sign & lock requires a signature."
   },
   orbit: {
     name: "ORBIT",
