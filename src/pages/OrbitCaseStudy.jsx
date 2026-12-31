@@ -13,15 +13,13 @@ export default function OrbitCaseStudy() {
   return (
     <>
       <CaseHeader />
-      <main className="portfolio-case text-slate-100">
+      <main className="portfolio-case text-slate-100" style={{fontFamily:"DM Sans, system-ui, sans-serif"}}>
         <section className="bg-gradient-to-b from-[#17171b] to-[#142c49] pt-24 pb-6 text-center px-6">
           <p className="text-xs font-semibold tracking-widest text-blue-300">PRODUCT DESIGN · DEVELOPMENT</p><h1 className="mt-4 text-4xl md:text-6xl font-extrabold">ORBIT</h1>
-          <p className="mt-4 text-lg text-slate-200">Designing a satellite tracker that shows how fresh its data is.</p>
+          <p className="mt-4 text-lg text-slate-200">Making orbital positions, predictions and data freshness easier to interpret.</p>
           <p className="mt-3 text-sm text-slate-400">Independent prototype · December 2026</p>
         </section>
 <section aria-label="Project overview" className="bg-[#19191d] py-8"><dl className="mx-auto grid max-w-[62.5rem] grid-cols-2 gap-x-6 gap-y-5 px-6 md:grid-cols-4"><div><dt className="text-xs font-semibold uppercase tracking-wider text-blue-300">Role</dt><dd className="mt-2 text-sm font-medium text-slate-100">Product designer &amp; developer</dd></div><div><dt className="text-xs font-semibold uppercase tracking-wider text-blue-300">Scope</dt><dd className="mt-2 text-sm font-medium text-slate-100">Tracking, navigation &amp; data clarity</dd></div><div><dt className="text-xs font-semibold uppercase tracking-wider text-blue-300">Deliverable</dt><dd className="mt-2 text-sm font-medium text-slate-100">Interactive independent prototype</dd></div><div><dt className="text-xs font-semibold uppercase tracking-wider text-blue-300">Validation</dt><dd className="mt-2 text-sm font-medium text-slate-100">Automated regression tests</dd></div></dl></section>
-        <ToolsMethods product="orbit"/>
-        <OrbitTracker />
         <section className={band + " bg-[#202024]"}>
           <div className={split}>
             <div>
@@ -37,29 +35,53 @@ export default function OrbitCaseStudy() {
           </div>
         </section>
 
-        <section className={band + " bg-[#19212c]"}>
+        <section className="py-10 bg-[#19191d]" aria-labelledby="orbit-persona">
           <div className={wrap}>
-            <h2 className={heading}>Tracking flow</h2>
-            <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+            <h2 id="orbit-persona" className={heading}>Target user</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-[1fr_1.4fr]">
+              <div className="rounded-xl border border-blue-400/25 bg-[#202024] p-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-300">Illustrative persona</p>
+                <h3 className="mt-3 text-xl font-bold">Satellite operations trainee</h3>
+                <p className="mt-3 text-sm text-slate-300">Learning to interpret orbital information and compare views without losing context. A proposed audience, not an interviewed operator.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-blue-400/25 p-4"><h3 className="font-semibold text-blue-300">Needs</h3><p className="mt-2 text-sm text-slate-300">Find a satellite, see its path and distinguish modeled time from source-data age.</p></div>
+                <div className="rounded-xl border border-blue-400/25 p-4"><h3 className="font-semibold text-blue-300">Risks &amp; constraints</h3><p className="mt-2 text-sm text-slate-300">Moving markers can look current even when the source is old. Selection and scale need to remain understandable.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="py-10 bg-[#19212c]" aria-labelledby="orbit-flow">
+          <div className={wrap}>
+            <h2 id="orbit-flow" className={heading}>Tracking flow</h2>
+            <p className="mt-3 text-slate-300">Choose a target, compare its path and check the source before interpreting the position.</p>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-4">
               {[
-                ["Locate", "Choose a satellite and keep it selected when switching between the map and globe."],
-                ["Follow", "Trace the last 30 minutes in silver and the predicted path in orange."],
-                ["Inspect", "Compare the simulation clock with the source timestamp and last successful refresh."],
+                ["Select", "Choose a satellite"],
+                ["Follow", "Inspect past and predicted path"],
+                ["Compare", "Switch map / globe; retain selection"],
+                ["Verify", "Read simulation and data timestamps"],
               ].map(([title, detail], index) => (
-                <li key={title} className="rounded-xl bg-[#202024] p-5 shadow-sm">
-                  <span className="text-xs font-bold text-blue-300">STEP {index + 1}</span><h3 className="mt-2 font-semibold">{title}</h3>
-                  <p className="text-slate-300">{detail}</p>
+                <li key={title} className="relative rounded-xl border border-blue-400/25 bg-[#202024] p-4">
+                  <h3 className="font-semibold text-blue-300">{title}</h3><p className="mt-2 text-sm text-slate-300">{detail}</p>
+                  {index < 3 && <span aria-hidden="true" className="absolute -bottom-4 left-1/2 z-10 text-blue-300 sm:-right-3 sm:bottom-auto sm:left-auto sm:top-1/2"><span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span></span>}
                 </li>
               ))}
             </ol>
+            <div className="mt-4 text-center text-blue-300" aria-hidden="true">↓</div>
+            <div className="mx-auto mt-2 max-w-xl rounded-xl border border-blue-400/50 p-3 text-center font-semibold">Is the source current enough for the intended task?</div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-[#202024] p-4"><h3 className="font-semibold text-blue-300">Yes · Continue exploration</h3><p className="mt-1 text-sm text-slate-300">Use the modeled position with its stated uncertainty.</p></div>
+              <div className="rounded-xl bg-[#202024] p-4"><h3 className="font-semibold text-blue-300">No / unsure · Check source</h3><p className="mt-1 text-sm text-slate-300">Treat the display as a simulation, not a verified live position.</p></div>
+            </div>
+            <p className="mt-3 text-xs text-slate-400">Conceptual decision flow; operational thresholds and scientific accuracy remain unvalidated.</p>
           </div>
         </section>
-
-        <section className="py-16 bg-[#19191d]"><div className={wrap}><p className="text-sm font-semibold text-blue-300">EXPERIENCE MAP</p><h2 className="mt-3 text-3xl font-extrabold">Exploring the solar system</h2><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Discover","Choose a target","Shared object selection"],["Follow","Track its path","Past and predicted paths"],["Inspect","Review telemetry","Visible timestamps and camera range"],["Explore","Change scale","Consistent controls across views"]].map(([phase,task,solution])=><article key={phase} className="rounded-2xl bg-[#202024] p-5 border border-blue-900"><p className="text-xs uppercase font-bold text-blue-300">{phase}</p><h3 className="mt-3 font-bold">{task}</h3><p className="mt-3 text-sm text-slate-400">{solution}</p></article>)}</div></div></section>
+        <OrbitTracker />
+        <ToolsMethods product="orbit"/>
         <section className="py-16 bg-[#0d2445] text-white"><div className={wrap}><p className="text-sm font-semibold text-blue-200">DESIGN ITERATIONS</p><h2 className="mt-3 text-3xl font-extrabold">From complexity to clarity</h2><div className="mt-8 grid md:grid-cols-2 gap-5">{[["Ambiguous data freshness","Separate simulation and retrieval timestamps"],["Large changes in scale","Logarithmic zoom and distance presets"],["Crowded mobile scene","Collapsible inspector"],["Switching between objects","Consistent control placement"]].map(([before,after])=><div key={before} className="rounded-2xl bg-white/10 p-6"><p className="text-sm text-blue-200">Design challenge</p><p className="font-semibold">{before}</p><p className="mt-4 text-sm text-blue-200">Design response</p><p className="font-semibold">{after}</p></div>)}</div></div></section>
 
 
-        <section className="py-14 bg-[#202024]"><div className={split}><h2 className={heading}>Design direction</h2><p className="leading-relaxed text-slate-300">I prioritized continuity over adding more controls: the selected object, camera range and data freshness remain the focus across map, globe and inspector views. A collapsible inspector trades persistent detail for more viewing space on smaller screens.</p></div></section>
         <BrandSystem product="orbit"/>
 
         <section className={band + " bg-[#202024]"}>
@@ -106,8 +128,8 @@ export default function OrbitCaseStudy() {
             <h2 className={heading}>Reflection</h2>
             <div className="space-y-5 text-gray-300 leading-relaxed">
               <h3 className="text-3xl font-bold text-blue-300">37/38 → 38/38</h3>
-              <p>Two runs stopped at the same mobile check because Playwright found several elements containing “Last retrieval.” I matched the exact label, kept the visibility check and reran the three related tests before the full suite.</p>
-              <p>That failure reinforced a design lesson. The time a simulation shows and the time its data was collected answer different questions. I wanted both to be easy to find.</p>
+              <p>A mobile regression exposed a duplicate timestamp label in the test selector. I narrowed the locator, preserved the visibility assertion and reran the suite.</p>
+              <p>Next usability check: ask a trainee to select a satellite, switch views and explain which timestamp represents the source data. Record task completion and misunderstandings; no user-test outcomes yet.</p>
             </div>
           </div>
         </section>

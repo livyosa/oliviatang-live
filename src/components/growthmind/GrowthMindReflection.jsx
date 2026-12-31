@@ -14,22 +14,8 @@ export default function GrowthMindReflection() {
 
           className="space-y-5 text-slate-300 leading-relaxed"
         >
-          <p>
-            Working across a four-person team surfaced a real process gap: without a shared
-            task tracker, screens drifted apart — multiple contributors designed competing
-            versions of the same "home" screen, each with slightly different iconography
-            and layout. If I could go back, I'd bring in Jira early to assign ownership and
-            keep the design system consistent from the start.
-          </p>
-          <p>
-            For this case study, I chose one coherent path through the screens we did
-            produce rather than showing every variant — a better reflection of the product
-            than the raw output of an uncoordinated team.
-          </p>
-          <p>
-            That gap became a lesson I now apply on my own: define the token set (color,
-            type, iconography) before handing off screens, not after.
-          </p>
+          <p>A four-person team produced competing versions of the home screen. I learned to set shared component tokens and assign screen ownership before handoff; I would use a task tracker earlier next time.</p>
+          <p>The case study presents a coherent path through the team's work. Next, test whether students can create a habit, finish a focus session and interpret their progress. Record task completion and friction; usability outcomes have not yet been measured.</p>
 
           <Link
             to="/"

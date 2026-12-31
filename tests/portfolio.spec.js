@@ -183,3 +183,47 @@ test("GrowthMind flow is readable and galleries auto-advance with pause", async 
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("portfolio narrative, project links, and validation boundaries", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", err => errors.push(err.message));
+  // Test the portfolio shell; independently hosted apps require their own suite.
+  await page.route("https://**/*", route => route.abort());
+  await page.goto("/starlight.html");
+  await expect(page.getByText("I make complex workflows easier to understand", { exact: false })).toBeVisible();
+  await expect(page.getByText("Seven years in behavioral care", { exact: false })).toBeVisible();
+  const links = [["ABA Companion","/aba-companion"],["GrowthMind","/growthmind"],["ORBIT","/orbit"]];
+  for (const [name, path] of links) {
+    const link = page.locator(`#work a[href="${path}"]`).first();
+    await expect(link).toBeAttached();
+    await page.goto(path);
+    await expect(page.getByRole("heading", {name,level:1})).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if(name==="ORBIT"){
+      const persona=page.getByRole("heading",{name:"Target user"});
+      const flow=page.getByRole("heading",{name:"Tracking flow"});
+      await expect(persona).toBeVisible();
+      await expect(page.getByText("Satellite operations trainee",{exact:true})).toBeVisible();
+      await expect(flow).toBeVisible();
+      await expect(page.getByText("No / unsure · Check source")).toBeVisible();
+      const challengeY=await page.getByRole("heading",{name:"The challenge",exact:true}).evaluate(el=>el.offsetTop);
+      const demoY=await page.locator("#tracker").evaluate(el=>el.offsetTop);
+      expect(challengeY).toBeLessThan(demoY);
+      await expect(page.getByText("not live orbital positions",{exact:false})).toBeVisible();
+      await expect(page.getByText("not evidence of user comprehension",{exact:false})).toBeVisible();
+    } else if(name==="ABA Companion"){
+      await expect(page.getByText("After seven years in behavioral care",{exact:false})).toBeVisible();
+      await expect(page.getByRole("heading",{name:"Workflow comparison"})).toBeVisible();
+      await expect(page.getByText("not a timed comparison",{exact:false})).toBeVisible();
+      await expect(page.locator("#demo iframe")).toHaveAttribute("src",/practice=schedule/);
+      await page.getByRole("button",{name:"Active session",exact:true}).click();
+      await expect(page.locator("#demo iframe")).toHaveAttribute("src",/practice=session/);
+    } else {
+      await expect(page.getByText("respondent count and raw responses are not available",{exact:false})).toBeVisible();
+      await expect(page.getByText("Design response: Plant growth metaphor")).toBeVisible();
+      await expect(page.getByText("usability outcomes have not yet been measured",{exact:false})).toBeVisible();
+    }
+    await page.goto("/starlight.html");
+  }
+  expect(errors).toEqual([]);
+});

@@ -18,10 +18,9 @@ export default function GrowthMindOverview() {
             small daily habits compound into meaningful change.
           </p>
 
-          <p className="text-slate-300 leading-relaxed mb-4">The project began as an education app before shifting toward habit tracking.</p>
+          <p className="text-slate-300 leading-relaxed mb-4">Challenge: students balancing study and personal routines need a clearer way to see progress without relying on checklists alone. The team pivoted from education to habit tracking.</p>
           <p className="text-sm text-slate-400 mb-6">
-            A team project with Joshua, Kyle, and Zaira — 2025. I led user research,
-            persona development, and UI design across the flow.
+            A team project with Joshua, Kyle, and Zaira — 2025. I led user research, persona development and UI design across the flow. The final screens reflect a collaborative team design; this case study presents a cohesive selected path.
           </p>
 
           <blockquote className="border-l-4 border-[#7c9473] pl-5 py-1 text-slate-300 italic">

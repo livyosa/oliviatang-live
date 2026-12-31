@@ -91,7 +91,7 @@ export default function GrowthMindGallery({ label, children, wide = false, suspe
         ))}
       </div>
       <div ref={track} tabIndex={0} aria-label={label + " scroll area"} onWheel={() => { activity.current.last = Date.now(); }}
-        className={"grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto snap-x snap-mandatory pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b6c9a7] sm:auto-cols-[calc((100%_-_1rem)/2)] " +
+        className={"grid grid-flow-col auto-cols-[72%] gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b6c9a7] sm:auto-cols-[calc((100%_-_1rem)/2)] " +
           (wide ? "lg:auto-cols-[calc((100%_-_2rem)/3)]" : "lg:auto-cols-[calc((100%_-_3rem)/4)]")}>
         {children}
       </div>
