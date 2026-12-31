@@ -9,22 +9,27 @@ export default defineConfig({
       if (!html || html.type !== "asset") this.error("Expected built index.html before generating project pages");
       {
         const base = String(html.source);
+        const origin = "https://oliviatang.design";
+        const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
         const projects = [
-          ["orbit","ORBIT — Space Visualization","Interactive satellite tracking, orbital visualization and QA.","orbit/p3-follow-desktop.png"],
-          ["growthmind","GrowthMind — UX/UI Case Study","Mobile product design for focus and habit building.","growthmind-focus.png"],
-          ["aba-companion","ABA Companion — Product Design","Independent behavior tracking and documentation prototype.","aba-session.webp"]
+          ["orbit", "ORBIT — Satellite Tracking & Orbital Visualization", "Explore a satellite tracking interface built with React: simulated orbital paths, 3D and map views, and source-data freshness. UX/UI and QA case study.", "orbit/p3-follow-desktop.png", "ORBIT satellite tracking interface showing Earth and an orbital path"],
+          ["growthmind", "GrowthMind — Habit Tracking App UX/UI Case Study", "Explore the design of a mobile habit tracker, daily planner and focus timer, from user research and wireframes to interactive prototyping.", "growthmind-focus.png", "GrowthMind mobile habit tracking app focus timer screen"],
+          ["aba-companion", "ABA Companion — Behavioral Health Software UX/UI Case Study", "Explore an independent behavioral health software prototype for session scheduling, behavior data collection, and clinical documentation workflows.", "aba-session.webp", "ABA Companion behavioral health session data collection interface"]
         ];
-        for (const [slug,title,description,image] of projects) {
-          const url = "https://oliviatang.design/" + slug;
-          const preview = "https://oliviatang.design/" + image;
-          const page = base.replace(/<title>.*?<\/title>/s, "<title>"+title+" | Olivia Tang</title>")
-            .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, "$1"+title)
-            .replace(/(<meta (?:property="og:description"|name="twitter:description"|name="description") content=")[^"]*/g, "$1"+description)
-            .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/g, "$1"+preview)
-            .replace(/(<meta property="og:image:alt" content=")[^"]*/g, "$1"+title)
-            .replace(/(<meta property="og:url" content=")[^"]*/g, "$1"+url)
-            .replace("</head>", '<link rel="canonical" href="'+url+'"></head>');
-          this.emitFile({type:"asset",fileName:slug+".html",source:page});
+        for (const [slug, title, description, image, imageAlt] of projects) {
+          const url = origin + "/" + slug;
+          const preview = origin + "/" + image;
+          const fullTitle = title + " | Olivia Tang";
+          const work = { "@context": "https://schema.org", "@type": "CreativeWork", "@id": url + "#case-study", name: title, description, url, image: preview, author: { "@type": "Person", "@id": origin + "/#olivia-tang", name: "Olivia Tang", url: origin + "/" }, isPartOf: { "@type": "WebSite", "@id": origin + "/#website", url: origin + "/" } };
+          const page = base.replace(/<title>.*?<\/title>/s, () => "<title>" + escapeHtml(fullTitle) + "</title>")
+            .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(fullTitle))
+            .replace(/(<meta (?:property="og:description"|name="twitter:description"|name="description") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(description))
+            .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/g, (_, prefix) => prefix + preview)
+            .replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(imageAlt))
+            .replace(/(<meta property="og:url" content=")[^"]*/g, (_, prefix) => prefix + url)
+            .replace(/(<link rel="canonical" href=")[^"]*/g, (_, prefix) => prefix + url)
+            .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => '<script type="application/ld+json">' + JSON.stringify(work).replaceAll("<", "\\u003c") + '</script>');
+          this.emitFile({ type: "asset", fileName: slug + ".html", source: page });
         }
       }
       const { readFile } = await import("node:fs/promises");
