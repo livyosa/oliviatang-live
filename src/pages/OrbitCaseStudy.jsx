@@ -40,7 +40,7 @@ export default function OrbitCaseStudy() {
             <h2 id="orbit-persona" className={heading}>Target user</h2>
             <div className="mt-5 grid gap-4 md:grid-cols-[1fr_1.4fr]">
               <div className="rounded-xl border border-blue-400/25 bg-[#202024] p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-300">Illustrative persona</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-300">Intended audience</p>
                 <h3 className="mt-3 text-xl font-bold">Satellite operations trainee</h3>
                 <p className="mt-3 text-sm text-slate-300">Learning to interpret orbital information and compare views without losing context. A proposed audience, not an interviewed operator.</p>
               </div>
