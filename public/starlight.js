@@ -1,3 +1,13 @@
+if (location.hostname === "oliviatang.design") {
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+
+  const analytics = document.createElement("script");
+  analytics.src = "/_vercel/insights/script.js";
+  analytics.defer = true;
+  document.head.appendChild(analytics);
+}
 const legacyProjectLinks = new Map([
   ['#orbit','/orbit'], ['#orbit-tracker','/orbit#tracker'],
   ['#aba-companion','/aba-companion'], ['#aba-demo','/aba-companion#demo'],
