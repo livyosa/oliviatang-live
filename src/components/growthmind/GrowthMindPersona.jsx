@@ -1,3 +1,5 @@
+import hanaPortrait from "../../assets/images/hana-song-persona.webp";
+
 export default function GrowthMindPersona() {
   return (
     <>
@@ -12,7 +14,10 @@ export default function GrowthMindPersona() {
           <h2 className="text-2xl font-extrabold uppercase tracking-wider">Persona</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-[1fr_1.5fr]">
             <div className="rounded-2xl border border-[#495647] bg-[#202024] p-6">
-              <div aria-hidden="true" className="grid h-20 w-20 place-items-center rounded-full bg-[#37572c] text-white text-2xl font-bold">HS</div>
+              <figure>
+                <img loading="lazy" src={hanaPortrait} alt="Illustrative portrait of fictional student persona Hana Song" className="block w-full aspect-[4/3] rounded-xl object-cover object-[center_38%]" />
+                <figcaption className="mt-2 text-xs text-slate-400">AI-generated persona illustration</figcaption>
+              </figure>
               <h3 className="mt-4 text-3xl font-bold">Hana Song</h3>
               <p className="mt-3 text-slate-300">College student balancing school, swim team, and gaming</p>
             </div>

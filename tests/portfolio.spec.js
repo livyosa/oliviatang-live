@@ -124,3 +124,34 @@ test("artistic experience carousel moves, pauses and stays static in Readable mo
   await expect(rail).toHaveAttribute("data-loop", "false");
   await expect(page.getByRole("button", { name: "Play carousel" })).not.toBeVisible();
 });
+
+test("GrowthMind persona, borderless galleries, and prototype entry", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/**", route => route.abort());
+  await page.goto("/growthmind");
+  const portrait = page.getByAltText("Illustrative portrait of fictional student persona Hana Song");
+  await portrait.scrollIntoViewIfNeeded();
+  await portrait.evaluate(el => el.decode());
+  for (const [label, count] of [
+    ["GrowthMind mid-fidelity wireframes", 6],
+    ["GrowthMind final interface screens", 12],
+  ]) {
+    const gallery = page.getByRole("region", { name: label, exact: true });
+    const track = gallery.getByLabel(label + " scroll area");
+    await gallery.scrollIntoViewIfNeeded();
+    await expect(track.locator("article")).toHaveCount(count);
+    expect(await track.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+    const previous = gallery.getByRole("button", { name: "Previous screens" });
+    const next = gallery.getByRole("button", { name: "Next screens" });
+    await expect(previous).toBeDisabled();
+    await next.click();
+    await expect(previous).toBeEnabled();
+    await previous.click();
+    await expect(previous).toBeDisabled();
+    expect(await track.locator("article").first().locator("a, button").evaluate(el => getComputedStyle(el).borderWidth)).toBe("0px");
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole("button", { name: "Try Sign In", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

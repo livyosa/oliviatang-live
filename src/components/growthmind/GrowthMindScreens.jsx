@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import GrowthMindGallery from "./GrowthMindGallery";
 
 import signIn from "../../assets/images/screens/sign-in.png";
 import createHabit from "../../assets/images/screens/create-habit.png";
@@ -31,8 +32,8 @@ const screens = [
 function ScreenCard({ screen, onOpen }) {
   return (
     <article className="min-w-0 snap-start">
-      <button type="button" onClick={onOpen} aria-label={"Try " + screen.title} className="block w-full rounded-xl bg-[#17171b] border border-[#495647] p-3 hover:border-[#b6c9a7] focus-visible:outline-[#b6c9a7]">
-        <img loading="lazy" className="block w-full h-auto object-contain" src={screen.src} alt={`${screen.title} GrowthMind app screen`} />
+      <button type="button" onClick={onOpen} aria-label={"Try " + screen.title} className="block w-full rounded-xl transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b6c9a7]">
+        <img loading="lazy" className="block mx-auto w-full aspect-[320/655] object-contain" src={screen.src} alt={`${screen.title} GrowthMind app screen`} />
       </button>
       <p className="mt-3 text-sm text-center text-slate-300">{screen.title}</p>
     </article>
@@ -51,17 +52,15 @@ export default function GrowthMindScreens({ openDemo }) {
         </h2>
         <p className="text-slate-300 max-w-2xl">
           Individual UI states from onboarding, habit creation, focus, reflection, and progress.
-          Select a screen to try the prototype. Swipe through all screens on mobile.
+          Scroll or use the arrows to browse. Select a screen to try the prototype.
         </p>
       </div>
 
-      <div className="mx-auto max-w-[62.5rem] px-6" aria-label="GrowthMind final interface screens">
-        <div className="grid grid-flow-col auto-cols-[minmax(150px,70%)] gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:grid-flow-row md:grid-cols-4 md:overflow-visible">
-          {screens.map((screen, index) => (
-            <ScreenCard key={screen.title} screen={screen} onOpen={() => openDemo(index)} />
-          ))}
-        </div>
-      </div>
+      <GrowthMindGallery label="GrowthMind final interface screens">
+        {screens.map((screen, index) => (
+          <ScreenCard key={screen.title} screen={screen} onOpen={() => openDemo(index)} />
+        ))}
+      </GrowthMindGallery>
     </section>
   );
 }

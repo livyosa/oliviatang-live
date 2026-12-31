@@ -1,3 +1,4 @@
+import GrowthMindGallery from "./GrowthMindGallery";
 
 import signIn from "../../assets/images/wireframes/wireframe-sign-in.png";
 import focusTimer from "../../assets/images/wireframes/wireframe-focus-timer.png";
@@ -18,14 +19,10 @@ const wireframes = [
 function WireframeCard({ wireframe }) {
   return (
     <article className="min-w-0 snap-start">
-      <div className="rounded-xl bg-[#17171b] border border-[#495647] p-3">
-        <a href={wireframe.src} target="_blank" rel="noopener noreferrer" aria-label={"View full size: " + wireframe.title}>
-        <img loading="lazy" className="block h-auto w-full object-contain"
-          src={wireframe.src}
-          alt={`${wireframe.title} mid-fidelity wireframe`}
-        />
-        </a>
-      </div>
+      <a className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b6c9a7]" href={wireframe.src} target="_blank" rel="noopener noreferrer" aria-label={"View full size: " + wireframe.title}>
+        <img loading="lazy" className="block mx-auto h-auto w-full max-w-[254px] object-contain"
+          src={wireframe.src} alt={`${wireframe.title} mid-fidelity wireframe`} />
+      </a>
       <p className="mt-3 text-sm text-center text-slate-300">{wireframe.title}</p>
     </article>
   );
@@ -44,23 +41,13 @@ export default function GrowthMindWireframes() {
 
         <p className="text-slate-300 max-w-2xl">
           These wireframes established hierarchy, navigation, and core interactions before
-          the visual system was applied. Swipe through the gallery on mobile or select a screen to inspect it full size.
+          the visual system was applied. Scroll or use the arrows to browse; select a screen to inspect it full size.
         </p>
       </div>
 
-      <div
-        className="mx-auto max-w-[62.5rem] px-6"
-        aria-label="GrowthMind mid-fidelity wireframes"
-      >
-        <div className="grid grid-flow-col auto-cols-[minmax(150px,70%)] gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:grid-flow-row md:grid-cols-3 md:overflow-visible">
-          {wireframes.map((wireframe) => (
-            <WireframeCard
-              key={wireframe.title}
-              wireframe={wireframe}
-            />
-          ))}
-        </div>
-      </div>
+      <GrowthMindGallery label="GrowthMind mid-fidelity wireframes" wide>
+        {wireframes.map(wireframe => <WireframeCard key={wireframe.title} wireframe={wireframe} />)}
+      </GrowthMindGallery>
     </section>
   );
 }
