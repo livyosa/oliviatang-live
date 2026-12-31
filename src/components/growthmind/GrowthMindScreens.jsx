@@ -40,7 +40,7 @@ function ScreenCard({ screen, onOpen }) {
   );
 }
 
-export default function GrowthMindScreens({ openDemo }) {
+export default function GrowthMindScreens({ openDemo, suspended }) {
 
   return (
     <section className="bg-[#19191d] py-14 md:py-16 overflow-hidden">
@@ -52,11 +52,11 @@ export default function GrowthMindScreens({ openDemo }) {
         </h2>
         <p className="text-slate-300 max-w-2xl">
           Individual UI states from onboarding, habit creation, focus, reflection, and progress.
-          Scroll or use the arrows to browse. Select a screen to try the prototype.
+          Pause, swipe or use the arrows to explore. Select a screen to try the prototype.
         </p>
       </div>
 
-      <GrowthMindGallery label="GrowthMind final interface screens">
+      <GrowthMindGallery label="GrowthMind final interface screens" suspended={suspended}>
         {screens.map((screen, index) => (
           <ScreenCard key={screen.title} screen={screen} onOpen={() => openDemo(index)} />
         ))}

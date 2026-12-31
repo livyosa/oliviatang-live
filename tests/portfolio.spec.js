@@ -155,3 +155,31 @@ test("GrowthMind persona, borderless galleries, and prototype entry", async ({ p
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("GrowthMind flow is readable and galleries auto-advance with pause", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route("https://fonts.googleapis.com/**", route => route.abort());
+  await page.goto("/growthmind");
+  const diagram = page.getByRole("figure", { name: "GrowthMind user flow diagram" });
+  await expect(diagram.getByText("Home · Garden overview")).toBeVisible();
+  await expect(diagram.getByRole("heading", { level: 3 })).toHaveCount(5);
+  await expect(diagram.getByRole("link", { name: "View original flow" })).toBeVisible();
+  await diagram.scrollIntoViewIfNeeded();
+  expect(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  for (const label of ["GrowthMind mid-fidelity wireframes", "GrowthMind final interface screens"]) {
+    const gallery = page.getByRole("region", { name: label });
+    const track = gallery.getByLabel(label + " scroll area");
+    await track.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    await expect.poll(() => track.evaluate(el => el.scrollLeft), { timeout: 7000 }).toBeGreaterThan(0);
+    await gallery.getByRole("button", { name: "Pause carousel" }).click();
+    await page.waitForTimeout(800);
+    const pausedAt = await track.evaluate(el => el.scrollLeft);
+    await page.mouse.move(0, 0);
+    await page.locator("body").click({ position: { x: 1, y: 1 } });
+    await page.waitForTimeout(3800);
+    expect(await track.evaluate(el => el.scrollLeft)).toBe(pausedAt);
+    await expect(gallery.getByRole("button", { name: "Play carousel" })).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

@@ -28,7 +28,7 @@ function WireframeCard({ wireframe }) {
   );
 }
 
-export default function GrowthMindWireframes() {
+export default function GrowthMindWireframes({ suspended }) {
 
   return (
     <section className="bg-[#202024] py-14 md:py-16 overflow-hidden">
@@ -41,11 +41,11 @@ export default function GrowthMindWireframes() {
 
         <p className="text-slate-300 max-w-2xl">
           These wireframes established hierarchy, navigation, and core interactions before
-          the visual system was applied. Scroll or use the arrows to browse; select a screen to inspect it full size.
+          the visual system was applied. Screens advance automatically; pause, swipe or use the arrows to explore. Select a screen to inspect it full size.
         </p>
       </div>
 
-      <GrowthMindGallery label="GrowthMind mid-fidelity wireframes" wide>
+      <GrowthMindGallery label="GrowthMind mid-fidelity wireframes" wide suspended={suspended}>
         {wireframes.map(wireframe => <WireframeCard key={wireframe.title} wireframe={wireframe} />)}
       </GrowthMindGallery>
     </section>

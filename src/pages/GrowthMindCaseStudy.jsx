@@ -45,9 +45,9 @@ export default function GrowthMindCaseStudy() {
 
       <GrowthMindPersona />
       <GrowthMindFlow />
-      <GrowthMindWireframes />
+      <GrowthMindWireframes suspended={demo !== null} />
       <GrowthMindStyleGuide />
-      <GrowthMindScreens openDemo={setDemo} />
+      <GrowthMindScreens openDemo={setDemo} suspended={demo !== null} />
       {demo !== null && <GrowthMindDemo start={demo} onClose={() => setDemo(null)} />}
       <GrowthMindReflection />
       <NextProject project="aba" />
