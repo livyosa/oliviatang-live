@@ -31,7 +31,7 @@ function WireframeCard({ wireframe }) {
 export default function GrowthMindWireframes({ suspended }) {
 
   return (
-    <section className="bg-[#202024] py-14 md:py-16 overflow-hidden">
+    <section className="bg-[#171a21] py-14 md:py-16 overflow-hidden">
       <div className="max-w-[62.5rem] mx-auto px-6 mb-8">
         <h2
           className="font-extrabold text-2xl uppercase tracking-wider text-slate-100 mb-3"
