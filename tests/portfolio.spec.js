@@ -190,7 +190,10 @@ test("portfolio narrative, project links, and validation boundaries", async ({ p
   // Test the portfolio shell; independently hosted apps require their own suite.
   await page.route("https://**/*", route => route.abort());
   await page.goto("/starlight.html");
-  await expect(page.getByText("I make complex workflows easier to understand", { exact: false })).toBeVisible();
+  await expect(page.getByText("Technical Product Designer", { exact: true })).toBeVisible();
+  for (const skill of ["UX/UI Design", "Front-End Development", "Quality Assurance & Automation"]) {
+    await expect(page.locator(".intro-detail")).toContainText(skill);
+  }
   await expect(page.getByText("Seven years in behavioral care", { exact: false })).toBeVisible();
   const links = [["ABA Companion","/aba-companion"],["GrowthMind","/growthmind"],["ORBIT","/orbit"]];
   for (const [name, path] of links) {
